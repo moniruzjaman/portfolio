@@ -31,17 +31,17 @@ export default function Notes() {
     <>
       <PageHeader
         lang={lang}
-        eyebrowEn={`${notes.length} field notes`}
-        eyebrowBn={`${notes.length}টি মাঠ নোট`}
-        titleEn="Writing"
-        titleBn="লেখা"
-        ledeEn="Policy briefs, field guides, and technical notes from DAE extension work. Written for use in the field — every note states its own limits."
-        ledeBn="নীতিপত্র, মাঠ নির্দেশিকা ও প্রযুক্তিগত নোট। মাঠে ব্যবহারের জন্য লেখা — প্রতিটি নোটে সীমাবদ্ধতা উল্লেখ করা আছে।"
+        eyebrowEn={`${notes.length} written reviews & field notes`}
+        eyebrowBn={`${notes.length}টি লিখিত রিভিউ ও মাঠ নোট`}
+        titleEn="Written reviews"
+        titleBn="লিখিত রিভিউ"
+        ledeEn="Long-form pieces that pair with the videos — fold open section by section, with the reviewed video floating beside you while you read. Every piece states its own limits."
+        ledeBn="ভিডিওর সাথে যুক্ত লম্বা লেখা — অংশ ধাপে ধাপে খুলে পড়ুন, পড়ার সময় রিভিউ করা ভিডিও পাশে ভেসে থাকবে। প্রতিটি লেখায় সীমাবদ্ধতা উল্লেখ করা আছে।"
       />
 
       <section className="px-5 py-12 sm:px-8 lg:px-12">
         <div className="u-container">
-          <div className="mb-10 flex flex-col gap-4 border-b border-forest-300 pb-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mb-10 flex flex-col gap-4 border-b border-ink-600 pb-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {(["all", ...TYPES] as const).map((ty) => (
                 <button
@@ -50,8 +50,8 @@ export default function Notes() {
                   aria-pressed={type === ty}
                   className={`min-h-11 rounded-full border px-4 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
                     type === ty
-                      ? "border-forest-900 bg-forest-900 text-cream-100"
-                      : "border-forest-300 text-moss-500 hover:border-forest-500"
+                      ? "border-ink-700 bg-ink-900 text-ink-50"
+                      : "border-ink-600 text-ink-300 hover:border-signal-500"
                   }`}
                 >
                   {ty === "all" ? t("All", "সব") : NOTE_TYPE_LABEL[ty as NoteType][lang]}
@@ -61,15 +61,15 @@ export default function Notes() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder={t("Filter notes…", "নোট খুঁজুন…")}
-              aria-label={t("Filter notes", "নোট ফিল্টার")}
-              className="min-h-11 rounded-full border border-forest-300 bg-white px-4 text-sm text-forest-900 outline-none placeholder:text-moss-400"
+              placeholder={t("Filter reviews…", "রিভিউ খুঁজুন…")}
+              aria-label={t("Filter reviews", "রিভিউ ফিল্টার")}
+              className="min-h-11 rounded-full border border-ink-600 bg-white px-4 text-sm text-ink-50 outline-none placeholder:text-ink-400"
             />
           </div>
 
           {shown.length === 0 ? (
-            <p className="py-20 text-center text-moss-400">
-              {t("No notes match.", "কোনো নোট মেলেনি।")}
+            <p className="py-20 text-center text-ink-400">
+              {t("No reviews match.", "কোনো রিভিউ মেলেনি।")}
             </p>
           ) : (
             <div className="space-y-4">
@@ -77,22 +77,22 @@ export default function Notes() {
                 <Link
                   key={n.slug}
                   href={`/notes/${n.slug}`}
-                  className="group grid gap-6 rounded-2xl border border-forest-400 bg-white p-6 transition-all duration-200 hover:border-forest-300 hover:shadow-[0_16px_40px_rgba(10,46,26,0.07)] md:grid-cols-[160px_1fr_auto] md:items-start"
+                  className="group grid gap-6 rounded-2xl border border-ink-600 bg-white p-6 transition-all duration-200 hover:border-ink-600 hover:shadow-[0_16px_40px_rgba(10,46,26,0.07)] md:grid-cols-[160px_1fr_auto] md:items-start"
                 >
                   <div>
-                    <p className="font-mono text-2xl font-bold text-gold-500">{n.year}</p>
+                    <p className="font-mono text-2xl font-bold text-signal-400">{n.year}</p>
                     <Chip>{NOTE_TYPE_LABEL[n.type][lang]}</Chip>
                   </div>
                   <div>
-                    <h2 className="font-serif text-xl font-black leading-snug text-forest-900">
+                    <h2 className="font-display text-xl font-black leading-snug text-ink-50">
                       {lang === "bn" && n.titleBn ? n.titleBn : n.title}
                     </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-moss-600">{n.summary}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-300">{n.summary}</p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {n.tags.slice(0, 5).map((tg) => (
                         <span
                           key={tg}
-                          className="font-mono text-[10px] uppercase tracking-[0.1em] text-moss-400"
+                          className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-400"
                         >
                           #{tg}
                         </span>
@@ -102,9 +102,9 @@ export default function Notes() {
                   <div className="flex items-center gap-3 md:flex-col md:items-end">
                     <ArrowUpRight
                       size={18}
-                      className="text-moss-400 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                      className="text-ink-400 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
                     />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-moss-400">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-400">
                       {n.readingTime} min
                     </span>
                   </div>

@@ -34,6 +34,28 @@ export const author = {
   youtube: "https://www.youtube.com/@AgriWisdomBd",
   site: "https://moniruzjaman.github.io",
 
+  /**
+   * The channel — the video-first identity of this site (v2.0 rebrand).
+   * Real identifiers only: the handle and channel ID are read from the
+   * channel page / RSS at rebrand time (2026-12); subscriber and view
+   * counts are deliberately NOT recorded here — they drift, and the
+   * no-invented-numbers rule (design-system §7) applies to them.
+   */
+  channel: {
+    name: "Agri Wisdom",
+    handle: "@AgriWisdomBd",
+    url: "https://www.youtube.com/@AgriWisdomBd",
+    channelId: "UCZcIJqCkODVGBuVh6a0QTFw",
+    tagline:
+      "Smart, modern agriculture — technologies explained in the field, not the studio.",
+    taglineBn:
+      "স্মার্ট, আধুনিক কৃষি — প্রযুক্তি স্টুডিওতে নয়, মাঠে ব্যাখ্যা করা হয়।",
+  },
+
+  /** Channel membership / support entry point (the honest "Patreon" slot:
+      the channel's own Join URL, so support routes to the channel itself). */
+  supportUrl: "https://www.youtube.com/@AgriWisdomBd/join",
+
   vision:
     "Transforming Bangladesh's agricultural extension from paper-based to AI-powered — bringing science, data, and connectivity directly into the hands of smallholder farmers.",
 

@@ -7,6 +7,10 @@ import { Nav, Footer } from "@/components/Chrome";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useRouteReset } from "@/components/Section";
 import Home from "@/pages/Home";
+import Videos from "@/pages/Videos";
+import VideoDetail from "@/pages/VideoDetail";
+import BuyGuide from "@/pages/BuyGuide";
+import Subscribe from "@/pages/Subscribe";
 import Works from "@/pages/Works";
 import WorkDetail from "@/pages/WorkDetail";
 import Topics from "@/pages/Topics";
@@ -39,6 +43,8 @@ const SearchDialog = lazy(() =>
 function Shell() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [location] = useLocation();
+  const legacySurface =
+    /^(?:\/bn)?\/(?:works|topics|library|expertise|notes|about)(?:\/|$)/.test(location);
   useRouteReset();
   useDocumentMeta(location);
 
@@ -55,7 +61,7 @@ function Shell() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-cream-100 text-forest-900">
+    <div className="min-h-screen bg-ink-950 text-ink-50">
       <a href="#main" className="u-skip-link">
         Skip to content
       </a>
@@ -63,7 +69,7 @@ function Shell() {
       <Nav onSearch={() => setSearchOpen(true)} />
 
       <ErrorBoundary>
-        <main id="main">
+        <main id="main" className={legacySurface ? "legacy-surface" : undefined}>
           <Switch>
             {/* One route table, mirrored: Bangla lives under the /bn prefix
                 and renders the SAME components — language comes from the URL
@@ -71,6 +77,10 @@ function Shell() {
             {(
               [
                 ["/", Home],
+                ["/videos", Videos],
+                ["/videos/:slug", VideoDetail],
+                ["/buy", BuyGuide],
+                ["/subscribe", Subscribe],
                 ["/works", Works],
                 ["/works/:slug", WorkDetail],
                 ["/topics", Topics],

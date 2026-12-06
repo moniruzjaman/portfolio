@@ -14,7 +14,11 @@ import { createServer } from "vite";
 
 const CASES = [
   // [base, route, must contain, must NOT contain]
-  ["/portfolio/", "", "I build digital tools", "This page does not exist"],
+  ["/portfolio/", "", "tested in", "This page does not exist"],
+  ["/portfolio/", "videos", "The video library", "This page does not exist"],
+  ["/portfolio/", "buy", "re-sorts", "This page does not exist"],
+  ["/portfolio/", "subscribe", "Every video,", "This page does not exist"],
+  ["/portfolio/", "notes", "Written reviews", "This page does not exist"],
   ["/portfolio/", "works", "The live ecosystem", "This page does not exist"],
   ["/portfolio/", "works/web-krishiai-live", "web.krishiai.live", "This page does not exist"],
   ["/portfolio/", "topics", "Research topics", "This page does not exist"],
@@ -29,10 +33,13 @@ const CASES = [
   // English page at a wrong path, and unknown bn paths must 404 like en ones.
   // (Body strings, deliberately not nav labels — the nav is Bangla on every
   // bn page, so a nav string would pass even when the body 404s.)
-  ["/portfolio/", "bn/", "আমি ডিজিটাল টুল তৈরি করি", "This page does not exist"],
+  ["/portfolio/", "bn/", "প্রযুক্তি,", "This page does not exist"],
   ["/portfolio/", "bn/about", "যোগাযোগ", "এই পাতাটি নেই"],
   ["/portfolio/", "bn/works/web-krishiai-live", "web.krishiai.live", "এই পাতাটি নেই"],
   ["/portfolio/", "bn/definitely-not-a-page", "এই পাতাটি নেই", null],
+  ["/", "videos", "The video library", "This page does not exist"],
+  ["/", "buy", "re-sorts", "This page does not exist"],
+  ["/", "subscribe", "Every video,", "This page does not exist"],
   ["/", "works", "The live ecosystem", "This page does not exist"],
   ["/", "topics", "Research topics", "This page does not exist"],
   ["/", "library", "Research, documents, presentations and videos", "This page does not exist"],

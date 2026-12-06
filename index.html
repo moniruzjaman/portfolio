@@ -3,53 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abu Md. Moniruzjaman — Portfolio · Agricultural Extension &amp; Digital Tools</title>
+    <title>Agri Wisdom — Abu Md. Moniruzjaman · Tech &amp; Smart-Agriculture Channel</title>
     <meta
       name="description"
-      content="Portfolio of Abu Md. Moniruzjaman — Additional Deputy Director (Horticulture), DAE Bangladesh, and builder of digital tools for smallholder farmers. Selected work, career, and field writing."
+      content="Agri Wisdom (@AgriWisdomBd) — the video-first channel hub of Abu Md. Moniruzjaman. Smart agriculture and technology tested in real fields: video library, written reviews, the $X buy list."
     />
     <link rel="canonical" href="__SITE_URL__" />
 
     <meta property="og:type" content="website" />
     <meta property="og:image" content="__SITE_URL__portrait.jpg" />
-    <meta property="og:site_name" content="Abu Md. Moniruzjaman" />
+    <meta property="og:site_name" content="Agri Wisdom" />
     <meta property="og:url" content="__SITE_URL__" />
-    <meta property="og:title" content="Abu Md. Moniruzjaman — Portfolio" />
+    <meta property="og:title" content="Agri Wisdom — Technology, tested in the field" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="bn_BD" />
     <meta
       property="og:description"
-      content="Digital tools for agricultural extension in Bangladesh — selected work, career, and field writing."
+      content="Smart agriculture and technology, tested in real fields — videos, written reviews and the standing buy list."
     />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f7f3ec" />
-    <script>
-      // Theme boot — runs before first paint so a dark-preference visitor
-      // never sees a white flash. System preference by default; a manual
-      // choice (ThemeToggle) persists in localStorage and wins.
-      (function () {
-        var dark = false;
-        try {
-          var saved = localStorage.getItem("theme");
-          dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-        } catch (e) {}
-        if (dark) {
-          document.documentElement.classList.add("dark");
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute("content", "#061a10");
-        }
-      })();
-    </script>
-    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Writing feed (Atom)" />
+    <!-- The site is a single cinema-black theme; the theme-color never flips. -->
+    <meta name="theme-color" content="#030304" />
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Reviews feed (Atom)" />
 
-    <!-- Fonts: stable URLs under /fonts/ (works at any base path). The preloads
-         are the body font every page needs and the display font all headings
-         use — without the latter, its swap reflows long headings after first
-         paint and breaks the CLS budget (measured 0.055 on note pages under
-         Lighthouse mobile throttling). -->
+    <!-- Fonts: all faces are self-hosted on stable /fonts/ URLs (works at any
+         base path). v2.0 uses the committed DM Sans variable face for display
+         (weight 1000) and body, so its latin preload stays; the Bangla preload
+         prevents a swap reflow of Bangla headings after first paint. The
+         Playfair preloads of v1.x are gone with the serif brand. -->
     <link
       rel="preload"
       href="/fonts/dm-sans-latin-wght-normal.woff2"
@@ -59,14 +43,7 @@
     />
     <link
       rel="preload"
-      href="/fonts/playfair-display-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/playfair-display-latin-wght-italic.woff2"
+      href="/fonts/noto-sans-bengali-bengali-wght-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin

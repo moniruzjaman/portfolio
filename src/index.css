@@ -1,17 +1,63 @@
 @import "tailwindcss";
 
-/* Self-hosted fonts (no request to Google; one origin; works on slow rural links).
-   The @font-face rules live in public/fonts/fonts.css (linked from index.html):
-   woff2 only, trimmed to the latin + bengali subsets the type stacks resolve to,
-   so no Cyrillic and no .woff fallback bytes are ever downloaded. */
+/* Self-hosted fonts only (no request to Google; one origin; works on slow
+   rural links). The @font-face rules live in public/fonts/fonts.css (linked
+   from index.html): woff2 only, trimmed to the latin + bengali subsets the
+   type stacks resolve to. The v2.0 rebrand adds NO new font bytes — the
+   display face is the already-preloaded DM Sans Variable pushed to its 1000
+   weight, the body face is DM Sans at text weights, and Bangla carries the
+   committed Noto Sans Bengali variable files. */
 
-/* ══════════════════════════════════════════════════════════════
-   DESIGN TOKENS — Abu Md. Moniruzjaman portfolio
+/* ══════════════════════════════════════════════════════════
+   DESIGN TOKENS — Agri Wisdom · video-first rebrand (v2.0)
+   Cinema black / signal red / pure white; neon yellow (volt) and
+   electric blue (azure) as secondary accents. A single permanent
+   dark theme — the light/dark toggle of v1.x is retired because the
+   brand IS cinema black (content/design-system.md §7, v2.0).
    Values match content/design-system.md; change one, change both.
-   ══════════════════════════════════════════════════════════════ */
+   ══════════════════════════════════════════════════════════ */
 
 @theme {
-  /* Brand — deep forest green (authority, agriculture) */
+  /* Neutral — ink (the black stage) */
+  --color-ink-950: #030304; /* page background — pure black, one step off */
+  --color-ink-900: #0a0a0b; /* raised panels, inverse sections, footer */
+  --color-ink-850: #101013; /* cards, elevated surfaces */
+  --color-ink-800: #16161a; /* nested panels, chips */
+  --color-ink-700: #1e1e24; /* strong hairlines */
+  --color-ink-600: #292930; /* borders on black */
+  --color-ink-500: #3a3a42; /* soft borders, graph edges */
+  --color-ink-400: #7f7f89; /* decorative captions (5.3:1 on 950, 5:1 on 900) */
+  --color-ink-300: #94949e; /* muted text (7.2:1) */
+  --color-ink-200: #b8b8c0; /* labels on dark (9.3:1) */
+  --color-ink-100: #dcdce2;
+  --color-ink-50: #f2f2ef; /* primary text on black (16.8:1) */
+
+  /* Paper — the reading surfaces (reviews print/long-form) */
+  --color-paper-50: #ffffff;
+  --color-paper-100: #f4f4f1;
+  --color-paper-200: #e8e8e3;
+  --color-paper-300: #d6d6cf;
+  --color-paper-400: #c2c2bb;
+
+  /* Brand — signal red (record, urgency, the channel accent) */
+  --color-signal-600: #a3120c; /* red text on paper (5.9:1) */
+  --color-signal-500: #e5170b; /* fills, hover, the live dot */
+  --color-signal-400: #ff3b2e; /* accent text on black (6.4:1) */
+  --color-signal-300: #ff7a6e;
+
+  /* Accent — volt (neon yellow: CTAs, focus, "new") */
+  --color-volt-600: #6f6f00; /* on paper only */
+  --color-volt-500: #c8cf00;
+  --color-volt-400: #ecff4a; /* neon yellow on black (16.9:1) */
+  --color-volt-300: #f4ff85;
+
+  /* Accent — azure (electric blue: links, info, secondary marks) */
+  --color-azure-600: #0057b8; /* on paper (5.5:1) */
+  --color-azure-500: #1187e0; /* on paper-100 */
+  --color-azure-400: #3aaeff; /* electric blue on black (8.9:1) */
+  --color-azure-300: #8fd0ff;
+
+  /* Compatibility palette for the retained works, library and expertise routes. */
   --color-forest-950: #061a10;
   --color-forest-900: #0a2e1a;
   --color-forest-800: #103c25;
@@ -21,50 +67,43 @@
   --color-forest-400: #4ab870;
   --color-forest-300: #70c98a;
   --color-forest-200: #a8d8b0;
-
-  /* Accent — gold (innovation, achievement) */
   --color-gold-600: #6a530f;
   --color-gold-500: #7e6517;
   --color-gold-400: #c9a227;
   --color-gold-300: #e3ba45;
-
-  /* Neutral — warm cream (paper, agricultural documentation) */
   --color-cream-50: #fdfbf7;
   --color-cream-100: #f7f3ec;
   --color-cream-200: #efe8dc;
   --color-cream-300: #dce8dc;
   --color-cream-400: #d6e4d7;
-
-  /* Text */
   --color-moss-500: #475f4d;
   --color-moss-600: #596d5c;
   --color-moss-400: #566e58;
 
-  /* Type */
-  --font-display: "Playfair Display Variable", "Noto Serif Bengali Variable", Georgia, serif;
-  /* Tailwind's `font-serif` (46 uses) previously fell through to the browser default —
-     the display face in the design system was loaded but never applied. */
-  --font-serif: "Playfair Display Variable", "Noto Serif Bengali Variable", Georgia, serif;
+  /* Type — v2.0: the committed DM Sans family carries both roles. Display
+     resolves to weight 1000 (u-display); body to 400–500. No new font bytes. */
+  --font-display: "DM Sans Variable", "Noto Sans Bengali Variable", system-ui, sans-serif;
   --font-sans: "DM Sans Variable", "Noto Sans Bengali Variable", system-ui, sans-serif;
+  --font-serif: "Playfair Display Variable", "Noto Serif Bengali Variable", Georgia, serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", monospace;
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── base ─────────────────────────────────────────────────── */
+/* ── base ─────────────────────────────────────────────── */
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    background: var(--color-cream-100);
+    background: var(--color-ink-950);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-cream-100);
-    color: var(--color-forest-900);
+    background-color: var(--color-ink-950);
+    color: var(--color-ink-50);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -77,14 +116,14 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-gold-400);
+    outline: 3px solid var(--color-volt-400);
     outline-offset: 2px;
     border-radius: 4px;
   }
 
   ::selection {
-    background-color: var(--color-gold-400);
-    color: var(--color-forest-900);
+    background-color: var(--color-signal-500);
+    color: var(--color-paper-50);
   }
 
   a,
@@ -99,16 +138,84 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  /* Scroll-driven accent switching (Home): a section observer sets
+     --color-accent-live on :root; components that should follow the active
+     segment reference this variable. Defaults to signal red. */
+  :root {
+    --color-accent-live: var(--color-signal-400);
+  }
+  .text-accent-live {
+    color: var(--color-accent-live);
+  }
+  .bg-accent-live {
+    background-color: var(--color-accent-live);
+  }
+  .border-accent-live {
+    border-color: var(--color-accent-live);
+  }
 }
 
-/* ── print ──────────────────────────────────────────────────
-   Notes and the About page are print surfaces (brief 3.5): nav, footer and
-   overlays vanish, links show their URLs, and the paper background wins. */
+/* The v1 work, library, expertise, notes and about routes remain available.
+   Keep their original paper/forest presentation while the new routes use ink. */
+.legacy-surface {
+  --color-ink-950: var(--color-cream-100);
+  --color-ink-900: var(--color-cream-50);
+  --color-ink-850: var(--color-cream-50);
+  --color-ink-800: var(--color-cream-200);
+  --color-ink-700: var(--color-forest-300);
+  --color-ink-600: var(--color-forest-300);
+  --color-ink-500: var(--color-forest-400);
+  --color-ink-400: var(--color-moss-500);
+  --color-ink-300: var(--color-moss-500);
+  --color-ink-200: var(--color-forest-700);
+  --color-ink-100: var(--color-forest-800);
+  --color-ink-50: var(--color-forest-900);
+  --color-signal-400: var(--color-signal-600);
+  --color-signal-300: var(--color-signal-600);
+  --color-azure-400: var(--color-azure-600);
+  --color-volt-400: var(--color-volt-600);
+  background-color: var(--color-cream-100);
+  color: var(--color-forest-900);
+}
+
+/* ── film grain ───────────────────────────────────────────
+   The cinema overlay: one fixed, pointer-transparent noise pass over the
+   whole document. Static (not animated) — animated grain costs a repaint
+   per frame on phones and reads as static, not film. */
+
+.film-grain::after {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  content: "";
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
+/* Heavier grain pass for the hero panel only (opacity bumped, multiply). */
+.grain-strong::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.14;
+  content: "";
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ── print ──────────────────────────────────────────────
+   Reviews and the About page are print surfaces: nav, footer, overlays and
+   the grain vanish, links show their URLs, and the paper background wins. */
 
 @media print {
   header,
   footer,
-  .print-hide {
+  .print-hide,
+  .film-grain::after {
     display: none !important;
   }
 
@@ -132,7 +239,7 @@
   }
 }
 
-/* ── components ───────────────────────────────────────────── */
+/* ── components ───────────────────────────────────────── */
 
 @layer components {
   .u-container {
@@ -169,44 +276,35 @@
     left: 1rem;
     top: 1rem;
     padding: 0.75rem 1.25rem;
-    background: var(--color-forest-900);
+    background: var(--color-signal-500);
     color: white;
     border-radius: 0.5rem;
   }
 
+  /* Display type: DM Sans Variable at 1000 — the heavy grotesque headline
+     face (DM Sans is a low-contrast geometric grotesque; at its 1000 cap it
+     reads as a display black). Uppercase is applied per-heading (Bangla has
+     no case; the transform is a no-op there, and the Bengali fallback carries
+     the weight). */
   .u-display {
     font-family: var(--font-display);
-    font-weight: 900;
-    letter-spacing: -0.045em;
+    font-weight: 1000;
+    letter-spacing: -0.03em;
   }
 
+  /* Subtle stage grid for panel backgrounds. */
   .surface-grid {
     background-image:
-      linear-gradient(rgba(22, 74, 45, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(22, 74, 45, 0.055) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
   .surface-grid-dark {
     background-image:
-      linear-gradient(rgba(168, 216, 176, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(168, 216, 176, 0.08) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
     background-size: 40px 40px;
-  }
-
-  .paper-noise {
-    position: relative;
-  }
-
-  .paper-noise::after {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.28;
-    content: "";
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
-    mix-blend-mode: multiply;
   }
 
   .u-card-lift {
@@ -218,7 +316,7 @@
 
   .u-card-lift:hover {
     transform: translateY(-5px);
-    box-shadow: 0 18px 44px rgba(10, 46, 26, 0.11);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
   }
 
   .u-rule-label {
@@ -235,9 +333,17 @@
     opacity: 0.45;
     content: "";
   }
+
+  /* YouTube hover-preview card: the iframe is mounted only while hovered
+     (muted autoplay), so nothing is requested from YouTube until intent. */
+  .video-shuffle {
+    transition:
+      opacity 300ms var(--ease-out-soft),
+      transform 300ms var(--ease-out-soft);
+  }
 }
 
-/* ── motion contract ───────────────────────────────────────── */
+/* ── motion contract ───────────────────────────────────── */
 /* design-system.md §6: animate only meaningful state changes, and
    honour prefers-reduced-motion rather than merely shortening it. */
 
@@ -254,7 +360,7 @@
   }
 }
 
-/* ── utilities ────────────────────────────────────────────── */
+/* ── utilities ────────────────────────────────────────── */
 
 @utility u-reveal {
   opacity: 0;
@@ -268,97 +374,18 @@
   transform: none;
 }
 
-/* ── dark theme ─────────────────────────────────────────────
-   The palette tokens are single CSS variables (Tailwind 4 @theme), so
-   utilities like `text-forest-900` compile to var() references and a
-   `.dark` remap flips every use at once — including /alpha variants
-   (color-mix over the remapped var). A token used in two roles gets the
-   majority role remapped and the minority role rescued with an explicit
-   scoped rule (unlayered CSS beats @layer utilities). Values reuse the
-   og-card dark palette: forest-950 page, forest-900 raised, pale-green
-   text, gold accents. Token values and roles are documented in
-   content/design-system.md §7 — change one, change both. */
-
-.dark {
-  /* Light surfaces go deep forest (page = 950, cards = 900/800) */
-  --color-cream-50: #0a2e1a;
-  --color-cream-100: #061a10;
-  --color-cream-200: #0f3320;
-  --color-cream-300: #144029;
-  --color-cream-400: #144029;
-
-  /* Dark-on-light text goes pale (forest-900 is the primary text color) */
-  --color-forest-900: #eaf2ea;
-  --color-forest-500: #8fc79b;
-  --color-forest-300: #24523a; /* hairline borders dim */
-
-  /* Muted text brightens */
-  --color-moss-500: #a3bfa8;
-  --color-moss-400: #93b199;
-  --color-moss-600: #a3bfa8;
-
-  /* Dark golds (for light backgrounds) brighten */
-  --color-gold-500: #e3ba45;
-  --color-gold-600: #e3ba45;
-
-  /* Headings/labels that keep the forest-700 ink on light surfaces */
-  --color-forest-700: #cfe3d2;
+/* ── print: reviews print open ──────────────────────────
+   Collapsible review sections must not hide content on paper: force every
+   <details> open for the print stylesheet (Chrome honours the display
+   override on closed-details children). */
+@media print {
+  details.rv-sec {
+    display: block !important;
+  }
+  details.rv-sec:not([open]) > *:not(summary) {
+    display: block !important;
+  }
+  details.rv-sec > summary {
+    list-style: none;
+  }
 }
-
-/* White surfaces keep their light look in dark mode (photo backings, filter
-   inputs, stat cards, the repository panel) — restore the light palette on
-   their subtree so their ink stays dark. Translucent whites (bg-white/10,
-   /40) are glass overlays on dark and stay on the dark palette. */
-.dark .bg-white,
-.dark .bg-white\/70 {
-  --color-cream-50: #fdfbf7;
-  --color-cream-100: #f7f3ec;
-  --color-cream-200: #efe8dc;
-  --color-cream-300: #dce8dc;
-  --color-cream-400: #d6e4d7;
-  --color-forest-900: #0a2e1a;
-  --color-forest-700: #164a2d;
-  --color-forest-500: #267643;
-  --color-forest-300: #70c98a;
-  --color-moss-500: #475f4d;
-  --color-moss-400: #566e58;
-  --color-moss-600: #596d5c;
-  --color-gold-500: #7e6517;
-  --color-gold-600: #6a530f;
-}
-
-/* Rescues: tokens above whose minority role must not flip, plus tokens
-   below kept at their light value because their dark role is already
-   correct (text on inverse sections, brand buttons, accent borders). */
-
-.dark .bg-cream-100 { background-color: #061a10; }
-.dark .bg-forest-900 { background-color: #061a10; }       /* inverse sections stay dark */
-.dark .bg-forest-200 { background-color: #16402a; }
-.dark .bg-forest-200\/60 { background-color: color-mix(in oklab, #16402a 60%, transparent); }
-
-.dark .text-cream-100 { color: #f7f3ec; }                  /* light text on inverse sections stays light */
-.dark .text-forest-600 { color: #9fc9a9; }                 /* forest-600 kept for buttons */
-.dark .text-forest-300 { color: #70c98a; }                 /* forest-300 dimmed for borders only */
-.dark .bg-gold-400 .text-forest-900,
-.dark .bg-gold-400.text-forest-900 { color: #061a10; }     /* gold CTA keeps dark ink */
-
-.dark .border-forest-900 { border-color: #1c4430; }        /* hairlines on (now dark) cards */
-.dark .border-forest-600 { border-color: #2c5a3d; }
-.dark .border-forest-400 { border-color: #2c5a3d; }
-.dark .border-forest-200 { border-color: #1c4430; }
-.dark .ring-forest-900 { --tw-ring-color: #1c4430; }
-
-.dark .surface-grid {
-  background-image:
-    linear-gradient(rgba(168, 216, 176, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 216, 176, 0.06) 1px, transparent 1px);
-}
-.dark .paper-noise::after { mix-blend-mode: overlay; opacity: 0.16; }
-.dark .u-card-lift:hover { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); }
-.dark ::selection { color: #061a10; }
-
-/* Toggle: stateless across hydration — the icons swap via CSS on
-   html.dark, so server and client always render identical markup. */
-.u-theme-toggle .i-sun { display: none; }
-.dark .u-theme-toggle .i-sun { display: block; }
-.dark .u-theme-toggle .i-moon { display: none; }

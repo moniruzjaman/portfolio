@@ -52,17 +52,17 @@ export const CHANNEL_BLURB: Record<Channel, { en: string; bn: string }> = {
 };
 
 export const CHANNEL_COLOR: Record<Channel, string> = {
-  "custom-domain": "var(--color-gold-400)",
-  vercel: "var(--color-forest-400)",
-  cloudflare: "var(--color-gold-300)",
-  "github-pages": "var(--color-forest-300)",
+  "custom-domain": "var(--color-volt-400)",
+  vercel: "var(--color-azure-400)",
+  cloudflare: "var(--color-signal-400)",
+  "github-pages": "var(--color-ink-300)",
 };
 
 export const bySlug = (slug: string): Repo | undefined => repos.find((r) => r.slug === slug);
 
 export const brandOf = (r: Repo): Brand => brandFor(r.name, r.brand);
 
-/* ── endpoints ─────────────────────────────────────────────────────────── */
+/* ── endpoints ─────────────────────────────────────────────────── */
 
 /** `label` is host + path ("moniruzjaman.github.io/soil-media-portal"): on GitHub Pages the host alone is shared by every site. */
 export type Endpoint = {
@@ -125,7 +125,7 @@ export function endpointsOf(r: Repo): Endpoint[] {
 /** The address a card should show: own domain, then live app, then Pages. */
 export const primaryEndpoint = (r: Repo): Endpoint | null => endpointsOf(r)[0] ?? null;
 
-/* ── computed stats (never hand-typed — design-system §7) ──────────────── */
+/* ── computed stats (never hand-typed — design-system §7) ──── */
 
 const allEndpoints = repos.flatMap((r) => endpointsOf(r).map((e) => ({ ...e, repo: r })));
 
@@ -173,7 +173,7 @@ export function relativeDate(iso: string): string {
   return `${Math.floor(days / 365)}y ago`;
 }
 
-/* ── catalogue ordering ────────────────────────────────────────────────── */
+/* ── catalogue ordering ────────────────────────────────── */
 
 /**
  * "Now" for the catalogue is the moment the data was synced, not the visitor's

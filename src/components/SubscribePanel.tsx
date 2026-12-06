@@ -38,10 +38,7 @@ export function SubscribePanel() {
   const [placeholder, setPlaceholder] = useState(prompts[0]);
 
   useEffect(() => {
-    if (reduced) {
-      setPlaceholder(prompts[0]);
-      return;
-    }
+    if (reduced) return;
     let prompt = 0;
     let char = 0;
     let deleting = false;
@@ -100,7 +97,7 @@ export function SubscribePanel() {
             id="dispatch-email"
             type="email"
             autoComplete="email"
-            placeholder={placeholder}
+            placeholder={reduced ? prompts[0] : placeholder}
             className="min-h-12 w-full rounded-xl border border-ink-600 bg-ink-900 px-4 font-mono text-sm text-ink-50 placeholder:text-ink-400 focus:border-signal-400 focus:outline-none sm:max-w-xs"
           />
           <button

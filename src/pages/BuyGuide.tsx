@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { AlertTriangle, ArrowUpRight, SlidersHorizontal } from "lucide-react";
 import { PageHeader } from "@/components/Section";
@@ -32,8 +32,6 @@ export default function BuyGuide() {
   const { t, lang } = useI18n();
   const [budget, setBudget] = useState(250);
   const [cat, setCat] = useState<PickCategory | "all">("all");
-  const gridKey = useRef(0);
-
   const tiered = useMemo(() => {
     const base = cat === "all" ? picksByPrice() : picksByPrice().filter((p) => p.category === cat);
     const groups: Record<Tier, Pick[]> = { in: [], stretch: [], beyond: [] };
@@ -66,7 +64,7 @@ export default function BuyGuide() {
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {tiered[tier].map((p, i) => (
             <article
-              key={`${budget}-${cat}-${gridKey.current}-${p.slug}`}
+              key={`${budget}-${cat}-${p.slug}`}
               className="video-shuffle u-reveal u-reveal-visible u-card-lift flex flex-col rounded-2xl border border-ink-600 bg-ink-900 p-6"
               style={{ transitionDelay: `${Math.min(i * 40, 240)}ms` }}
             >
@@ -135,7 +133,6 @@ export default function BuyGuide() {
               value={budget}
               onChange={(e) => {
                 setBudget(Number(e.target.value));
-                gridKey.current += 1;
               }}
               className="h-2 min-w-40 flex-1 cursor-pointer appearance-none rounded-full bg-ink-700 accent-signal-500"
             />
@@ -152,7 +149,6 @@ export default function BuyGuide() {
                 key={stop}
                 onClick={() => {
                   setBudget(stop);
-                  gridKey.current += 1;
                 }}
                 className={`min-h-11 rounded-full border px-3 font-mono text-[10px] font-bold uppercase tracking-[0.12em] transition-colors ${
                   budget === stop

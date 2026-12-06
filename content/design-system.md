@@ -32,62 +32,59 @@ top of this list.
 | 3    | **Developers / partners**                | Ways in — source, deployment, what it does            | Public repos, live links, channel labels            |
 | 4    | **Institutions**                         | Credibility                                           | CV, publications, cadre, affiliations               |
 
-**Design movement.** Contemporary minimalism with agricultural heritage. Clean
-digital structure, grounded in earth-adjacent colour and field-document motifs.
-Asymmetric rather than centred.
+**Design movement (v2.0).** A creator's studio: the "cinema" theme — pure black
+stage with film grain, signal-red primaries, neon yellow and electric blue
+accents, heavy display sans. The agricultural paper palette survives as an
+opt-in LIGHT theme for daylight field use. Asymmetric rather than centred;
+video-first composition (16:9 hero blocks).
 
 ---
 
 ## 2. Colour tokens
 
-Carried over unchanged from the previous build. Contrast ratios computed against
-WCAG 2.1.
+v2.0 ships TWO palettes over ONE set of token names. The token names are the
+semantic roles the components reference (`cream-*` surfaces, `forest-*` ink and
+accents, `gold-*` legacy accents, `moss-*` muted text); each palette assigns its
+own values to the same roles. Contrast ratios computed against WCAG 2.1.
 
-### Brand — forest green (authority, agriculture)
+### Cinema (default) — the studio
 
-| Token        | Hex       | Use                            |
-| ------------ | --------- | ------------------------------ |
-| `forest-900` | `#0a2e1a` | Primary text, dark panels, nav |
-| `forest-800` | `#103c25` | Graph canvas, contact section  |
-| `forest-700` | `#164a2d` | Graph centre node              |
-| `forest-600` | `#1a5c32` | Primary hover                  |
-| `forest-500` | `#2d8a4e` | Accent text on cream (4.6:1 ✓) |
-| `forest-400` | `#4ab870` | Graph edges, live indicators   |
-| `forest-200` | `#a8d8b0` | Text on dark (9.1:1 ✓)         |
+| Role (token)         | Value     | Use                                          |
+| -------------------- | --------- | -------------------------------------------- |
+| page (`cream-100`)   | `#050506` | The black stage                               |
+| raised (`cream-50`)  | `#0d0d0f` | Cards, panels                                 |
+| raised-2 (`cream-200`)| `#17171a` | Chips, wells                                 |
+| hairline (`cream-300/400`, `forest-300`) | `#232327` / `#303036` | Borders |
+| text (`forest-900`)  | `#f5f5f2` | Primary ink on the stage (≈17:1 ✓)            |
+| label (`forest-700`) | `#d6d6cf` | Sub-headings                                  |
+| signal (`forest-500`) | `#ff4438` | Accent text on black (5.9:1 ✓), primary CTA bg (white text 4.1:1 — large/bold only) |
+| electric (`forest-400`) | `#3d7bff` | Live dots, graph edges, filter accents (5.2:1 ✓) |
+| muted (`forest-200`) | `#b9b9c0` | Metadata on dark (7:1 ✓)                      |
+| body-muted (`moss-400/500/600`) | `#a0a0a8`–`#b0b0b7` | Running muted text (≥7.5:1 ✓) |
+| neon (`gold-400`)    | `#e9f227` | Eyebrows, focus ring, neon CTA bg w/ black ink (16:1 ✓) |
+| gold-300             | `#f2f75e` | Graph edges on dark                           |
 
-### Accent — gold (innovation, achievement)
+Signal / neon / volt ramps (`signal-*`, `neon-*`, `volt-*`) are first-class
+tokens now; `gold-*` is kept as an alias of neon so legacy components flip with
+the theme. `signal-500` (`#f03028`) is the CTA/recording colour; white text on
+it measures 4.1:1, so it carries bold/large labels and icons only — body-size
+white on signal is avoided.
 
-| Token      | Hex       | Use                                             |
-| ---------- | --------- | ----------------------------------------------- |
-| `gold-600` | `#a8861d` | On cream, low emphasis (4.5:1 ✓)                |
-| `gold-500` | `#c09a24` | Eyebrows, mono labels (4.1:1 — decorative only) |
-| `gold-400` | `#c9a227` | On dark, borders, focus ring (10.4:1 ✓)         |
-| `gold-300` | `#e3ba45` | Graph edge on dark                              |
+### Light theme (`html.light`) — the field edition (v1.0–v1.5 values, unchanged)
 
-> `gold-500` sits at 4.1:1 on cream — below AA for body text. It is used **only**
-> for uppercase mono labels and numerals, never for running prose. If you need a
-> gold that passes on cream, use `gold-600`.
+The proven paper palette is preserved verbatim: cream `#fdfbf7/#f7f3ec/#efe8dc`,
+forest greens (`#0a2e1a` ink, `#267643` accents), golds (`#c9a227/#7e6517`),
+moss muted text. The measured-contrast corrections from the v1.2 audit pass
+apply untouched. Signal/neon/volt map to their light-safe values
+(`#c21a12` red, `#7e6517` neon-on-cream, `#1e3f9e` blue) inside `.light`.
 
-### Neutral — cream (paper, agricultural documentation)
+### Surfaces that keep their own law
 
-| Token       | Hex       | Use                |
-| ----------- | --------- | ------------------ |
-| `cream-50`  | `#fdfbf7` | Footer, note cards |
-| `cream-100` | `#f7f3ec` | Page background    |
-| `cream-200` | `#efe8dc` | Raised surfaces    |
-| `cream-300` | `#dce8dc` | Borders            |
-| `cream-400` | `#d6e4d7` | Card borders       |
-
-### Text
-
-| Token      | Hex       | On    | Ratio                       |
-| ---------- | --------- | ----- | --------------------------- |
-| `moss-600` | `#6b826e` | cream | 4.8:1 ✓                     |
-| `moss-500` | `#527059` | cream | 6.1:1 ✓                     |
-| `moss-400` | `#7a9b7c` | cream | 3.2:1 — **decorative only** |
-
-`moss-400` is used for metadata and de-emphasised captions. It is never the sole
-carrier of meaning.
+- Solid `bg-white` / `bg-white/70` surfaces (photo backings, filter inputs,
+  Drive document cards, QR panel) restore the light palette on their subtree in
+  BOTH themes, so their ink stays dark.
+- Translucent whites (`bg-white/10`, `/40`) are glass on the black stage and
+  stay on the dark palette.
 
 ---
 
@@ -95,19 +92,31 @@ carrier of meaning.
 
 | Role           | Face               | Fallback chain                             |
 | -------------- | ------------------ | ------------------------------------------ |
-| Display        | Playfair Display   | Noto Serif Bengali → Georgia → serif       |
+| Display (v2.0) | DM Sans Variable @ weight 1000 | Noto Sans Bengali Variable → system-ui → sans-serif |
 | Body           | DM Sans            | Noto Sans Bengali → system-ui → sans-serif |
 | Mono / labels  | DM Mono            | ui-monospace → SFMono-Regular → monospace  |
-| Bangla display | Noto Serif Bengali | serif                                      |
+| Bangla display | Noto Sans Bengali Variable @ 1000 | sans-serif                   |
 | Bangla body    | Noto Sans Bengali  | sans-serif                                 |
+
+v1.3's rule stands: **define a face under the Tailwind key the code actually
+uses.** `--font-serif` and `--font-display` both carry the display stack, so the
+46 `font-serif` headings became heavy grotesque without touching a component.
+The poster weight is 1000 — the variable axis DM Sans ships to. Playfair was
+removed from the site (the files remain in `public/fonts/` for the CV renderer
+only; `fonts.css` no longer declares them and `index.html` no longer preloads
+them).
+
+`.u-display` = display face, weight 1000, tracking −0.03em. `.u-poster`
+(hero moments) adds `text-transform: uppercase` — Latin only; Bangla glyphs are
+unaffected and never letter-spaced (see below).
 
 ### Scale
 
 | Element         | Size                          | Weight  | Tracking |
 | --------------- | ----------------------------- | ------- | -------- |
-| H1 (hero)       | `clamp(3rem, 8vw, 6.2rem)`    | 900     | -0.04em  |
-| H1 (page)       | `clamp(2.5rem, 5vw, 3.75rem)` | 900     | -0.02em  |
-| H2              | `clamp(2rem, 4vw, 3rem)`      | 700–900 | -0.02em  |
+| H1 (hero)       | `clamp(3rem, 8vw, 6.2rem)`    | 1000    | −0.03em  |
+| H1 (page)       | `clamp(2.5rem, 5vw, 3.75rem)` | 1000    | −0.03em  |
+| H2              | `clamp(2rem, 4vw, 3rem)`      | 700–1000 | −0.03em |
 | H3              | `1.25–1.5rem`                 | 700–900 | —        |
 | Body            | `1rem` / `1.05rem`            | 400     | —        |
 | Lead            | `1.125–1.25rem`               | 400     | —        |
@@ -120,8 +129,8 @@ Bangla is a **first-class** language here, not a translation afterthought.
 - `html[lang="bn"]` raises body line-height to **1.85**. Bangla glyphs carry taller
   ascenders and descenders than Latin; the default clips them visually.
 - Never letter-space Bangla (`letter-spacing: 0` is forced in `lang="bn"`).
-- Bangla display type is set in Noto Serif Bengali, never Playfair — Playfair has
-  no Bangla coverage and the browser will silently fall back mid-word.
+- Bangla display type is set in Noto Sans Bengali — the display stack resolves
+  to it for every Bangla headline, so no mid-word fallback.
 - Every component that carries a string carries both languages. A missing Bangla
   string is a build-time review item, not a runtime blank.
 
@@ -185,6 +194,40 @@ collapses ~22 sites into one.
 open, so nothing is requested from Google until a visitor asks. Frames are
 sandboxed. Folder browsing (`embeddedfolderview`) is likewise click-to-load.
 
+### VideoHero / VideoCard / VideoShelf (v2.0)
+
+The hero's right column is no longer the profile card — it is the **latest
+channel upload on a 16:9 stage**: thumbnail, red LATEST chip, neon corner
+ticks, a gradient leg for the overlay title, and a hover-mounted silent
+preview frame. `VideoCard` is the library unit (REC badge, neon category
+label, date, verbatim title); hovering it swaps in the same muted preview.
+`VideoShelf` is the chronological grid with series filters — cards FLIP to
+their new positions over 300ms when the filter changes (skipped entirely
+under prefers-reduced-motion). The whole media area is one link to the watch
+page, so keyboard and touch visitors get the identical destination.
+
+### StackSlider (v2.0)
+
+The recommendation section: a monthly-budget range input and a grid that
+re-sorts in real time. Fits-first ordering (highest price that fits, then
+cheapest unlock), dimmed over-budget cards with an "unlocks at $X" line. The
+free rows are drawn from the live flagship catalogue — they are the same apps,
+described with the same restraint.
+
+### ReadAlongVideo (v2.0)
+
+A note's channel companion: thumbnail + red play, click-to-load
+youtube-nocookie frame, sticky (`self-start lg:sticky top-24`) beside the
+article column. Renders nothing when the note's video id is missing from the
+registry — fail closed, like the Drive sync.
+
+### NewsletterSignup (v2.0)
+
+Typewriter placeholder cycling real pitches (pauses while the field holds
+text; static under reduced-motion). Submit composes a mailto — the honest
+behaviour for a static site with no backend, and stated as such under the
+field.
+
 ### NoteCard
 
 Cream surface, type chip + year, serif title, summary clamp, reading time.
@@ -204,6 +247,7 @@ inherit the border colour.
 | Colour / opacity | 200ms    | ease-out                         |
 | Nav background   | 300ms    | ease                             |
 | Section reveal   | 600ms    | ease-out                         |
+| Filter shuffle   | 300ms    | `cubic-bezier(0.22, 1, 0.36, 1)` (FLIP, v2.0) |
 
 **Contract:** animate only meaningful state changes. A decorative loop is noise.
 
@@ -273,40 +317,59 @@ Listing a private file's title on a public site is the failure this prevents.
 
 ---
 
-## 7. Dark theme
+## 7. Theme system — cinema default, light opt-in
 
-Dark mode is a variable remap, not a component rewrite. The palette tokens in
-`src/index.css` (`@theme`) are single CSS variables; a `.dark` scope on
-`<html>` redefines them and every utility — including `/alpha` variants, which
-compile to color-mix over the variable — flips with it. Where a token plays
-two roles (e.g. `forest-900` is both the primary text on light surfaces and a
-section background), the majority role is remapped and the minority role gets
+v2.0 inverts the v1.4 arrangement: **the cinema (black) theme is the default for
+every visitor**, and the agricultural paper palette returns under `html.light`.
+The mechanism is unchanged — a variable remap, not a component rewrite. The
+palette tokens in `src/index.css` (`@theme`) are single CSS variables; a
+`.light` scope on `<html>` redefines them and every utility — including `/alpha`
+variants, which compile to color-mix over the variable — flips with it. Where a
+token plays two roles, the majority role is remapped and the minority role gets
 an explicit scoped rescue rule (unlayered CSS beats `@layer utilities`).
 
-| Token (light value)      | Dark value                        |
-| ------------------------ | --------------------------------- |
-| cream-50/100/200/300/400 | forest-900 `#0a2e1a` → forest-950 `#061a10` ramp |
-| forest-900 (text)        | `#eaf2ea` pale                    |
-| forest-700 (labels)      | `#cfe3d2`                         |
-| forest-500               | `#8fc79b`                         |
-| forest-300 (hairlines)   | `#24523a`                         |
-| moss-400/500/600         | `#93b199` – `#a3bfa8`             |
-| gold-500/600             | `#e3ba45` (gold-400 unchanged)    |
-| forest-950/900/800/700/600/400, gold-400, gold-300 | unchanged (inverse sections, brand buttons, accent) |
+| Token (cinema value)     | `.light` value                     |
+| ------------------------ | ---------------------------------- |
+| cream-100 (page)         | `#f7f3ec` (cream page)             |
+| cream-50/200             | `#fdfbf7` / `#efe8dc`              |
+| cream-300/400, forest-300| `#dce8dc` / `#d6e4d7` hairlines    |
+| forest-900 (text)        | `#0a2e1a` forest ink               |
+| forest-500 (accent)      | `#267643`                          |
+| forest-400               | `#4ab870`                          |
+| forest-700 (labels)      | `#164a2d`                          |
+| moss-400/500/600         | `#566e58` / `#475f4d` / `#596d5c`  |
+| gold-400                 | `#c9a227`                          |
+| gold-500/600             | `#7e6517` / `#6a530f`              |
+| signal-500               | `#c21a12` (AA with white)          |
+| neon-400                 | `#7e6517` (AA on cream)            |
+| volt-500                 | `#1e3f9e`                          |
 
-Rescues that keep the two-role tokens honest: `.bg-forest-900` stays
-`#061a10`; `.text-cream-100` stays `#f7f3ec`; gold CTAs keep dark ink; solid
-`bg-white` / `bg-white/70` surfaces (photo backings, filter inputs, stat
-cards, the repository panel) restore the full light palette on their subtree
-so their ink stays dark. Translucent whites (`bg-white/10`, `/40`) are glass
-on dark and stay on the dark palette.
+Rescues that keep the two-role tokens honest: `.bg-forest-900` stays black in
+cinema and forest in light; `.text-cream-100` stays light; neon CTAs keep dark
+ink; solid `bg-white` / `bg-white/70` surfaces (photo backings, filter inputs,
+Drive document cards, the QR panel) restore the light palette on their subtree
+so their ink stays dark. Translucent whites (`bg-white/10`, `/40`) are glass on
+the black stage and stay on the dark palette.
 
-Mechanics: system preference by default, manual choice persisted in
-localStorage (`theme`), applied by an inline boot script in `index.html`
-before first paint (no white flash); the header toggle is stateless — both
-sun/moon icons render and CSS on `html.dark` swaps visibility, so
-prerendered and hydrated markup are identical and the toggle cannot cause a
-hydration mismatch. `theme-color` follows the active theme.
+Mechanics: cinema is the default for everyone — the boot script in `index.html`
+adds `.light` ONLY when localStorage says the visitor explicitly chose it
+(`theme = "light"`, set by ThemeToggle). The system preference is deliberately
+not consulted: the brief for this build is a black stage, and honouring a light
+system preference would recreate the white-flash-on-first-paint bug the boot
+script exists to prevent. `theme-color` follows the active theme (`#050506` /
+`#f7f3ec`). The header toggle is stateless — both sun/moon icons render and CSS
+on `html.light` swaps visibility, so prerendered and hydrated markup are
+identical and the toggle cannot cause a hydration mismatch.
+
+`scripts/theme-shots.mjs` still screenshots both palettes by setting
+localStorage before load — the semantics it relies on (absent/"dark" = cinema,
+"light" = paper) are unchanged.
+
+The film grain is part of the cinema theme, not a theme variant: a fixed
+full-viewport SVG-turbulence overlay (`.grain-fixed`, ~7% opacity, 6-step
+position jitter) plus a per-section grain on the hero (`.paper-noise`, kept
+name for call-site compatibility). In `.light` the overlay is hidden entirely —
+paper does not get grain.
 
 ---
 
@@ -316,7 +379,7 @@ Target: **WCAG 2.1 AA**.
 
 | Area          | Rule                                                                                                                                                                    |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Focus         | `:focus-visible` → 3px `gold-400` outline, 2px offset. Programmatic heading focus (route change) is `outline-none` — it is a screen-reader handoff, not a keyboard stop |
+| Focus         | `:focus-visible` → 3px accent outline (`gold-400`/`neon-400` by theme), 2px offset. Programmatic heading focus (route change) is `outline-none` — it is a screen-reader handoff, not a keyboard stop |
 | Skip link     | First focusable element, visible on focus, targets `#main`                                                                                                              |
 | Headings      | One `h1` per page, no level skipped. Route change moves focus to it                                                                                                     |
 | Route change  | Scrolls to top **and** focuses the `h1` so screen-reader users are not left at the top of an unchanged-sounding page                                                    |
@@ -344,6 +407,10 @@ Things that must not appear, and why.
 | Rendering each source line as its own paragraph     | Markdown is soft-wrapped; this shatters sentences with paragraph gaps                                  |
 | Inventing a "Blockchain Supply Chains" deliverable  | It is a proposal, not shipped work. Relabelled **Policy & Traceability**                               |
 | Adding an API key because a feature would be easier | The build fails. That is the point of the gate                                                         |
+| Faking a Patreon/tier backend the site doesn't have | The newsletter form composes an email; support is stated as "not set up yet". A pretend subscribe button is the `monir@example.com` bug again |
+| Recording view counts or video durations in the registry | Both change daily; a static build cannot keep them honest. Titles, dates and ids only (from the channel RSS) |
+| Gating a state update inside `startViewTransition` callbacks | A hidden/backgrounded document never runs the callback — the update silently vanishes (caught in the stack slider) |
+| YouTube frames mounted without interaction          | Hover-to-preview mounts the iframe on hover only; the read-along player is click-to-load. Nothing is requested from YouTube until the visitor asks |
 
 ---
 
@@ -491,3 +558,51 @@ The audit found failures no screenshot showed. Cause was the palette, not scatte
   point itself is exercised against a mock service by
   `scripts/action-smoke.mjs` on every `npm test` — so a broken probe fails the
   test run rather than a deploy.
+
+**v2.0** — the cinema retheme (the "tech YouTuber home" build).
+
+The brief: take the YouTuber-homepage theme — pure black stage, film grain,
+signal red, neon yellow, electric blue, heavy display sans, video-first
+composition — and apply it to this portfolio without breaking a single
+engineering rule of this document. Everything below is measured, not vibes:
+
+- **Palette.** Cinema default (§2, §7): black stage, signal red, neon yellow,
+  electric blue; gold kept as a neon alias so legacy components flip. The
+  agricultural paper palette survives intact as `html.light` — every value from
+  the v1.2 measured pass is unchanged. Same token names, new values; components
+  did not need a colour migration.
+- **Typography.** Display face is now DM Sans Variable at weight 1000 (the
+  poster weight of the grotesque we already ship — no new font bytes, one
+  preload serves body and display). Playfair demoted; Bangla display is Noto
+  Sans Bengali at 1000.
+- **Video spine.** `src/content/videos.ts` is a registry of the author's real
+  AgriWisdomBd uploads (ids/titles/dates transcribed from the channel RSS,
+  2026-12-07). Home leads with the latest upload on a 16:9 stage
+  (`VideoHero`); the library section filters by series with a 300ms FLIP
+  shuffle (`VideoShelf`). Hover plays a silent, muted, controls-less preview
+  via youtube-nocookie; the frame is mounted only while hovering.
+- **Read-along.** Notes gained an optional `video` id; `NoteDetail` renders a
+  sticky click-to-load player beside the article when the note has a channel
+  companion (greenloop-3, nutrient-management ship linked).
+- **Recommendations.** The price-range slider ("what the stack costs at $X")
+  re-sorts in real time; free rows come from the live flagship catalogue, the
+  three priced rows are vendor list prices transcribed in
+  `src/content/recommendations.ts`. The re-sort is direct — the View
+  Transitions wrapper was removed after the headless run proved it could
+  swallow updates.
+- **Newsletter.** Typewriter placeholder cycling real pitches; submit composes
+  an email (no backend exists, and none is faked). Patreon-style support is
+  stated as not set up.
+- **Scroll accents.** Sections carry `data-accent`; an IntersectionObserver
+  moves the page-level `--accent` token and the fixed progress rail follows —
+  the theme's section-break colour shifts.
+- **Chrome.** Red monogram, red language button, black glass nav, grain
+  overlay, neon focus ring (gold-on-black before it), red selection.
+- **Hosts & CSP.** `youtube-nocookie.com`, `i.ytimg.com`, `img.youtube.com`
+  added to `ALLOWED_HOSTS`; `frame-src` extended for the nocookie embed. No API
+  key, no fetch — iframe + `<img>` only, so §7's no-credential constraint
+  holds unchanged.
+- **OG card.** Satori palette follows the cinema tokens.
+- **Tests.** `render-smoke` expectations updated to the new headline; all
+  gates (`verify-content`, prerender audit, `verify-no-secrets`, script tests,
+  render smoke) pass on this build.

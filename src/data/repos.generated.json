@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:08:26.979Z",
+  "generatedAt": "2026-12-06T22:13:10.707Z",
   "source": "moniruzjaman",
   "total": 55,
   "scanned": 84,
@@ -17,7 +17,7 @@
       "description": "Built for the field, documented for the future.",
       "language": "TypeScript",
       "topics": [],
-      "pushedAt": "2026-12-06T22:07:19Z",
+      "pushedAt": "2026-12-06T22:12:21Z",
       "createdAt": "2026-10-15T15:11:20Z",
       "url": "https://github.com/moniruzjaman/portfolio",
       "live": "https://moniruzjaman.github.io/portfolio/",
@@ -27,8 +27,8 @@
         "github-pages"
       ],
       "brand": {
-        "name": "Abu Md. Moniruzjaman",
-        "themeColor": "#f7f3ec",
+        "name": "Agri Wisdom",
+        "themeColor": "#030304",
         "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
         "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
         "source": "html"

@@ -5,6 +5,7 @@ import { useDocumentMeta } from "@/lib/seo";
 import { LangProvider } from "@/lib/i18n";
 import { Nav, Footer } from "@/components/Chrome";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { AccentScroll } from "@/components/AccentScroll";
 import { useRouteReset } from "@/components/Section";
 import Home from "@/pages/Home";
 import Works from "@/pages/Works";
@@ -59,6 +60,11 @@ function Shell() {
       <a href="#main" className="u-skip-link">
         Skip to content
       </a>
+
+      {/* v2.0 cinema chrome: scroll accent rail + the fixed film grain.
+          Both are pure presentation — aria-hidden, pointer-events none. */}
+      <AccentScroll />
+      <div className="grain-fixed" aria-hidden="true" />
 
       <Nav onSearch={() => setSearchOpen(true)} />
 

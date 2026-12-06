@@ -17,6 +17,13 @@ export type Note = {
   featured: boolean;
   readingTime: number;
   body: string;
+  /**
+   * Optional channel companion — a video id from src/content/videos.ts.
+   * NoteDetail renders it as a sticky "read along" player; the label shown
+   * is the video's own registry title, so the note cannot drift from the
+   * channel. A note without a matching registry entry renders no player.
+   */
+  video?: string;
 };
 
 import { krishakCard } from "./notes/krishak-card-roadmap";

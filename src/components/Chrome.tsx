@@ -44,7 +44,7 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-forest-200 bg-cream-100/90 shadow-[0_8px_32px_rgba(10,46,26,0.08)] backdrop-blur-xl"
+          ? "border-b border-cream-300 bg-cream-100/90 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
@@ -54,13 +54,13 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
           className="group flex min-h-11 min-w-11 items-center gap-3"
           aria-label={`${author.initials} ${author.short} — ${author.name}`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest-900 font-serif text-sm font-black text-gold-400 transition-transform group-hover:-rotate-6">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-signal-500 text-sm font-black text-white transition-transform group-hover:-rotate-6">
             {author.initials}
           </span>
           {/* Real whitespace between the spans: the visible text must read "AM MONIRUZJAMAN" so it matches the link's accessible name. */}{" "}
           <span className="hidden text-sm font-black tracking-[0.18em] text-forest-900 sm:block">
             {author.short.toUpperCase()}
-            <span aria-hidden="true" className="text-gold-500 after:content-['.']" />
+            <span aria-hidden="true" className="text-signal-400 after:content-['.']" />
           </span>
         </Link>
 
@@ -72,7 +72,7 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
               aria-current={location.startsWith(l.href) ? "page" : undefined}
               className={`u-eyebrow transition-colors hover:text-forest-900 ${
                 location.startsWith(l.href)
-                  ? "text-forest-900 after:ml-2 after:inline-block after:h-1 after:w-1 after:rounded-full after:bg-gold-400 after:align-middle after:content-['']"
+                  ? "text-forest-900 after:ml-2 after:inline-block after:h-1 after:w-1 after:rounded-full after:bg-signal-500 after:align-middle after:content-['']"
                   : "text-moss-500"
               }`}
             >
@@ -99,7 +99,7 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
             href={langSwitchHref}
             hrefLang={lang === "en" ? "bn" : "en"}
             aria-label={`${lang === "en" ? "বাংলা" : "EN"} — ${t("Switch language", "ভাষা পরিবর্তন")}`}
-            className="flex min-h-11 items-center rounded-full bg-forest-900 px-5 font-mono text-[11px] font-bold text-cream-100 transition-transform hover:-translate-y-0.5 active:scale-95"
+            className="flex min-h-11 items-center rounded-full bg-signal-500 px-5 font-mono text-[11px] font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-95"
           >
             {lang === "en" ? "বাংলা" : "EN"}
           </a>
@@ -116,7 +116,7 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
       </div>
 
       {open && (
-        <nav className="border-t border-forest-200 bg-cream-100 lg:hidden" aria-label="Mobile">
+        <nav className="border-t border-cream-300 bg-cream-100 lg:hidden" aria-label="Mobile">
           <div className="u-container flex flex-col py-3">
             {LINKS.map((l) => (
               <Link
@@ -139,10 +139,10 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
 export function Footer() {
   const { t } = useI18n();
   return (
-    <footer className="border-t border-forest-200 bg-cream-50 px-5 py-12 sm:px-8 lg:px-12">
+    <footer className="border-t border-cream-300 bg-cream-50 px-5 py-12 sm:px-8 lg:px-12">
       <div className="u-container flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-sm">
-          <p className="font-serif text-lg font-black text-forest-900">{author.name}</p>
+          <p className="text-lg font-black text-forest-900">{author.name}</p>
           <p className="mt-2 text-sm leading-relaxed text-moss-500">
             {author.role} · {author.org}
             <br />
@@ -200,7 +200,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${s.label} (opens in a new tab)`}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-forest-300 text-moss-500 transition-colors hover:border-forest-500 hover:bg-white hover:text-forest-900"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-cream-300 text-moss-500 transition-colors hover:border-signal-500 hover:bg-white hover:text-forest-900"
                 >
                   <Icon size={15} />
                 </a>

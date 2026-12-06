@@ -12,6 +12,7 @@ export const nutrient: Omit<Note, "readingTime"> = {
   tags: ["aman", "spad", "nutrition", "yield", "cost"],
   expertise: ["horticulture", "ipm"],
   featured: true,
+  video: "7kTBmAMClus", // "সার সুপারিশমালা হাতবই'২০২৪" — the fertiliser handbook walkthrough from the channel
   body: `## The argument
 
 Blanket urea recommendations treat a field as average. A field is not average. T.

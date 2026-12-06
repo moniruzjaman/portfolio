@@ -12,6 +12,7 @@ export const greenloop: Omit<Note, "readingTime"> = {
   tags: ["circular-economy", "blockchain", "residue", "asia-pacific"],
   expertise: ["policy", "horticulture"],
   featured: true,
+  video: "WW7olZ1YALs", // "Greenloop 3.0: Cyber-Organic Agriculture Revolution" — the system overview from the channel
   body: `## The framing
 
 Bangladesh burns a significant share of its paddy residue every year. The smoke is

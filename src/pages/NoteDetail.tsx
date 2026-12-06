@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { noteBySlug, notes, NOTE_TYPE_LABEL } from "@/content/notes";
 import { graphById } from "@/components/KnowledgeGraph";
 import { Chip } from "@/components/Section";
+import { ReadAlongVideo } from "@/components/ReadAlongVideo";
 import { useI18n } from "@/lib/i18n";
 import { NotFound } from "./NotFound";
 
@@ -43,7 +44,7 @@ function renderInline(text: string, keyPrefix: string) {
     else out.push(<em key={key}>{tok.slice(1, -1)}</em>);
     last = m.index + tok.length;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(text.slice(last, m.index));
   return out;
 }
 
@@ -182,7 +183,7 @@ export default function NoteDetail() {
   if (!note) return <NotFound />;
 
   const related = notes
-    .filter((n) => n.slug !== note.slug && n.tags.some((t) => note.tags.includes(t)))
+    .filter((n) => n.slug !== note.slug && n.tags.some((tag) => note.tags.includes(tag)))
     .slice(0, 3);
 
   return (
@@ -222,8 +223,20 @@ export default function NoteDetail() {
         </header>
 
         <div className="px-5 py-14 sm:px-8 lg:px-12">
-          <div className="u-container max-w-3xl">
-            <div className="prose-none">{renderMarkdown(note.body)}</div>
+          <div className="u-container max-w-6xl">
+            {note.video ? (
+              /* Read-along layout: article + sticky channel companion (v2.0) */
+              <div className="grid gap-12 lg:grid-cols-[1fr_340px]">
+                <div className="min-w-0">
+                  <div className="prose-none max-w-3xl">{renderMarkdown(note.body)}</div>
+                </div>
+                <ReadAlongVideo videoId={note.video} />
+              </div>
+            ) : (
+              <div className="max-w-3xl">
+                <div className="prose-none">{renderMarkdown(note.body)}</div>
+              </div>
+            )}
 
             {/* expertise links */}
             <div className="mt-14 flex flex-wrap gap-2 border-t border-forest-300 pt-8">

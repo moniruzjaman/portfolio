@@ -93,12 +93,13 @@ export function VideoCard({ video, compact = false }: { video: ChannelVideo; com
         </p>
       </div>
 
-      {/* deep link into the in-site library */}
       <Link
         href={`/videos/${video.slug}`}
-        className="sr-only"
         aria-label={`${video.title} — ${t("details", "বিস্তারিত")}`}
-      />
+        className="mx-5 mb-4 inline-flex min-h-11 items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-azure-400 hover:text-azure-300"
+      >
+        {t("Video details", "ভিডিওর বিস্তারিত")} <ArrowUpRight size={12} aria-hidden="true" />
+      </Link>
     </article>
   );
 }

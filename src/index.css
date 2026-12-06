@@ -26,7 +26,7 @@
   --color-ink-700: #1e1e24; /* strong hairlines */
   --color-ink-600: #292930; /* borders on black */
   --color-ink-500: #3a3a42; /* soft borders, graph edges */
-  --color-ink-400: #6c6c76; /* decorative captions only (4.6:1 on 950) */
+  --color-ink-400: #777781; /* decorative captions only (4.7:1 on 950) */
   --color-ink-300: #94949e; /* muted text (7.2:1) */
   --color-ink-200: #b8b8c0; /* labels on dark (9.3:1) */
   --color-ink-100: #dcdce2;
@@ -57,10 +57,34 @@
   --color-azure-400: #3aaeff; /* electric blue on black (8.9:1) */
   --color-azure-300: #8fd0ff;
 
+  /* Compatibility palette for the retained works, library and expertise routes. */
+  --color-forest-950: #061a10;
+  --color-forest-900: #0a2e1a;
+  --color-forest-800: #103c25;
+  --color-forest-700: #164a2d;
+  --color-forest-600: #1a5c32;
+  --color-forest-500: #267643;
+  --color-forest-400: #4ab870;
+  --color-forest-300: #70c98a;
+  --color-forest-200: #a8d8b0;
+  --color-gold-600: #6a530f;
+  --color-gold-500: #7e6517;
+  --color-gold-400: #c9a227;
+  --color-gold-300: #e3ba45;
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #f7f3ec;
+  --color-cream-200: #efe8dc;
+  --color-cream-300: #dce8dc;
+  --color-cream-400: #d6e4d7;
+  --color-moss-500: #475f4d;
+  --color-moss-600: #596d5c;
+  --color-moss-400: #566e58;
+
   /* Type — v2.0: the committed DM Sans family carries both roles. Display
      resolves to weight 1000 (u-display); body to 400–500. No new font bytes. */
   --font-display: "DM Sans Variable", "Noto Sans Bengali Variable", system-ui, sans-serif;
   --font-sans: "DM Sans Variable", "Noto Sans Bengali Variable", system-ui, sans-serif;
+  --font-serif: "Playfair Display Variable", "Noto Serif Bengali Variable", Georgia, serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", monospace;
 
   /* Motion */

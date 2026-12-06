@@ -25,48 +25,35 @@
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f7f3ec" />
+    <meta name="theme-color" content="#050506" />
     <script>
-      // Theme boot — runs before first paint so a dark-preference visitor
-      // never sees a white flash. System preference by default; a manual
-      // choice (ThemeToggle) persists in localStorage and wins.
+      // Theme boot — runs before first paint. v2.0: the CINEMA (black) theme is
+      // the default for every visitor; the paper palette comes back only when
+      // the visitor explicitly chose it (localStorage "theme" = "light", set by
+      // ThemeToggle). The system preference is no longer consulted: the brief
+      // for this build is a black stage, and a flash of the old light theme is
+      // exactly the white-flash bug the v1.4 boot script existed to prevent.
       (function () {
-        var dark = false;
+        var light = false;
         try {
-          var saved = localStorage.getItem("theme");
-          dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          light = localStorage.getItem("theme") === "light";
         } catch (e) {}
-        if (dark) {
-          document.documentElement.classList.add("dark");
+        if (light) {
+          document.documentElement.classList.add("light");
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute("content", "#061a10");
+          if (m) m.setAttribute("content", "#f7f3ec");
         }
       })();
     </script>
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Writing feed (Atom)" />
 
-    <!-- Fonts: stable URLs under /fonts/ (works at any base path). The preloads
-         are the body font every page needs and the display font all headings
-         use — without the latter, its swap reflows long headings after first
-         paint and breaks the CLS budget (measured 0.055 on note pages under
-         Lighthouse mobile throttling). -->
+    <!-- Fonts: stable URLs under /fonts/ (works at any base path). The preload
+         is the body font every page needs — which, since v2.0, is also the
+         display face at weight 1000, so one file serves both and the swap
+         cannot reflow headings after first paint. -->
     <link
       rel="preload"
       href="/fonts/dm-sans-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/playfair-display-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/playfair-display-latin-wght-italic.woff2"
       as="font"
       type="font/woff2"
       crossorigin

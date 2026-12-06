@@ -14,12 +14,13 @@ const SITE_URL = `${process.env.SITE_ORIGIN || "https://moniruzjaman.github.io"}
 // Content-Security-Policy as defence in depth (GitHub Pages cannot set headers).
 // Deliberately minimal: no runtime network calls exist; images may come from any
 // https host because app icons/brand images point at the apps' own domains; the
-// Drive library preview is the only embedded frame. Dev is exempt — HMR needs
-// the inline eval this policy forbids.
+// Drive library preview and the click-to-load YouTube video frames (v2.0) are
+// the only embedded frames. Dev is exempt — HMR needs the inline eval this
+// policy forbids.
 const CSP =
   "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; " +
   "img-src 'self' data: https:; font-src 'self'; connect-src 'self'; " +
-  "frame-src https://drive.google.com https://docs.google.com; " +
+  "frame-src https://drive.google.com https://docs.google.com https://www.youtube-nocookie.com; " +
   "object-src 'none'; base-uri 'self'; form-action 'none'";
 
 export default defineConfig({

@@ -1,12 +1,3 @@
-/**
- * gen-static.mjs — writes the files that must agree with the deployment base path:
- *   public/404.html   GitHub Pages deep-link shim (needs the base to match)
- *   public/sitemap.xml, public/robots.txt   (need the absolute site URL)
- *
- * They used to be hand-written with "/portfolio/" and the site root baked in, which
- * disagreed with each other. Deriving all three from BASE_PATH / SITE_ORIGIN — the
- * same inputs vite.config.ts reads — removes that class of drift.
- */
 import { readFileSync, writeFileSync } from "node:fs";
 
 const BASE = process.env.BASE_PATH || "/portfolio/";
@@ -22,8 +13,17 @@ const noteSlugs = [...registry.matchAll(/from "\.\/notes\/([A-Za-z0-9_-]+)"/g)]
   .map((m) => readFileSync(`src/content/notes/${m[1]}.ts`, "utf8").match(/slug:\s*"([^"]+)"/)?.[1])
   .filter(Boolean);
 
+// Video slugs come straight from the video registry (src/content/videos.ts) —
+// every `slug:` in that file is a published video, so the sitemap, the
+// prerenderer (routePaths in src/lib/seo.ts) and the router can never disagree.
+const videoRegistry = readFileSync("src/content/videos.ts", "utf8");
+const videoSlugs = [...videoRegistry.matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1]);
+
 const paths = [
   "",
+  "videos",
+  "buy",
+  "subscribe",
   "works",
   "topics",
   "library",
@@ -32,6 +32,7 @@ const paths = [
   "about",
   ...repos.map((r) => `works/${r.slug}`),
   ...noteSlugs.map((s) => `notes/${s}`),
+  ...videoSlugs.map((s) => `videos/${s}`),
 ];
 // lastmod = build date. Notes and repos change via sync, so the build date is the
 // honest "this URL was last (re)generated" signal for both.

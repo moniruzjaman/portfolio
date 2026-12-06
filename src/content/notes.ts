@@ -1,5 +1,11 @@
 export type NoteType =
-  "policy-brief" | "field-guide" | "proposal" | "article" | "note" | "case-study";
+  | "policy-brief"
+  | "field-guide"
+  | "proposal"
+  | "article"
+  | "note"
+  | "case-study"
+  | "review";
 
 export type Note = {
   slug: string;
@@ -15,6 +21,9 @@ export type Note = {
   tags: string[];
   expertise: string[];
   featured: boolean;
+  /** Slug of the video (src/content/videos.ts) this piece reviews — enables
+      the floating read-while-watch player on the detail page. */
+  videoSlug?: string;
   readingTime: number;
   body: string;
 };
@@ -27,6 +36,7 @@ import { ipmGame } from "./notes/ipm-game-method";
 import { soilHealth } from "./notes/soil-health-media";
 import { plantation } from "./notes/plantation-tracker-system";
 import { greenhouse } from "./notes/greenhouse-advisory";
+import { greenloopReview } from "./notes/greenloop-3-system-review";
 
 /**
  * Notes are promoted from the author's own published record — the CV in
@@ -42,6 +52,7 @@ const RAW: Omit<Note, "readingTime">[] = [
   soilHealth,
   plantation,
   greenhouse,
+  greenloopReview,
 ];
 
 export const notes: Note[] = RAW.map((n) => ({
@@ -61,4 +72,5 @@ export const NOTE_TYPE_LABEL: Record<NoteType, { en: string; bn: string }> = {
   article: { en: "Article", bn: "নিবন্ধ" },
   note: { en: "Note", bn: "নোট" },
   "case-study": { en: "Case study", bn: "কেস স্টাডি" },
+  review: { en: "Written review", bn: "লিখিত রিভিউ" },
 };

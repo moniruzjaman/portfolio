@@ -39,6 +39,8 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
   const [open, setOpen] = useState(false);
   const { t, lang, langSwitchHref } = useI18n();
   const [location] = useLocation();
+  const legacySurface =
+    /^(?:\/bn)?\/(?:works|topics|library|expertise|notes|about)(?:\/|$)/.test(location);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -50,7 +52,7 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
+        scrolled || legacySurface
           ? "border-b border-ink-700 bg-ink-950/90 shadow-[0_8px_32px_rgba(10,46,26,0.08)] backdrop-blur-xl"
           : "bg-transparent"
       }`}

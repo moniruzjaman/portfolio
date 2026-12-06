@@ -20,7 +20,7 @@ export function useRouteReset() {
 export function SectionHeading({
   en,
   bn,
-  className = "text-gold-500",
+  className = "text-signal-400",
 }: {
   en: string;
   bn: string;
@@ -48,17 +48,17 @@ export function PageHeader({
   lang: "en" | "bn";
 }) {
   return (
-    <header className="border-b border-forest-300 px-5 pb-14 pt-36 sm:px-8 lg:px-12">
+    <header className="border-b border-ink-600 px-5 pb-14 pt-36 sm:px-8 lg:px-12">
       <div className="u-container max-w-4xl">
-        <p className="u-eyebrow mb-5 text-gold-500">{lang === "bn" ? eyebrowBn : eyebrowEn}</p>
+        <p className="u-eyebrow mb-5 text-signal-400">{lang === "bn" ? eyebrowBn : eyebrowEn}</p>
         <h1
           tabIndex={-1}
-          className="font-serif text-4xl font-black leading-[1.05] tracking-[-0.02em] text-forest-900 outline-none sm:text-6xl"
+          className="font-display text-4xl font-black leading-[1.05] tracking-[-0.02em] text-ink-50 outline-none sm:text-6xl"
         >
           {lang === "bn" ? titleBn : titleEn}
         </h1>
         {(ledeEn || ledeBn) && (
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-moss-500">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-300">
             {lang === "bn" ? ledeBn : ledeEn}
           </p>
         )}
@@ -69,7 +69,7 @@ export function PageHeader({
 
 export function Chip({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-forest-300 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-moss-500">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-600 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-300">
       {color && <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />}
       {children}
     </span>

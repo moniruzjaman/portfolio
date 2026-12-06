@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { repos } from "@/lib/data";
 import { summaryFor, titleFor } from "@/lib/curation";
 import { notes } from "@/content/notes";
+import { videos } from "@/content/videos";
 import { BASE_URL } from "@/lib/site";
 import { splitLangPath } from "@/lib/lang-url";
 import { LANGS } from "@/lib/lang-url";
@@ -107,12 +108,36 @@ type StaticMeta = { title: string; description: string; titleBn?: string; descri
 // in the language the /bn/ page actually renders.
 const STATIC_META: Record<string, StaticMeta> = {
   "/": {
-    title: "Abu Md. Moniruzjaman — Portfolio · Agricultural Extension & Digital Tools",
+    title: "Agri Wisdom — Abu Md. Moniruzjaman · Technology, tested in the field",
     description:
-      "Portfolio of Abu Md. Moniruzjaman — Additional Deputy Director (Horticulture), DAE Bangladesh, and builder of digital tools for smallholder farmers. Selected work, career, and field writing.",
-    titleBn: "আবু এম ডি মনিরুজ্জামান — পোর্টফোলিও · কৃষি সম্প্রসারণ ও ডিজিটাল টুলস",
+      "Agri Wisdom (@AgriWisdomBd) — the video-first channel hub of Abu Md. Moniruzjaman. Smart agriculture and technology tested in real fields: video library, written reviews, the $X buy list, newsletter and support.",
+    titleBn: "অ্যাগ্রি উইজডম — আবু এম ডি মনিরুজ্জামান · মাঠে পরীক্ষিত প্রযুক্তি",
     descriptionBn:
-      "আবু এম ডি মনিরুজ্জামান — কৃষি সম্প্রসারণ অধিদপ্তর (ডিএই), বাংলাদেশ; ক্ষুদ্র কৃষকদের জন্য ডিজিটাল টুল নির্মাতা। নির্বাচিত কাজ, কর্মজীবন ও মাঠপর্যায়ের লেখা।",
+      "অ্যাগ্রি উইজডম (@AgriWisdomBd) — আবু এম ডি মনিরুজ্জামানের ভিডিও-প্রথম চ্যানেল হাব। স্মার্ট কৃষি ও প্রযুক্তি, মাঠে পরীক্ষিত: ভিডিও লাইব্রেরি, লিখিত রিভিউ ও বাই গাইড।",
+  },
+  "/videos": {
+    title: "Videos — Agri Wisdom",
+    description:
+      "The channel library, time-sorted and filtered by category — smart agriculture, digital tools, soil & fertilizer, field essays. Hover to preview; Drive originals included.",
+    titleBn: "ভিডিও — অ্যাগ্রি উইজডম",
+    descriptionBn:
+      "চ্যানেল লাইব্রেরি, সময় অনুযায়ী সাজানো ও বিষয় অনুযায়ী ফিল্টার করা — স্মার্ট কৃষি, ডিজিটাল টুলস, মাটি ও সার, মাঠ প্রবন্ধ। প্রিভিউয়ের জন্য মাউস রাখুন; ড্রাইভ ওরিজিনালও এখানেই।",
+  },
+  "/buy": {
+    title: "What I'd Buy at $X — Agri Wisdom",
+    description:
+      "The standing gear list, re-sorted to any budget. Every pick carries its failure mode — a recommendation without one is a liability.",
+    titleBn: "$X-এ আমি কী কিনতাম — অ্যাগ্রি উইজডম",
+    descriptionBn:
+      "স্থায়ী গিয়ার লিস্ট, যেকোনো বাজেটে নতুন করে সাজে। প্রতিটি পছন্দের সাথে তার দুর্বলতাও লেখা।",
+  },
+  "/subscribe": {
+    title: "Newsletter & Support — Agri Wisdom",
+    description:
+      "Follow the channel for every video, the feed for the long-form — and support the field tests with memberships or a commission.",
+    titleBn: "নিউজলেটার ও সাপোর্ট — অ্যাগ্রি উইজডম",
+    descriptionBn:
+      "প্রতিটি ভিডিওর জন্য চ্যানেল ফলো করুন, লম্বা লেখার জন্য ফিড — মাঠ পরীক্ষাগুলো সাপোর্ট করুন।",
   },
   "/works": {
     title: "Work — Abu Md. Moniruzjaman",
@@ -145,12 +170,12 @@ const STATIC_META: Record<string, StaticMeta> = {
     descriptionBn: "প্রকৃত মাঠপর্যায়ের সিস্টেম থেকে গড়া দক্ষতা ম্যাপ — প্রকাশিত রিপোজিটরিগুলো কৃষি কর্মপ্রবাহে রূপান্তরিত।",
   },
   "/notes": {
-    title: "Writing — Abu Md. Moniruzjaman",
+    title: "Written Reviews — Agri Wisdom",
     description:
-      "Field guides, policy briefs and method notes on agricultural extension, soil health and digital tools for Bangladesh.",
-    titleBn: "লেখা — আবু এম ডি মনিরুজ্জামান",
+      "Long-form reviews, field guides and method notes that pair with the videos — written to be read, with the player floating beside you.",
+    titleBn: "লিখিত রিভিউ — অ্যাগ্রি উইজডম",
     descriptionBn:
-      "কৃষি সম্প্রসারণ, মাটির স্বাস্থ্য ও বাংলাদেশের ডিজিটাল টুলস নিয়ে মাঠ গাইড, নীতি সংক্ষেপ ও পদ্ধতি নোট।",
+      "ভিডিওর সাথে যুক্ত লম্বা রিভিউ, মাঠ গাইড ও পদ্ধতি নোট — পড়ার জন্য লেখা, পাশে ভেসে থাকা প্লেয়ারসহ।",
   },
   "/about": {
     title: "About — Abu Md. Moniruzjaman",
@@ -182,11 +207,11 @@ export function routeMeta(path: string, lang: Lang = "en"): RouteMeta {
     const ogTitle =
       l === "bn"
         ? p === "/"
-          ? "আবু এম ডি মনিরুজ্জামান — পোর্টফোলিও"
-          : title.split(" — আবু এম ডি মনিরুজ্জামান")[0]
+          ? "অ্যাগ্রি উইজডম — মাঠে পরীক্ষিত প্রযুক্তি"
+          : title.split(" — অ্যাগ্রি উইজডম")[0]
         : p === "/"
-          ? "Abu Md. Moniruzjaman — Portfolio"
-          : staticMeta.title.split(" — Abu Md. Moniruzjaman")[0];
+          ? "Agri Wisdom — Technology, tested in the field"
+          : staticMeta.title.split(" — Agri Wisdom")[0];
     return { title, description, ogType: "website", jsonLd, ogTitle };
   }
 
@@ -225,10 +250,38 @@ export function routeMeta(path: string, lang: Lang = "en"): RouteMeta {
     }
   }
 
+  if (p.startsWith("/videos/")) {
+    const v = videos.find((x) => x.slug === p.slice("/videos/".length));
+    if (v) {
+      return {
+        title: `${v.title} — ${l === "bn" ? "ভিডিও" : "Video"}`,
+        description: l === "bn" ? v.summaryBn : v.summary,
+        ogType: "website",
+        ogTitle: v.title,
+        jsonLd: [
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: v.title,
+            description: l === "bn" ? v.summaryBn : v.summary,
+            uploadDate: v.publishedAt,
+            thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
+            embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
+            author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
+          },
+          breadcrumb([
+            { name: "Videos", path: "/videos" },
+            { name: v.title, path },
+          ]),
+        ],
+      };
+    }
+  }
+
   if (p.startsWith("/notes/")) {
     const n = noteBySlug(p.slice("/notes/".length));
     if (n) {
-      const title = `${(l === "bn" ? n.titleBn || n.title : n.title)} — ${l === "bn" ? "লেখা" : "Writing"}`;
+      const title = `${(l === "bn" ? n.titleBn || n.title : n.title)} — ${l === "bn" ? "রিভিউ" : "Reviews"}`;
       const url = canonicalForLang(l, p);
       return {
         title,
@@ -250,7 +303,7 @@ export function routeMeta(path: string, lang: Lang = "en"): RouteMeta {
             inLanguage: ["en", "bn"],
           },
           breadcrumb([
-            { name: "Writing", path: "/notes" },
+            { name: "Reviews", path: "/notes" },
             { name: n.title, path },
           ]),
         ],
@@ -260,7 +313,7 @@ export function routeMeta(path: string, lang: Lang = "en"): RouteMeta {
 
   // Unknown paths render Not Found; noindex comes from 404.html + robots.
   return {
-    title: "Page not found — Abu Md. Moniruzjaman",
+    title: "Page not found — Agri Wisdom",
     description: "This page does not exist.",
     ogType: "website",
     jsonLd: [],
@@ -277,6 +330,9 @@ export const ogImageFor = (path: string): string =>
 /** Every routable path, for the prerenderer. Must agree with public/sitemap.xml. */
 export const routePaths: string[] = [
   "",
+  "/videos",
+  "/buy",
+  "/subscribe",
   "/works",
   "/topics",
   "/library",
@@ -285,6 +341,7 @@ export const routePaths: string[] = [
   "/about",
   ...repos.map((r) => `/works/${r.slug}`),
   ...notes.map((n) => `/notes/${n.slug}`),
+  ...videos.map((v) => `/videos/${v.slug}`),
 ];
 
 /**

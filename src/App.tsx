@@ -43,6 +43,8 @@ const SearchDialog = lazy(() =>
 function Shell() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [location] = useLocation();
+  const legacySurface =
+    /^(?:\/bn)?\/(?:works|topics|library|expertise|notes|about)(?:\/|$)/.test(location);
   useRouteReset();
   useDocumentMeta(location);
 
@@ -67,7 +69,7 @@ function Shell() {
       <Nav onSearch={() => setSearchOpen(true)} />
 
       <ErrorBoundary>
-        <main id="main">
+        <main id="main" className={legacySurface ? "legacy-surface" : undefined}>
           <Switch>
             {/* One route table, mirrored: Bangla lives under the /bn prefix
                 and renders the SAME components — language comes from the URL

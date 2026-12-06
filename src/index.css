@@ -26,7 +26,7 @@
   --color-ink-700: #1e1e24; /* strong hairlines */
   --color-ink-600: #292930; /* borders on black */
   --color-ink-500: #3a3a42; /* soft borders, graph edges */
-  --color-ink-400: #777781; /* decorative captions only (4.7:1 on 950) */
+  --color-ink-400: #7f7f89; /* decorative captions (5.3:1 on 950, 5:1 on 900) */
   --color-ink-300: #94949e; /* muted text (7.2:1) */
   --color-ink-200: #b8b8c0; /* labels on dark (9.3:1) */
   --color-ink-100: #dcdce2;
@@ -154,6 +154,29 @@
   .border-accent-live {
     border-color: var(--color-accent-live);
   }
+}
+
+/* The v1 work, library, expertise, notes and about routes remain available.
+   Keep their original paper/forest presentation while the new routes use ink. */
+.legacy-surface {
+  --color-ink-950: var(--color-cream-100);
+  --color-ink-900: var(--color-cream-50);
+  --color-ink-850: var(--color-cream-50);
+  --color-ink-800: var(--color-cream-200);
+  --color-ink-700: var(--color-forest-300);
+  --color-ink-600: var(--color-forest-300);
+  --color-ink-500: var(--color-forest-400);
+  --color-ink-400: var(--color-moss-500);
+  --color-ink-300: var(--color-moss-500);
+  --color-ink-200: var(--color-forest-700);
+  --color-ink-100: var(--color-forest-800);
+  --color-ink-50: var(--color-forest-900);
+  --color-signal-400: var(--color-signal-600);
+  --color-signal-300: var(--color-signal-600);
+  --color-azure-400: var(--color-azure-600);
+  --color-volt-400: var(--color-volt-600);
+  background-color: var(--color-cream-100);
+  color: var(--color-forest-900);
 }
 
 /* ── film grain ───────────────────────────────────────────

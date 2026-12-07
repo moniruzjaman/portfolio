@@ -31,6 +31,8 @@ export const ALLOWED_HOSTS = [
   "linkedin.com",
   "youtube.com",
   "facebook.com",
+  // TechCorrior is the canonical publishing home for the portfolio Blog tab.
+  "techcorrior.wordpress.com",
 ];
 
 export const hostOf = (u) => {

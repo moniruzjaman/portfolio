@@ -137,6 +137,12 @@ const STATIC_META: Record<string, StaticMeta> = {
     titleBn: "লাইব্রেরি — আবু এম ডি মনিরুজ্জামান",
     descriptionBn: "গুগল ড্রাইভে থাকা গবেষণা, নথি, উপস্থাপনা ও ভিডিও — সিঙ্কের সময় সূচিকৃত, সরাসরি প্রিভিউযোগ্য।",
   },
+  "/blog": {
+    title: "Blog — Abu Md. Moniruzjaman",
+    description: "Articles and reflections on agriculture, technology, public policy and practical innovation, published on TechCorrior.",
+    titleBn: "ব্লগ — আবু এম ডি মনিরুজ্জামান",
+    descriptionBn: "কৃষি, প্রযুক্তি, জননীতি ও বাস্তব উদ্ভাবন নিয়ে TechCorrior-এ প্রকাশিত নিবন্ধ ও অভিজ্ঞতা।",
+  },
   "/expertise": {
     title: "Expertise — Abu Md. Moniruzjaman",
     description:
@@ -280,6 +286,7 @@ export const routePaths: string[] = [
   "/works",
   "/topics",
   "/library",
+  "/blog",
   "/expertise",
   "/notes",
   "/about",

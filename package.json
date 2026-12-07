@@ -6,7 +6,7 @@
   "description": "Personal portfolio of Abu Md. Moniruzjaman \u2014 agricultural extension & digital tools, DAE Bangladesh",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/gen-static.mjs && node scripts/verify-content.mjs && tsc --noEmit && vite build && node scripts/prerender.mjs && node scripts/verify-no-secrets.mjs dist",
+    "build": "node scripts/sync-blog.mjs && node scripts/gen-static.mjs && node scripts/verify-content.mjs && tsc --noEmit && vite build && node scripts/prerender.mjs && node scripts/verify-no-secrets.mjs dist",
     "build:fast": "vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",

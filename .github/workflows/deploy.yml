@@ -48,7 +48,6 @@ jobs:
       # Keep the checked-in fallback current. If WordPress is briefly offline on
       # a later build, sync-blog.mjs can still render the last successful index.
       - name: Persist refreshed WordPress index
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

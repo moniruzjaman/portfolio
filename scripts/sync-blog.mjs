@@ -46,7 +46,7 @@ try {
   if (!Array.isArray(raw)) throw new Error("WordPress API response was not a posts array");
 
   const posts = raw
-    .filter((post) => post?.status === "publish" && post?.link && post?.title?.rendered)
+    .filter((post) => post?.link && post?.title?.rendered)
     .map((post) => {
       const terms = post?._embedded?.["wp:term"]?.flat?.() ?? [];
       const categories = terms

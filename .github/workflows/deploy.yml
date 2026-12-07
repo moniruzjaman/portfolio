@@ -1,3 +1,4 @@
+# Restored baseline: commit 34 (2026-11-28); this workflow keeps the Pages build gates active.
 name: Deploy portfolio
 
 on:

@@ -27,6 +27,7 @@ const paths = [
   "works",
   "topics",
   "library",
+  "blog",
   "expertise",
   "notes",
   "about",

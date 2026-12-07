@@ -22,6 +22,7 @@ const LINKS = [
   { href: "/works", en: "Work", bn: "কাজ" },
   { href: "/topics", en: "Topics", bn: "বিষয়" },
   { href: "/library", en: "Library", bn: "লাইব্রেরি" },
+  { href: "/blog", en: "Blog", bn: "ব্লগ" },
   { href: "/expertise", en: "Expertise", bn: "দক্ষতা" },
   { href: "/notes", en: "Writing", bn: "লেখা" },
   { href: "/about", en: "About", bn: "পরিচিতি" },

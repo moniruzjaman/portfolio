@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T11:43:50.514Z",
+  "generatedAt": "2026-12-07T09:30:41.852Z",
   "mode": "api-key",
   "root": {
     "folderId": "1ScEDrF86Oedhh37jyXEu_Hzje_fiFW9t"
@@ -22,6 +22,16 @@
       "descriptionBn": "নির্দেশিকা, প্রতিবেদন ও রেফারেন্স নথি।",
       "folderId": null,
       "items": [
+        {
+          "id": "1rdC8YoDf4Sk7p773q4eucJZlDwr5Duo5",
+          "ext": "pdf",
+          "title": "সফল নার্সারি উদ্যোক্তা ও নির্দেশিকা ২০০৮",
+          "kind": "pdf",
+          "mime": "application/pdf",
+          "modified": "2026-12-07T06:35:31.337Z",
+          "size": 21386202,
+          "path": []
+        },
         {
           "id": "1YFr0_UWx76_UabWBN-mkDkifxhuYtofR",
           "ext": "pdf",
@@ -3257,6 +3267,16 @@
       "folderId": null,
       "items": [
         {
+          "id": "1DwASXnJFHtzT54KvqR4_TAUHDidXG3MD",
+          "ext": "pptx",
+          "title": "nursery guidelines 2008",
+          "kind": "slides",
+          "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "modified": "2026-12-07T05:35:27.156Z",
+          "size": 58730,
+          "path": []
+        },
+        {
           "id": "13_liWUtdYKNzC5P1B13Znu9DAU2anDyC",
           "ext": "pptx",
           "title": "pesticide guide for BPH & YSH on rice",
@@ -4109,6 +4129,26 @@
       "descriptionBn": "ওয়ার্ড-ধরনের নথি ও অন্যান্য লেখা উপকরণ।",
       "folderId": null,
       "items": [
+        {
+          "id": "17Ujlu2XsTqRvNjbNqxnDHU0aQntETbn7",
+          "ext": "docx",
+          "title": "nursery inspection checklist",
+          "kind": "doc",
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "modified": "2026-12-07T06:27:10.534Z",
+          "size": 28740,
+          "path": []
+        },
+        {
+          "id": "1U93GrG0oOvHvj-SYQqgANS4Sl5d_vzKu",
+          "ext": "docx",
+          "title": "nursery inspection checklist",
+          "kind": "doc",
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "modified": "2026-12-07T05:47:26.719Z",
+          "size": 41451,
+          "path": []
+        },
         {
           "id": "1VnyJP22nFhskkgL1tBQ0GEvXohh6wQe4",
           "ext": "docx",

@@ -19,12 +19,14 @@ const BLOG_URL = "https://techcorrior.wordpress.com/";
 const FEED_URL = "https://techcorrior.wordpress.com/feed/";
 
 function formatDate(value: string, lang: "en" | "bn") {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
+  const [year, month, day] = value.slice(0, 10).split("-").map(Number);
+  if (![year, month, day].every(Number.isFinite) || !year || !month || !day) return "";
+  const date = new Date(Date.UTC(year, month - 1, day));
   return new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   }).format(date);
 }
 

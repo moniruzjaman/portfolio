@@ -24,6 +24,7 @@ const CASES = [
     "Research, documents, presentations and videos",
     "This page does not exist",
   ],
+  ["/portfolio/", "blog", "Ideas from the field.", "This page does not exist"],
   ["/portfolio/", "definitely-not-a-page", "This page does not exist", null],
   // Bangla URLs: the /bn/ prefix must render the Bangla prerender, not the
   // English page at a wrong path, and unknown bn paths must 404 like en ones.
@@ -31,11 +32,13 @@ const CASES = [
   // bn page, so a nav string would pass even when the body 404s.)
   ["/portfolio/", "bn/", "আমি ডিজিটাল টুল তৈরি করি", "This page does not exist"],
   ["/portfolio/", "bn/about", "যোগাযোগ", "এই পাতাটি নেই"],
+  ["/portfolio/", "bn/blog", "মাঠের অভিজ্ঞতা থেকে ভাবনা।", "এই পাতাটি নেই"],
   ["/portfolio/", "bn/works/web-krishiai-live", "web.krishiai.live", "এই পাতাটি নেই"],
   ["/portfolio/", "bn/definitely-not-a-page", "এই পাতাটি নেই", null],
   ["/", "works", "The live ecosystem", "This page does not exist"],
   ["/", "topics", "Research topics", "This page does not exist"],
   ["/", "library", "Research, documents, presentations and videos", "This page does not exist"],
+  ["/", "blog", "Ideas from the field.", "This page does not exist"],
 ];
 
 let failed = 0;

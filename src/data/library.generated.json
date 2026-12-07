@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T09:30:41.852Z",
+  "generatedAt": "2026-12-07T13:22:08.964Z",
   "mode": "api-key",
   "root": {
     "folderId": "1ScEDrF86Oedhh37jyXEu_Hzje_fiFW9t"
@@ -4135,18 +4135,8 @@
           "title": "nursery inspection checklist",
           "kind": "doc",
           "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          "modified": "2026-12-07T06:27:10.534Z",
-          "size": 28740,
-          "path": []
-        },
-        {
-          "id": "1U93GrG0oOvHvj-SYQqgANS4Sl5d_vzKu",
-          "ext": "docx",
-          "title": "nursery inspection checklist",
-          "kind": "doc",
-          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          "modified": "2026-12-07T05:47:26.719Z",
-          "size": 41451,
+          "modified": "2026-12-07T11:00:32.235Z",
+          "size": 28837,
           "path": []
         },
         {

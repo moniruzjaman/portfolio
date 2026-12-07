@@ -1,40 +1,15 @@
 {
-  "generatedAt": "2026-12-07T09:30:07.534Z",
+  "generatedAt": "2026-12-07T13:21:35.714Z",
   "source": "moniruzjaman",
   "total": 55,
   "scanned": 84,
   "channels": {
-    "github-pages": 39,
     "custom-domain": 6,
+    "github-pages": 39,
     "vercel": 23,
     "cloudflare": 5
   },
   "repos": [
-    {
-      "name": "portfolio",
-      "slug": "portfolio",
-      "title": "portfolio",
-      "description": "Built for the field, documented for the future.",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-12-07T09:28:42Z",
-      "createdAt": "2026-10-15T15:11:20Z",
-      "url": "https://github.com/moniruzjaman/portfolio",
-      "live": "https://moniruzjaman.github.io/portfolio/",
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/portfolio/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "Agri Wisdom",
-        "themeColor": "#030304",
-        "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
-        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
-        "source": "html"
-      },
-      "featured": false
-    },
     {
       "name": "cabi-diagnosis",
       "slug": "cabi-diagnosis",
@@ -54,7 +29,7 @@
         "self-reliance",
         "treatment"
       ],
-      "pushedAt": "2026-12-06T21:31:35Z",
+      "pushedAt": "2026-12-07T12:52:32Z",
       "createdAt": "2026-02-02T15:29:12Z",
       "url": "https://github.com/moniruzjaman/cabi-diagnosis",
       "live": "https://cabi.krishiai.live",
@@ -69,6 +44,31 @@
         "icon": "https://cabi.krishiai.live/favicon.png",
         "image": "https://cabi.krishiai.live/og-share.png",
         "source": "manifest"
+      },
+      "featured": false
+    },
+    {
+      "name": "portfolio",
+      "slug": "portfolio",
+      "title": "portfolio",
+      "description": "Built for the field, documented for the future.",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-07T09:54:54Z",
+      "createdAt": "2026-10-15T15:11:20Z",
+      "url": "https://github.com/moniruzjaman/portfolio",
+      "live": "https://moniruzjaman.github.io/portfolio/",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/portfolio/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "Abu Md. Moniruzjaman",
+        "themeColor": "#f7f3ec",
+        "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
+        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
+        "source": "html"
       },
       "featured": false
     },

@@ -15,6 +15,7 @@ import Notes from "@/pages/Notes";
 import NoteDetail from "@/pages/NoteDetail";
 import About from "@/pages/About";
 import Library from "@/pages/Library";
+import Blog from "@/pages/Blog";
 import { NotFound } from "@/pages/NotFound";
 
 // The search dialog is an overlay that renders nothing until ⌘K — split it out
@@ -75,6 +76,7 @@ function Shell() {
                 ["/works/:slug", WorkDetail],
                 ["/topics", Topics],
                 ["/library", Library],
+                ["/blog", Blog],
                 ["/expertise", Expertise],
                 ["/notes", Notes],
                 ["/notes/:slug", NoteDetail],

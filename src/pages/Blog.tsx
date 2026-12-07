@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { ArrowUpRight, Search, Rss } from "lucide-react";
 import { PageHeader, Chip } from "@/components/Section";
 import { useI18n } from "@/lib/i18n";
-import { asset } from "@/lib/site";
 import posts from "@/data/blog.generated.json";
 
 type BlogPost = {
@@ -127,7 +126,7 @@ export default function Blog() {
               {visible.map((post) => (
                 <article
                   key={post.id}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-forest-300 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-forest-400 hover:shadow-[0_16px_40px_rgba(10,46,26,0.08)]"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-forest-300 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-forest-400 hover:shadow-[0_16px_40px_rgba(10,46,26,0.08)]"
                 >
                   {post.image ? (
                     <a href={post.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">

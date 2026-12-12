@@ -1,15 +1,43 @@
 {
-  "generatedAt": "2026-12-11T19:31:18.318Z",
+  "generatedAt": "2026-12-12T18:09:19.056Z",
   "source": "moniruzjaman",
   "total": 56,
   "scanned": 85,
   "channels": {
     "custom-domain": 7,
-    "github-pages": 40,
     "vercel": 23,
-    "cloudflare": 5
+    "cloudflare": 5,
+    "github-pages": 40
   },
   "repos": [
+    {
+      "name": "web.krishiai.live",
+      "slug": "web-krishiai-live",
+      "title": "KrishiAI — বাংলাদেশ কৃষি AI প্ল্যাটফর্ম",
+      "description": "চাষাবাদের জন্য স্মার্ট ও নির্ভরযোগ্য। বাংলাদেশের কৃষকদের জন্য AI-চালিত স্মার্ট কৃষি প্ল্যাটফর্ম — ফসলের রোগ নির্ণয়, আবহাওয়া পরামর্শ, বাজার মূল্য, মাটি বিশ্…",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-12T11:02:20Z",
+      "createdAt": "2026-03-16T10:00:51Z",
+      "url": "https://github.com/moniruzjaman/web.krishiai.live",
+      "live": "https://web-krishiai-live.vercel.app",
+      "customDomain": "https://web.krishiai.live",
+      "pages": "https://moniruzjaman.github.io/web.krishiai.live/",
+      "channels": [
+        "custom-domain",
+        "vercel",
+        "cloudflare",
+        "github-pages"
+      ],
+      "brand": {
+        "name": "KrishiAI",
+        "themeColor": "#0b6623",
+        "icon": "https://web.krishiai.live/icons/icon-192.png",
+        "image": "https://web.krishiai.live/og-image.jpeg",
+        "source": "manifest"
+      },
+      "featured": false
+    },
     {
       "name": "cabi-diagnosis",
       "slug": "cabi-diagnosis",
@@ -29,7 +57,7 @@
         "self-reliance",
         "treatment"
       ],
-      "pushedAt": "2026-12-11T11:08:00Z",
+      "pushedAt": "2026-12-12T11:01:39Z",
       "createdAt": "2026-02-02T15:29:12Z",
       "url": "https://github.com/moniruzjaman/cabi-diagnosis",
       "live": "https://cabi.krishiai.live",
@@ -54,7 +82,7 @@
       "description": "একটি সম্পূর্ণ ফিচার-সমৃদ্ধ বাংলা ই-বুক — পড়ুন, শুনুন, শেয়ার করুন। এই রিপোজিটরি GitHub Pages-এ হোস্ট করা একটি স্ট্যাটিক ওয়েব ই-বুক রিডার ধারণ করে, সাথে আছে…",
       "language": "HTML",
       "topics": [],
-      "pushedAt": "2026-12-10T22:29:59Z",
+      "pushedAt": "2026-12-11T23:19:35Z",
       "createdAt": "2026-10-12T04:28:55Z",
       "url": "https://github.com/moniruzjaman/rashtra_teen_chokhe",
       "live": null,
@@ -67,6 +95,31 @@
         "name": "রাষ্ট্রকে দেখা তিন চোখে",
         "icon": "https://moniruzjaman.github.io/rashtra_teen_chokhe/cover.jpg",
         "image": "https://moniruzjaman.github.io/rashtra_teen_chokhe/og-image.jpg",
+        "source": "html"
+      },
+      "featured": false
+    },
+    {
+      "name": "portfolio",
+      "slug": "portfolio",
+      "title": "portfolio",
+      "description": "Built for the field, documented for the future.",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-11T19:31:50Z",
+      "createdAt": "2026-10-15T15:11:20Z",
+      "url": "https://github.com/moniruzjaman/portfolio",
+      "live": "https://moniruzjaman.github.io/portfolio/",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/portfolio/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "Abu Md. Moniruzjaman",
+        "themeColor": "#f7f3ec",
+        "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
+        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
         "source": "html"
       },
       "featured": false
@@ -108,31 +161,6 @@
         "icon": "https://moniruzjaman.github.io/diagnostic-field-guide/icons/icon-192.png",
         "image": "https://moniruzjaman.github.io/diagnostic-field-guide/og-image.jpg?v=5",
         "source": "manifest"
-      },
-      "featured": false
-    },
-    {
-      "name": "portfolio",
-      "slug": "portfolio",
-      "title": "portfolio",
-      "description": "Built for the field, documented for the future.",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-12-10T18:08:47Z",
-      "createdAt": "2026-10-15T15:11:20Z",
-      "url": "https://github.com/moniruzjaman/portfolio",
-      "live": "https://moniruzjaman.github.io/portfolio/",
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/portfolio/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "Abu Md. Moniruzjaman",
-        "themeColor": "#f7f3ec",
-        "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
-        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
-        "source": "html"
       },
       "featured": false
     },
@@ -339,34 +367,6 @@
         "themeColor": "#006a4e",
         "icon": "https://moniruzjaman.github.io/bangladesh-zindabad/og-image.jpg",
         "image": "https://moniruzjaman.github.io/bangladesh-zindabad/og-image.jpg",
-        "source": "manifest"
-      },
-      "featured": false
-    },
-    {
-      "name": "web.krishiai.live",
-      "slug": "web-krishiai-live",
-      "title": "KrishiAI — বাংলাদেশ কৃষি AI প্ল্যাটফর্ম",
-      "description": "চাষাবাদের জন্য স্মার্ট ও নির্ভরযোগ্য। বাংলাদেশের কৃষকদের জন্য AI-চালিত স্মার্ট কৃষি প্ল্যাটফর্ম — ফসলের রোগ নির্ণয়, আবহাওয়া পরামর্শ, বাজার মূল্য, মাটি বিশ্…",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-11-19T00:09:28Z",
-      "createdAt": "2026-03-16T10:00:51Z",
-      "url": "https://github.com/moniruzjaman/web.krishiai.live",
-      "live": "https://web-krishiai-live.vercel.app",
-      "customDomain": "https://web.krishiai.live",
-      "pages": "https://moniruzjaman.github.io/web.krishiai.live/",
-      "channels": [
-        "custom-domain",
-        "vercel",
-        "cloudflare",
-        "github-pages"
-      ],
-      "brand": {
-        "name": "KrishiAI",
-        "themeColor": "#0b6623",
-        "icon": "https://web.krishiai.live/icons/icon-192.png",
-        "image": "https://web.krishiai.live/og-image.jpeg",
         "source": "manifest"
       },
       "featured": false

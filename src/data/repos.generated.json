@@ -1,15 +1,85 @@
 {
-  "generatedAt": "2026-12-12T18:09:19.056Z",
+  "generatedAt": "2026-12-13T17:38:33.165Z",
   "source": "moniruzjaman",
   "total": 56,
   "scanned": 85,
   "channels": {
     "custom-domain": 7,
     "vercel": 23,
-    "cloudflare": 5,
-    "github-pages": 40
+    "github-pages": 40,
+    "cloudflare": 5
   },
   "repos": [
+    {
+      "name": "diagnosis_game",
+      "slug": "diagnosis-game",
+      "title": "ধানের ডাক্তার সিমুলেশন (Smart Farmer Simulation)",
+      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
+      "language": "HTML",
+      "topics": [],
+      "pushedAt": "2026-12-13T16:25:32Z",
+      "createdAt": "2026-03-06T19:21:29Z",
+      "url": "https://github.com/moniruzjaman/diagnosis_game",
+      "live": "https://diagnosis-game.vercel.app",
+      "customDomain": "https://diagnosis-game.krishiai.live",
+      "pages": "https://moniruzjaman.github.io/diagnosis_game/",
+      "channels": [
+        "custom-domain",
+        "vercel",
+        "github-pages"
+      ],
+      "brand": null,
+      "featured": false
+    },
+    {
+      "name": "portfolio",
+      "slug": "portfolio",
+      "title": "portfolio",
+      "description": "Built for the field, documented for the future.",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-13T02:23:12Z",
+      "createdAt": "2026-10-15T15:11:20Z",
+      "url": "https://github.com/moniruzjaman/portfolio",
+      "live": "https://moniruzjaman.github.io/portfolio/",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/portfolio/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "Abu Md. Moniruzjaman",
+        "themeColor": "#f7f3ec",
+        "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
+        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
+        "source": "html"
+      },
+      "featured": false
+    },
+    {
+      "name": "rashtra_teen_chokhe",
+      "slug": "rashtra-teen-chokhe",
+      "title": "রাষ্ট্রকে দেখা তিন চোখে",
+      "description": "একটি সম্পূর্ণ ফিচার-সমৃদ্ধ বাংলা ই-বুক — পড়ুন, শুনুন, শেয়ার করুন। এই রিপোজিটরি GitHub Pages-এ হোস্ট করা একটি স্ট্যাটিক ওয়েব ই-বুক রিডার ধারণ করে, সাথে আছে…",
+      "language": "HTML",
+      "topics": [],
+      "pushedAt": "2026-12-12T21:59:59Z",
+      "createdAt": "2026-10-12T04:28:55Z",
+      "url": "https://github.com/moniruzjaman/rashtra_teen_chokhe",
+      "live": null,
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/rashtra_teen_chokhe/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "রাষ্ট্রকে দেখা তিন চোখে",
+        "icon": "https://moniruzjaman.github.io/rashtra_teen_chokhe/cover.jpg",
+        "image": "https://moniruzjaman.github.io/rashtra_teen_chokhe/og-image.jpg",
+        "source": "html"
+      },
+      "featured": false
+    },
     {
       "name": "web.krishiai.live",
       "slug": "web-krishiai-live",
@@ -76,55 +146,6 @@
       "featured": false
     },
     {
-      "name": "rashtra_teen_chokhe",
-      "slug": "rashtra-teen-chokhe",
-      "title": "রাষ্ট্রকে দেখা তিন চোখে",
-      "description": "একটি সম্পূর্ণ ফিচার-সমৃদ্ধ বাংলা ই-বুক — পড়ুন, শুনুন, শেয়ার করুন। এই রিপোজিটরি GitHub Pages-এ হোস্ট করা একটি স্ট্যাটিক ওয়েব ই-বুক রিডার ধারণ করে, সাথে আছে…",
-      "language": "HTML",
-      "topics": [],
-      "pushedAt": "2026-12-11T23:19:35Z",
-      "createdAt": "2026-10-12T04:28:55Z",
-      "url": "https://github.com/moniruzjaman/rashtra_teen_chokhe",
-      "live": null,
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/rashtra_teen_chokhe/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "রাষ্ট্রকে দেখা তিন চোখে",
-        "icon": "https://moniruzjaman.github.io/rashtra_teen_chokhe/cover.jpg",
-        "image": "https://moniruzjaman.github.io/rashtra_teen_chokhe/og-image.jpg",
-        "source": "html"
-      },
-      "featured": false
-    },
-    {
-      "name": "portfolio",
-      "slug": "portfolio",
-      "title": "portfolio",
-      "description": "Built for the field, documented for the future.",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-12-11T19:31:50Z",
-      "createdAt": "2026-10-15T15:11:20Z",
-      "url": "https://github.com/moniruzjaman/portfolio",
-      "live": "https://moniruzjaman.github.io/portfolio/",
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/portfolio/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "Abu Md. Moniruzjaman",
-        "themeColor": "#f7f3ec",
-        "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
-        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
-        "source": "html"
-      },
-      "featured": false
-    },
-    {
       "name": "diagnostic-field-guide",
       "slug": "diagnostic-field-guide",
       "title": "উদ্ভিদ রোগনির্ণয় ফিল্ড গাইড — বাংলা PWA ই-বুক",
@@ -162,27 +183,6 @@
         "image": "https://moniruzjaman.github.io/diagnostic-field-guide/og-image.jpg?v=5",
         "source": "manifest"
       },
-      "featured": false
-    },
-    {
-      "name": "diagnosis_game",
-      "slug": "diagnosis-game",
-      "title": "ধানের ডাক্তার সিমুলেশন (Smart Farmer Simulation)",
-      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
-      "language": "HTML",
-      "topics": [],
-      "pushedAt": "2026-12-10T04:26:12Z",
-      "createdAt": "2026-03-06T19:21:29Z",
-      "url": "https://github.com/moniruzjaman/diagnosis_game",
-      "live": "https://diagnosis-game.vercel.app",
-      "customDomain": "https://diagnosis-game.krishiai.live",
-      "pages": "https://moniruzjaman.github.io/diagnosis_game/",
-      "channels": [
-        "custom-domain",
-        "vercel",
-        "github-pages"
-      ],
-      "brand": null,
       "featured": false
     },
     {

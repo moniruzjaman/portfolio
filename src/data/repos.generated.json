@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T14:21:30.123Z",
+  "generatedAt": "2026-12-17T09:47:08.167Z",
   "source": "moniruzjaman",
   "total": 56,
   "scanned": 85,
@@ -13,11 +13,11 @@
     {
       "name": "diagnosis_game",
       "slug": "diagnosis-game",
-      "title": "ধানের ডাক্তার সিমুলেশন (Smart Farmer Simulation)",
+      "title": "KrishiAI Game Hub — ধানের ডাক্তার যাত্রা",
       "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
       "language": "HTML",
       "topics": [],
-      "pushedAt": "2026-12-16T12:58:26Z",
+      "pushedAt": "2026-12-17T08:40:23Z",
       "createdAt": "2026-03-06T19:21:29Z",
       "url": "https://github.com/moniruzjaman/diagnosis_game",
       "live": "https://diagnosis-game.vercel.app",
@@ -29,10 +29,11 @@
         "github-pages"
       ],
       "brand": {
-        "name": "KrishiAI Game Hub",
+        "name": "KrishiAI Games",
         "themeColor": "#063b2c",
-        "image": "https://game.krishiai.live/og/og-hub.jpg?v=2",
-        "source": "html"
+        "icon": "https://game.krishiai.live/icons/app-192.png",
+        "image": "https://game.krishiai.live/og/og-hub.jpg?v=3",
+        "source": "manifest"
       },
       "featured": false
     },
@@ -43,7 +44,7 @@
       "description": "একটি সম্পূর্ণ ফিচার-সমৃদ্ধ বাংলা ই-বুক — পড়ুন, শুনুন, শেয়ার করুন। এই রিপোজিটরি GitHub Pages-এ হোস্ট করা একটি স্ট্যাটিক ওয়েব ই-বুক রিডার ধারণ করে, সাথে আছে…",
       "language": "HTML",
       "topics": [],
-      "pushedAt": "2026-12-16T02:14:27Z",
+      "pushedAt": "2026-12-16T17:06:17Z",
       "createdAt": "2026-10-12T04:28:55Z",
       "url": "https://github.com/moniruzjaman/rashtra_teen_chokhe",
       "live": null,
@@ -67,7 +68,7 @@
       "description": "Built for the field, documented for the future.",
       "language": "TypeScript",
       "topics": [],
-      "pushedAt": "2026-12-15T23:03:12Z",
+      "pushedAt": "2026-12-16T14:22:05Z",
       "createdAt": "2026-10-15T15:11:20Z",
       "url": "https://github.com/moniruzjaman/portfolio",
       "live": "https://moniruzjaman.github.io/portfolio/",

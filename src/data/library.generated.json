@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T09:47:30.726Z",
+  "generatedAt": "2026-12-18T09:34:38.723Z",
   "mode": "api-key",
   "root": {
     "folderId": "1ScEDrF86Oedhh37jyXEu_Hzje_fiFW9t"
@@ -22,6 +22,26 @@
       "descriptionBn": "নির্দেশিকা, প্রতিবেদন ও রেফারেন্স নথি।",
       "folderId": null,
       "items": [
+        {
+          "id": "186M44ztMYv0sSWLvUB_BvknWLC_jo4su",
+          "ext": "pdf",
+          "title": "Bangladesh GAP Blueprint",
+          "kind": "pdf",
+          "mime": "application/pdf",
+          "modified": "2026-12-18T07:38:59.017Z",
+          "size": 12977977,
+          "path": []
+        },
+        {
+          "id": "1zuxuLqYULwrouhkixi7ItmdbH3WbzVE_",
+          "ext": "pdf",
+          "title": "ফল বাগান ব্যবস্থাপনা ও সার সুপারিশ",
+          "kind": "pdf",
+          "mime": "application/pdf",
+          "modified": "2026-12-17T21:36:45.079Z",
+          "size": 17148411,
+          "path": []
+        },
         {
           "id": "1rdC8YoDf4Sk7p773q4eucJZlDwr5Duo5",
           "ext": "pdf",
@@ -4130,6 +4150,16 @@
       "folderId": null,
       "items": [
         {
+          "id": "1VnyJP22nFhskkgL1tBQ0GEvXohh6wQe4",
+          "ext": "docx",
+          "title": "ziaur rahman agriculture policy editorial",
+          "kind": "doc",
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "modified": "2026-12-17T16:22:11.135Z",
+          "size": 27337,
+          "path": []
+        },
+        {
           "id": "17Ujlu2XsTqRvNjbNqxnDHU0aQntETbn7",
           "ext": "docx",
           "title": "nursery inspection checklist",
@@ -4137,16 +4167,6 @@
           "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
           "modified": "2026-12-07T11:00:32.235Z",
           "size": 28837,
-          "path": []
-        },
-        {
-          "id": "1VnyJP22nFhskkgL1tBQ0GEvXohh6wQe4",
-          "ext": "docx",
-          "title": "ziaur rahman agriculture policy editorial",
-          "kind": "doc",
-          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          "modified": "2026-11-16T14:30:27.518Z",
-          "size": 79244,
           "path": []
         },
         {

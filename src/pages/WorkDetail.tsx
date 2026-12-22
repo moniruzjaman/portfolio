@@ -69,7 +69,7 @@ export default function WorkDetail() {
 
       <section className="px-5 py-12 sm:px-8 lg:px-12">
         <div className="u-container grid gap-10 lg:grid-cols-[1fr_300px]">
-          <div>
+          <div className="min-w-0">
             <Link
               href="/works"
               className="mb-4 inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-moss-500 transition-colors hover:text-forest-900"
@@ -189,7 +189,7 @@ export default function WorkDetail() {
             )}
           </div>
 
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-2xl border border-forest-300 bg-white p-6">
               <p className="u-eyebrow mb-5 text-moss-400">
                 {t("Repository detail", "রিপোজিটরি তথ্য")}

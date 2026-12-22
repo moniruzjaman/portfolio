@@ -16,13 +16,14 @@ export type Lang = "en" | "bn";
 
 export const LANGS: Lang[] = ["en", "bn"];
 
-/** Split a base-stripped path into its language and the clean route path. */
+/** Split a base-stripped path into its language and normalized route path. */
 export const splitLangPath = (path: string): { lang: Lang; clean: string } => {
   const p = path.startsWith("/") ? path : `/${path}`;
+  const normalize = (route: string) => route.replace(/\/+$/, "") || "/";
   if (p === "/bn" || p.startsWith("/bn/")) {
-    return { lang: "bn", clean: p.slice(3) || "/" };
+    return { lang: "bn", clean: normalize(p.slice(3) || "/") };
   }
-  return { lang: "en", clean: p };
+  return { lang: "en", clean: normalize(p) };
 };
 
 /** Join a language back onto a clean route path (base-stripped). */

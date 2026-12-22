@@ -51,6 +51,22 @@ for (const base of [...new Set(CASES.map((c) => c[0]))]) {
     logLevel: "error",
   });
   const { renderAt } = await vite.ssrLoadModule("/src/test/ssr-probe.tsx");
+  const { routeMeta } = await vite.ssrLoadModule("/src/lib/seo.ts");
+  const metadataCases = [
+    ["/", "Abu Md. Moniruzjaman — Portfolio · Agricultural Extension & Digital Tools"],
+    ["/library/", "Library — Abu Md. Moniruzjaman"],
+    ["/works/", "Work — Abu Md. Moniruzjaman"],
+    ["/notes/", "Writing — Abu Md. Moniruzjaman"],
+    ["/about/", "About — Abu Md. Moniruzjaman"],
+  ];
+  for (const [path, expectedTitle] of metadataCases) {
+    const actualTitle = routeMeta(path).title;
+    const ok = actualTitle === expectedTitle;
+    if (!ok) failed++;
+    console.log(
+      `${ok ? "✔" : "✖"} metadata ${path.padEnd(12)} ${ok ? "" : `expected "${expectedTitle}", got "${actualTitle}"`}`,
+    );
+  }
   for (const [b, route, want, unwanted] of CASES.filter((c) => c[0] === base)) {
     const html = renderAt(b + route)
       .replace(/<[^>]+>/g, " ")
@@ -79,6 +95,7 @@ if (existsSync("dist/index.html")) {
   let prerenderFailed = 0;
   for (const f of files) {
     const html = readFileSync(`dist/${f}`, "utf8");
+    const routeFile = f.replaceAll("\\", "/");
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     if (!title) {
       console.error(`✖ ${f}: no <title>`);
@@ -87,7 +104,7 @@ if (existsSync("dist/index.html")) {
     }
     // Uniqueness is per language: a bn page may legitimately fall back to its
     // en title when the content has no Bangla title.
-    const titleKey = `${f.startsWith("bn/") ? "bn" : "en"}:${title}`;
+    const titleKey = `${routeFile.startsWith("bn/") ? "bn" : "en"}:${title}`;
     if (titles.has(titleKey)) {
       console.error(
         `✖ duplicate <title> "${title}" — ${f} and ${titles.get(titleKey)}`,

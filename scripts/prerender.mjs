@@ -259,9 +259,10 @@ const files = readdirSync("dist", { recursive: true }).filter(
 );
 for (const f of files) {
   const html = readFileSync(`dist/${f}`, "utf8");
+  const routeFile = f.replaceAll("\\", "/");
   const match = html.match(/<link rel="canonical" href="([^"]+)"/);
   // "index.html" -> SITE (ends in "/"); "works/x/index.html" -> SITE + "works/x"
-  const expect = `${ORIGIN}${BASE}${f.replace(/index\.html$/, "").replace(/\/$/, "")}`;
+  const expect = `${ORIGIN}${BASE}${routeFile.replace(/index\.html$/, "").replace(/\/$/, "")}`;
   if (!match || match[1] !== expect) {
     console.error(`✖ ${f}: canonical ${match?.[1]} != ${expect}`);
     canonicalFails++;

@@ -1,15 +1,90 @@
 {
-  "generatedAt": "2026-12-21T10:31:51.603Z",
+  "generatedAt": "2026-12-22T10:10:56.322Z",
   "source": "moniruzjaman",
   "total": 58,
   "scanned": 87,
   "channels": {
-    "custom-domain": 7,
     "vercel": 24,
     "github-pages": 41,
+    "custom-domain": 5,
     "cloudflare": 5
   },
   "repos": [
+    {
+      "name": "diagnosis_game",
+      "slug": "diagnosis-game",
+      "title": "KrishiAI Game Hub — ধানের ডাক্তার যাত্রা",
+      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-22T08:14:59Z",
+      "createdAt": "2026-03-06T19:21:29Z",
+      "url": "https://github.com/moniruzjaman/diagnosis_game",
+      "live": null,
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/diagnosis_game/",
+      "channels": [
+        "vercel",
+        "github-pages"
+      ],
+      "brand": {
+        "name": "KrishiAI Games",
+        "themeColor": "#063b2c",
+        "icon": "https://moniruzjaman.github.io/diagnosis_game/icons/app-192.png",
+        "image": "https://moniruzjaman.github.io/diagnosis_game/og/og-hub-v6.jpg",
+        "source": "manifest"
+      },
+      "featured": false
+    },
+    {
+      "name": "rashtra_teen_chokhe",
+      "slug": "rashtra-teen-chokhe",
+      "title": "রাষ্ট্রকে দেখা তিন চোখে",
+      "description": "একটি সম্পূর্ণ ফিচার-সমৃদ্ধ বাংলা ই-বুক — পড়ুন, শুনুন, শেয়ার করুন। এই রিপোজিটরি GitHub Pages-এ হোস্ট করা একটি স্ট্যাটিক ওয়েব ই-বুক রিডার ধারণ করে, সাথে আছে…",
+      "language": "HTML",
+      "topics": [],
+      "pushedAt": "2026-12-21T14:59:47Z",
+      "createdAt": "2026-10-12T04:28:55Z",
+      "url": "https://github.com/moniruzjaman/rashtra_teen_chokhe",
+      "live": null,
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/rashtra_teen_chokhe/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "রাষ্ট্রকে দেখা তিন চোখে",
+        "icon": "https://moniruzjaman.github.io/rashtra_teen_chokhe/cover.jpg",
+        "image": "https://moniruzjaman.github.io/rashtra_teen_chokhe/og-image.jpg",
+        "source": "html"
+      },
+      "featured": false
+    },
+    {
+      "name": "portfolio",
+      "slug": "portfolio",
+      "title": "portfolio",
+      "description": "Built for the field, documented for the future.",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-21T10:32:17Z",
+      "createdAt": "2026-10-15T15:11:20Z",
+      "url": "https://github.com/moniruzjaman/portfolio",
+      "live": "https://moniruzjaman.github.io/portfolio/",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/portfolio/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "Abu Md. Moniruzjaman",
+        "themeColor": "#f7f3ec",
+        "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
+        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
+        "source": "html"
+      },
+      "featured": false
+    },
     {
       "name": "cabi-diagnosis",
       "slug": "cabi-diagnosis",
@@ -38,89 +113,7 @@
       "channels": [
         "custom-domain"
       ],
-      "brand": {
-        "name": "উদ্ভিদ গোয়েন্দা",
-        "themeColor": "#046a1a",
-        "icon": "https://cabi.krishiai.live/favicon.png",
-        "image": "https://cabi.krishiai.live/og-share.png",
-        "source": "manifest"
-      },
-      "featured": false
-    },
-    {
-      "name": "diagnosis_game",
-      "slug": "diagnosis-game",
-      "title": "KrishiAI Game Hub — ধানের ডাক্তার যাত্রা",
-      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-12-21T10:09:04Z",
-      "createdAt": "2026-03-06T19:21:29Z",
-      "url": "https://github.com/moniruzjaman/diagnosis_game",
-      "live": "https://diagnosis-game.vercel.app",
-      "customDomain": "https://diagnosis-game.krishiai.live",
-      "pages": null,
-      "channels": [
-        "custom-domain",
-        "vercel",
-        "github-pages"
-      ],
-      "brand": {
-        "name": "KrishiAI Games",
-        "themeColor": "#063b2c",
-        "icon": "https://game.krishiai.live/icons/app-192.png",
-        "image": "https://game.krishiai.live/og/og-hub.jpg?v=3",
-        "source": "manifest"
-      },
-      "featured": false
-    },
-    {
-      "name": "rashtra_teen_chokhe",
-      "slug": "rashtra-teen-chokhe",
-      "title": "রাষ্ট্রকে দেখা তিন চোখে",
-      "description": "একটি সম্পূর্ণ ফিচার-সমৃদ্ধ বাংলা ই-বুক — পড়ুন, শুনুন, শেয়ার করুন। এই রিপোজিটরি GitHub Pages-এ হোস্ট করা একটি স্ট্যাটিক ওয়েব ই-বুক রিডার ধারণ করে, সাথে আছে…",
-      "language": "HTML",
-      "topics": [],
-      "pushedAt": "2026-12-20T12:02:51Z",
-      "createdAt": "2026-10-12T04:28:55Z",
-      "url": "https://github.com/moniruzjaman/rashtra_teen_chokhe",
-      "live": null,
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/rashtra_teen_chokhe/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "রাষ্ট্রকে দেখা তিন চোখে",
-        "icon": "https://moniruzjaman.github.io/rashtra_teen_chokhe/cover.jpg",
-        "image": "https://moniruzjaman.github.io/rashtra_teen_chokhe/og-image.jpg",
-        "source": "html"
-      },
-      "featured": false
-    },
-    {
-      "name": "portfolio",
-      "slug": "portfolio",
-      "title": "portfolio",
-      "description": "Built for the field, documented for the future.",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-12-20T09:21:40Z",
-      "createdAt": "2026-10-15T15:11:20Z",
-      "url": "https://github.com/moniruzjaman/portfolio",
-      "live": "https://moniruzjaman.github.io/portfolio/",
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/portfolio/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "Abu Md. Moniruzjaman",
-        "themeColor": "#f7f3ec",
-        "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
-        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
-        "source": "html"
-      },
+      "brand": null,
       "featured": false
     },
     {
@@ -222,21 +215,19 @@
       "pushedAt": "2026-12-12T11:02:20Z",
       "createdAt": "2026-03-16T10:00:51Z",
       "url": "https://github.com/moniruzjaman/web.krishiai.live",
-      "live": "https://web-krishiai-live.vercel.app",
-      "customDomain": "https://web.krishiai.live",
+      "live": null,
+      "customDomain": null,
       "pages": "https://moniruzjaman.github.io/web.krishiai.live/",
       "channels": [
-        "custom-domain",
         "vercel",
         "cloudflare",
         "github-pages"
       ],
       "brand": {
-        "name": "KrishiAI",
-        "themeColor": "#0b6623",
-        "icon": "https://web.krishiai.live/icons/icon-192.png",
-        "image": "https://web.krishiai.live/og-image.jpeg",
-        "source": "manifest"
+        "name": "কৃষি AI | Krishi AI Bangladesh",
+        "themeColor": "#064e3b",
+        "icon": "https://moniruzjaman.github.io/apple-touch-icon.png",
+        "source": "html"
       },
       "featured": false
     },
@@ -332,18 +323,12 @@
       "url": "https://github.com/moniruzjaman/AgriChem-Guide-Pest-Control-Database",
       "live": "https://pest-next.krishiai.live",
       "customDomain": "https://pest-next.krishiai.live",
-      "pages": "https://moniruzjaman.github.io/AgriChem-Guide-Pest-Control-Database/",
+      "pages": null,
       "channels": [
         "custom-domain",
         "github-pages"
       ],
-      "brand": {
-        "name": "PesticideNext",
-        "themeColor": "#006a4e",
-        "icon": "https://pest-next.krishiai.live/icons/icon-192.png",
-        "image": "https://pesticide.krishiai.live/og-image.png",
-        "source": "manifest"
-      },
+      "brand": null,
       "featured": false
     },
     {
@@ -761,13 +746,7 @@
       "channels": [
         "custom-domain"
       ],
-      "brand": {
-        "name": "বৃক্ষরোপণ ট্র্যাকার",
-        "themeColor": "#006a4e",
-        "icon": "https://plantation.krishiai.live/pwa-192x192.svg",
-        "image": "https://plantation.krishiai.live/og-share-large.png?v=3",
-        "source": "manifest"
-      },
+      "brand": null,
       "featured": false
     },
     {

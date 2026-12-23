@@ -11,6 +11,8 @@
  * design-system.md §7 "Claims discipline".
  */
 
+import { snapshotYear } from "@/lib/data";
+
 export const author = {
   name: "Abu Md. Moniruzjaman",
   nameAlt: "Abu Md. Moniruzjaman",
@@ -22,10 +24,8 @@ export const author = {
   location: "Kurigram, Rangpur Division, Bangladesh",
   cadre: "31st BCS Agriculture Cadre",
   email: "mithun.hstu@gmail.com",
-  phone: "+8801712663740",
-  phoneDisplay: "01712663740",
-  /** Portfolio default: phone is not published. Flip to true to show it on Home/About. */
-  showPhone: false as boolean,
+  // No phone number here on purpose: this file ships in the public bundle, so
+  // anything in it is published whether or not a page displays it.
   // Social profile URLs — single source of truth (see src/components/Socials.tsx).
   github: "https://github.com/moniruzjaman",
   githubHandle: "moniruzjaman",
@@ -153,9 +153,12 @@ export const author = {
   ],
 } as const;
 
-/** Derived from `career` so they cannot drift (design-system.md §7). */
+/**
+ * Derived from `career` so they cannot drift (design-system.md §7). Counted to the
+ * synced snapshot, not the visitor's clock, so hydration matches the prerender.
+ */
 export const figures = {
-  yearsField: new Date().getFullYear() - Number(author.career[author.career.length - 1].from),
+  yearsField: snapshotYear - Number(author.career[author.career.length - 1].from),
   postings: author.career.length,
   edu: author.education.length,
 };

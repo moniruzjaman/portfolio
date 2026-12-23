@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { byActivity, byCreation, isNew, NEW_WINDOW_DAYS } from "../../src/lib/ordering.ts";
+import {
+  byActivity,
+  byCreation,
+  isNew,
+  NEW_WINDOW_DAYS,
+  relativeAge,
+} from "../../src/lib/ordering.ts";
 
 const json = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), "utf8"));
 const repos = json("src/data/repos.generated.json").repos;
@@ -124,4 +130,16 @@ test("the catalogue's newest creation is a real repo, not an empty one", () => {
   const newest = [...repos].sort(byCreation)[0];
   assert.ok(newest && newest.createdAt, "there must be a newest repo to showcase");
   assert.ok(newest.title || newest.name, "the showcased repo needs a name");
+});
+
+test("relativeAge: counts from the snapshot, in days, months, then years", () => {
+  const at = Date.parse("2026-12-22T12:00:00Z");
+  const ago = (days) => relativeAge(new Date(at - days * 86_400_000).toISOString(), at);
+  assert.equal(ago(0.5), "today");
+  assert.equal(ago(1), "1d ago");
+  assert.equal(ago(29), "29d ago");
+  assert.equal(ago(30), "1mo ago");
+  assert.equal(ago(365), "1y ago");
+  // Pushed between the sync and the build: still "today", never a negative age.
+  assert.equal(ago(-0.1), "today");
 });

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link } from "@/components/LocalLink";
 import { stats, meta, type Repo } from "@/lib/data";
 import { TOPICS, metaOf, reposOf, groupStats, ACTIVE_GROUPS, type GroupId } from "@/lib/topics";
 import { titleFor, summaryFor } from "@/lib/curation";

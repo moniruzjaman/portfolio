@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link } from "@/components/LocalLink";
 import {
   CHANNEL_BLURB,
   CHANNEL_COLOR,

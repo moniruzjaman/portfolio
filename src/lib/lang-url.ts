@@ -32,8 +32,9 @@ export const joinLang = (lang: Lang, clean: string): string =>
 
 /**
  * Absolute href for a language variant of a base-stripped path, used by the
- * nav switcher and the hreflang alternates. Mirrors canonicalForLang in
- * src/lib/seo.ts — both must produce the same URLs.
+ * nav switcher. `cleanPath` must already be free of the /bn prefix (see
+ * splitLangPath): given "/bn/works" the English href would come out as the
+ * Bangla page itself. Mirrors canonicalForLang in src/lib/seo.ts.
  */
 export const hrefFor = (lang: Lang, cleanPath: string): string => {
   const base = BASE_URL.endsWith("/") ? BASE_URL : `${BASE_URL}/`;

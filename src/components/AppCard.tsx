@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link } from "@/components/LocalLink";
 import { ArrowUpRight, Sparkles, Star } from "lucide-react";
 import {
   brandOf,

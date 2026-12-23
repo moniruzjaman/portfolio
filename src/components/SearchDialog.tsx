@@ -6,6 +6,7 @@ import { summaryFor, titleFor } from "@/lib/curation";
 import { libraryItems, KIND_LABEL } from "@/lib/library";
 import { notes } from "@/content/notes";
 import { useI18n } from "@/lib/i18n";
+import { joinLang } from "@/lib/lang-url";
 
 /**
  * A small hand-rolled scorer rather than a search dependency.
@@ -112,7 +113,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   if (!open) return null;
 
   const go = (h: Hit) => {
-    navigate(h.href, { replace: false });
+    navigate(joinLang(lang, h.href), { replace: false });
     close();
   };
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link } from "wouter";
-import { ArrowDown, ArrowUpRight, Mail, Phone, Sparkles, Radio, FileText } from "lucide-react";
+import { Link } from "@/components/LocalLink";
+import { ArrowDown, ArrowUpRight, Mail, Sparkles, Radio, FileText } from "lucide-react";
 import { socials } from "@/components/Socials";
 import { expertiseGraphs, KnowledgeGraph } from "@/components/KnowledgeGraph";
 import { repos, stats, byCreation } from "@/lib/data";
@@ -543,14 +543,6 @@ export default function Home() {
             >
               <Mail size={16} /> {author.email}
             </a>
-            {author.showPhone && (
-              <a
-                href={`tel:+${author.phone.replace(/^\+/, "")}`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
-              >
-                <Phone size={16} /> {author.phoneDisplay}
-              </a>
-            )}
             {socials.map(({ key, label, href, Icon }) => (
               <a
                 key={key}

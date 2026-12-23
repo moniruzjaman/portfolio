@@ -1,6 +1,6 @@
 import raw from "../data/repos.generated.json";
 import { brandFor, type Brand, type RawBrand } from "./brand";
-import { isNew as isNewSince } from "./ordering";
+import { isNew as isNewSince, relativeAge } from "./ordering";
 
 export type Channel = "custom-domain" | "vercel" | "cloudflare" | "github-pages";
 
@@ -164,15 +164,6 @@ export const endpointDirectory = allEndpoints
       CHANNELS.indexOf(a.channel) - CHANNELS.indexOf(b.channel) || a.label.localeCompare(b.label),
   );
 
-export function relativeDate(iso: string): string {
-  const then = new Date(iso).getTime();
-  const days = Math.floor((Date.now() - then) / 86_400_000);
-  if (days < 1) return "today";
-  if (days < 30) return `${days}d ago`;
-  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
-  return `${Math.floor(days / 365)}y ago`;
-}
-
 /* ── catalogue ordering ────────────────────────────────────────────────── */
 
 /**
@@ -181,6 +172,11 @@ export function relativeDate(iso: string): string {
  * this instant so the prerendered HTML and the hydrated copy agree.
  */
 export const snapshotAt = Date.parse(meta.generatedAt);
+
+/** Year of the snapshot — "now" for anything counted in years, for the same reason. */
+export const snapshotYear = new Date(snapshotAt).getUTCFullYear();
+
+export const relativeDate = (iso: string): string => relativeAge(iso, snapshotAt);
 
 /** Was this work started inside the new window, relative to the snapshot? */
 export const isNew = (r: Repo): boolean => isNewSince(r, snapshotAt);

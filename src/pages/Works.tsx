@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "wouter";
+import { Link } from "@/components/LocalLink";
 import { ExternalLink } from "lucide-react";
 import {
   repos,

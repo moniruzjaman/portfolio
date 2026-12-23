@@ -1,4 +1,5 @@
-import { Link, useRoute } from "wouter";
+import { useRoute } from "wouter";
+import { Link } from "@/components/LocalLink";
 import { ArrowLeft, ExternalLink, Globe } from "lucide-react";
 import { GithubMark } from "@/components/icons";
 import {

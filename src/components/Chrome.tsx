@@ -149,15 +149,17 @@ export function Footer() {
     <footer className="border-t border-forest-200 bg-cream-50 px-5 py-12 sm:px-8 lg:px-12">
       <div className="u-container flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-sm">
-          <p className="font-serif text-lg font-black text-forest-900">{author.name}</p>
+          <p className="font-serif text-lg font-black text-forest-900">
+            {t(author.name, author.nameBn)}
+          </p>
           <p className="mt-2 text-sm leading-relaxed text-moss-500">
-            {author.role} · {author.org}
+            {t(author.role, author.roleBn)} · {t(author.org, author.orgBn)}
             <br />
-            {author.orgBn} · {author.location}
+            {t(author.location, author.locationBn)}
           </p>
         </div>
 
-        <nav className="flex flex-col text-sm" aria-label="Footer">
+        <nav className="flex flex-col text-sm" aria-label={t("Footer", "পাদটীকা")}>
           {LINKS.map((l) => (
             <Link
               key={l.href}
@@ -175,6 +177,13 @@ export function Footer() {
             className="flex min-h-11 items-center text-moss-500 transition-colors hover:text-forest-900"
           >
             {author.email}
+          </a>
+          <a
+            href={`tel:${author.phone}`}
+            className="flex min-h-11 items-center text-moss-500 transition-colors hover:text-forest-900"
+          >
+            <span className="sr-only">{t("Phone", "ফোন")}: </span>
+            {t(author.phoneDisplay, author.phoneDisplayBn)}
           </a>
           <a
             href={asset("feed.xml")}
@@ -215,7 +224,8 @@ export function Footer() {
             })}
           </div>
           <p className="text-xs text-moss-400">
-            © {snapshotYear} {author.name} · {t("Personal portfolio", "ব্যক্তিগত পোর্টফোলিও")}
+            © {snapshotYear} {t(author.name, author.nameBn)} ·{" "}
+            {t("Personal portfolio", "ব্যক্তিগত পোর্টফোলিও")}
           </p>
         </div>
       </div>

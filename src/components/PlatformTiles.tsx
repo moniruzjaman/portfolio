@@ -59,10 +59,7 @@ export function PlatformTiles({
               className={`mt-3 hidden text-xs leading-relaxed sm:block ${dark ? "text-forest-200" : "text-moss-500"}`}
             >
               {p.endpoints === 0 && p.apps > 0
-                ? t(
-                    "Deployed; no public address recorded yet",
-                    "ডিপ্লয় করা; এখনও প্রকাশ্য ঠিকানা নেই",
-                  )
+                ? t("Deployed; no public address recorded yet", "ডিপ্লয় করা; এখনও প্রকাশ্য ঠিকানা নেই")
                 : CHANNEL_BLURB[p.channel][lang]}
             </span>
           </>

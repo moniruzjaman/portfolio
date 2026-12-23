@@ -17,6 +17,8 @@ import { AppCard } from "@/components/AppCard";
 import { PlatformTiles } from "@/components/PlatformTiles";
 import {
   AUDIENCES,
+  countInGroup,
+  GROUP_OF,
   AUDIENCE_LABEL,
   AUDIENCE_BLURB,
   audiencesOf,
@@ -25,7 +27,7 @@ import {
   titleFor,
   typeOf,
   type Audience,
-  type AppType,
+  type WorkGroup,
 } from "@/lib/curation";
 import { useI18n } from "@/lib/i18n";
 
@@ -46,15 +48,7 @@ const SORTS: { key: Sort; en: string; bn: string }[] = [
   { key: "active", en: "Active", bn: "সক্রিয়" },
 ];
 
-/** Visitors think in "tools / documents / code", not in five internal types. */
-type Group = "apps" | "documents" | "code" | "all";
-const GROUP_OF: Record<AppType, Exclude<Group, "all">> = {
-  app: "apps",
-  report: "documents",
-  ebook: "documents",
-  dataset: "code",
-  source: "code",
-};
+type Group = WorkGroup | "all";
 const GROUPS: { key: Group; en: string; bn: string }[] = [
   { key: "apps", en: "Apps", bn: "অ্যাপ" },
   { key: "documents", en: "Documents", bn: "নথি" },
@@ -105,8 +99,7 @@ export default function Works() {
     }
     return list.sort(byCreation);
   }, [matches, sort]);
-  const groupCount = (g: Group) =>
-    repos.filter((r) => g === "all" || GROUP_OF[typeOf(r)] === g).length;
+  const groupCount = (g: Group) => (g === "all" ? stats.repos : countInGroup(g));
 
   // The address directory follows the same order as the cards, so the two
   // views never disagree about which work comes first.

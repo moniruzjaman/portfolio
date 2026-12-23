@@ -3,9 +3,11 @@ import type { Note } from "../notes";
 export const nutrient: Omit<Note, "readingTime"> = {
   slug: "smart-integrated-nutrient-management-t-aman",
   title: "Smart Integrated Nutrient Management for T. Aman",
-  titleBn: "টি আম গ্রুপে স্মার্ট সমন্বিত পুষ্টি ব্যবস্থাপনা",
+  titleBn: "রোপা আমনে স্মার্ট সমন্বিত পুষ্টি ব্যবস্থাপনা",
   summary:
     "SPAD-meter-guided dosing and foliar nutrition for transplanted Aman paddy — a technical article on raising yield while cutting input cost.",
+  summaryBn:
+    "রোপা আমনে এসপিএডি মিটার দেখে সারের মাত্রা নির্ধারণ ও পাতায় পুষ্টি প্রয়োগ — কম খরচে ফলন বাড়ানোর একটি কারিগরি নিবন্ধ।",
   type: "article",
   year: 2025,
   org: "DAE Bangladesh",

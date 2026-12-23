@@ -1,5 +1,6 @@
 /**
- * ui-audit.mjs — real-browser audit of every route at phone and desktop width.
+ * ui-audit.mjs — real-browser audit of every route at phone and desktop width, in the
+ * light and the dark theme.
  *
  *   node scripts/ui-audit.mjs http://localhost:4173/portfolio
  *
@@ -27,15 +28,22 @@ const ROUTES = [
   "/",
   "/works",
   "/works/web-krishiai-live",
+  "/topics",
   "/library",
+  "/blog",
   "/expertise",
   "/notes",
+  "/notes/plantation-tracker-field-system",
   "/about",
   "/bn",
   "/bn/works",
   "/bn/works/web-krishiai-live",
+  "/bn/topics",
+  "/bn/expertise",
+  "/bn/notes/plantation-tracker-field-system",
   "/bn/about",
 ];
+const THEMES = ["light", "dark"];
 const VIEWPORTS = [
   { name: "phone", width: 390, height: 844, tap: true },
   { name: "desktop", width: 1280, height: 800, tap: false },
@@ -52,8 +60,10 @@ const failures = [];
 const warnings = [];
 const origin = new URL(base).origin;
 
-for (const vp of VIEWPORTS) {
+for (const [vp, theme] of VIEWPORTS.flatMap((v) => THEMES.map((s) => [v, s]))) {
   const page = await browser.newPage();
+  // The theme boot script in index.html follows the system preference.
+  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: theme }]);
   await page.setViewport({ width: vp.width, height: vp.height });
   const errors = [];
   page.on("pageerror", (e) => errors.push(`runtime error: ${e.message}`));
@@ -70,7 +80,7 @@ for (const vp of VIEWPORTS) {
 
   for (const route of ROUTES) {
     errors.length = 0;
-    const where = `${vp.name} ${route}`;
+    const where = `${vp.name} ${theme} ${route}`;
     // Trailing slash: vite preview SPA-falls back to the home shell for
     // extension-less URLs, but production (GitHub Pages) serves the prerendered
     // directory file at exactly this URL form. The bare root keeps its slash.
@@ -80,6 +90,8 @@ for (const vp of VIEWPORTS) {
     });
     await wait(1200);
     for (const e of errors) failures.push(`${where}: ${e}`);
+    const isDark = await page.evaluate(() => document.documentElement.classList.contains("dark"));
+    if (isDark !== (theme === "dark")) failures.push(`${where}: the ${theme} theme did not apply`);
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
@@ -91,12 +103,12 @@ for (const vp of VIEWPORTS) {
         [...document.querySelectorAll("a,button,select,input,textarea")]
           .filter((e) => {
             const r = e.getBoundingClientRect();
-            return (
-              e.offsetParent !== null && r.width > 0 && !(e.textContent || "").startsWith("Skip")
-            );
+            return e.offsetParent !== null && r.width > 0 && !e.classList.contains("u-skip-link");
           })
           .map((e) => {
-            const r = e.getBoundingClientRect();
+            // A link stretched over its card by an absolute ::after is as big as the card.
+            const stretched = getComputedStyle(e, "::after").position === "absolute";
+            const r = (stretched ? e.offsetParent : e).getBoundingClientRect();
             return {
               t: (
                 e.innerText ||
@@ -126,7 +138,7 @@ for (const vp of VIEWPORTS) {
       const line = `${where}: [${v.impact}] ${v.id} — ${v.help} (${v.nodes.length}× e.g. ${v.nodes[0].target.join(" ")})`;
       (v.impact === "serious" || v.impact === "critical" ? failures : warnings).push(line);
     }
-    console.log(`${(vp.name + " " + route).padEnd(34)} ok`);
+    console.log(`${where.padEnd(58)} ok`);
   }
   await page.close();
 }
@@ -177,6 +189,15 @@ const basePath = new URL(base).pathname.replace(/\/$/, "");
   await expectAt("menu link stays in Bangla", "/bn/works", "bn");
   if (!(await page.$('header nav a[aria-current="page"]')))
     failures.push("language: the current page is not marked in the Bangla menu");
+  // Pages load on demand: the new one must still open at its top, with its heading focused.
+  const arrival = await page.evaluate(() => ({
+    top: window.scrollY === 0,
+    focused: document.activeElement === document.querySelector("main h1"),
+  }));
+  if (!arrival.top || !arrival.focused)
+    failures.push(
+      `navigation: page opened at top=${arrival.top}, heading focused=${arrival.focused}`,
+    );
   await click('main a[href*="/works/"]');
   const detail = await page.evaluate(() => window.location.pathname);
   if (!detail.startsWith(`${basePath}/bn/works/`))
@@ -189,6 +210,11 @@ const basePath = new URL(base).pathname.replace(/\/$/, "");
   await expectAt("বাংলা switcher opens Bangla", "/bn/", "bn");
   await open("/about/");
   await expectAt("choice is remembered on a new visit", "/bn/about/", "bn");
+  // GitHub Pages serves 404.html for unknown addresses; it replays the path in the app.
+  await open("/404.html");
+  await expectAt("an unknown address stays in Bangla", "/bn/404.html", "bn");
+  if (!(await page.$eval("main", (el) => el.innerText.includes("এই পাতাটি নেই"))))
+    failures.push("language: an unknown address does not show the Bangla not-found page");
   await open("/about/", `${base}/bn/`);
   await expectAt("links inside the site are not redirected", "/about/", "en");
   await open("/bn/");

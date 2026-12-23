@@ -1,7 +1,8 @@
 import { useRoute } from "wouter";
 import { Link } from "@/components/LocalLink";
 import { ArrowLeft } from "lucide-react";
-import { noteBySlug, notes, NOTE_TYPE_LABEL } from "@/content/notes";
+import { noteBySlug, notes, noteText, NOTE_TYPE_LABEL } from "@/content/notes";
+import { NOTE_BODY_BN } from "@/content/notes-bn";
 import { graphById } from "@/components/KnowledgeGraph";
 import { Chip } from "@/components/Section";
 import { useI18n } from "@/lib/i18n";
@@ -182,6 +183,10 @@ export default function NoteDetail() {
 
   if (!note) return <NotFound />;
 
+  const text = noteText(note, lang);
+  const bodyBn = NOTE_BODY_BN[note.slug];
+  const body = lang === "bn" && bodyBn ? bodyBn : note.body;
+
   const related = notes
     .filter((n) => n.slug !== note.slug && n.tags.some((t) => note.tags.includes(t)))
     .slice(0, 3);
@@ -193,7 +198,7 @@ export default function NoteDetail() {
           <div className="u-container max-w-3xl">
             <Link
               href="/notes"
-              className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-moss-500 transition-colors hover:text-forest-900"
+              className="mb-4 inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-moss-500 transition-colors hover:text-forest-900"
             >
               <ArrowLeft size={13} /> {t("All notes", "সব নোট")}
             </Link>
@@ -201,11 +206,13 @@ export default function NoteDetail() {
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <Chip>{NOTE_TYPE_LABEL[note.type][lang]}</Chip>
               <span className="font-mono text-xs text-moss-400">{note.year}</span>
-              <span className="font-mono text-xs text-moss-400">· {note.readingTime} min</span>
+              <span className="font-mono text-xs text-moss-400">
+                · {note.readingTime} {t("min", "মিনিট")}
+              </span>
             </div>
 
             <h1 className="font-serif text-4xl font-black leading-[1.08] tracking-[-0.02em] text-forest-900 outline-none sm:text-5xl">
-              {lang === "bn" && note.titleBn ? note.titleBn : note.title}
+              {text.title}
             </h1>
 
             {lang === "en" && note.titleBn && (
@@ -213,7 +220,7 @@ export default function NoteDetail() {
             )}
 
             <p className="mt-6 border-l-2 border-gold-400 pl-5 text-lg leading-relaxed text-moss-500">
-              {note.summary}
+              {text.summary}
             </p>
 
             <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-moss-400">
@@ -224,7 +231,14 @@ export default function NoteDetail() {
 
         <div className="px-5 py-14 sm:px-8 lg:px-12">
           <div className="u-container max-w-3xl">
-            <div className="prose-none">{renderMarkdown(note.body)}</div>
+            {lang === "bn" && !bodyBn && (
+              <p className="mb-8 rounded-xl border border-forest-300 bg-cream-50 px-5 py-4 text-sm text-moss-500">
+                এই লেখাটি আপাতত শুধু ইংরেজিতে প্রকাশিত।
+              </p>
+            )}
+            <div className="prose-none" lang={lang === "bn" && !bodyBn ? "en" : undefined}>
+              {renderMarkdown(body)}
+            </div>
 
             {/* expertise links */}
             <div className="mt-14 flex flex-wrap gap-2 border-t border-forest-300 pt-8">
@@ -235,10 +249,10 @@ export default function NoteDetail() {
                   <Link
                     key={eid}
                     href="/expertise"
-                    className="inline-flex items-center gap-2 rounded-full border border-forest-300 bg-white px-4 py-2 text-xs font-bold text-forest-700 transition-colors hover:border-forest-500"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-forest-300 bg-white px-4 text-xs font-bold text-forest-700 transition-colors hover:border-forest-500"
                   >
                     <span className="h-2 w-2 rounded-full" style={{ backgroundColor: g.color }} />
-                    {g.title}
+                    {t(g.title, g.bangla)}
                   </Link>
                 );
               })}
@@ -259,9 +273,9 @@ export default function NoteDetail() {
                   className="block rounded-2xl border border-forest-400 bg-white p-5 transition-colors hover:border-forest-300"
                 >
                   <h3 className="font-serif text-lg font-black text-forest-900">
-                    {lang === "bn" && n.titleBn ? n.titleBn : n.title}
+                    {noteText(n, lang).title}
                   </h3>
-                  <p className="mt-1 text-sm text-moss-500">{n.summary}</p>
+                  <p className="mt-1 text-sm text-moss-500">{noteText(n, lang).summary}</p>
                 </Link>
               ))}
             </div>

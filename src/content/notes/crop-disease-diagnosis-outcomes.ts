@@ -10,6 +10,7 @@ export const cropDiseaseDiagnosisOutcomes: Omit<Note, "readingTime"> = {
   titleBn: "মাঠ ডেস্কে ফসলের রোগ নির্ণয়: উদ্ভিদ গোয়েন্দা কী বদলেছে",
   summary:
     "Case study template — how the plant disease diagnosis assistant supports CABI-protocol plant clinics in Kurigram; adoption and accuracy metrics pending owner verification.",
+  summaryBn: "TODO(owner)",
   type: "case-study",
   year: 2026,
   org: "DAE Kurigram",

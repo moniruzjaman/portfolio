@@ -6,6 +6,8 @@ export const greenloop: Omit<Note, "readingTime"> = {
   titleBn: "গ্রিনলুপ ৩.০: ব্লকচেইন-ভিত্তিক চক্রাকার কৃষি",
   summary:
     "An innovation proposal submitted to the CIRDAP-REEDS Asia-Pacific challenge — treating crop residue and organic waste as a traced input stream rather than a disposal problem.",
+  summaryBn:
+    "সিআইআরডিএপি-রিডস এশিয়া-প্যাসিফিক চ্যালেঞ্জে জমা দেওয়া উদ্ভাবনী প্রস্তাব — ফসলের অবশিষ্টাংশ ও জৈব বর্জ্যকে ফেলে দেওয়ার সমস্যা নয়, হিসাবযোগ্য উপকরণ হিসেবে দেখা।",
   type: "proposal",
   year: 2026,
   org: "CIRDAP-REEDS International Rural Development Innovation Challenge",

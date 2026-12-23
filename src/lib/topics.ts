@@ -160,6 +160,7 @@ const TOPIC_REPO_NAMES: Record<TopicId, readonly string[]> = {
   diagnosis: [
     "cabi-diagnosis",
     "diagnosis-assistant",
+    "diagnostic-field-guide",
     "crop-diagnosis",
     "cabi-diagnosis-builder",
     "diagnosis_game",
@@ -175,6 +176,8 @@ const TOPIC_REPO_NAMES: Record<TopicId, readonly string[]> = {
     "biopesticide-policy",
   ],
   fertilizer: [
+    "fertilizer-handbook-2024",
+    "frg-2024-ebook",
     "fertilizer",
     "fertilizer-reform",
     "fertilizer-nationalism",
@@ -189,6 +192,7 @@ const TOPIC_REPO_NAMES: Record<TopicId, readonly string[]> = {
     "plantation-submission-system",
     "kurigram_nursery_registry",
     "kurigram-nursery-2026",
+    "nursery-guidelines-2008",
     "nursery-report",
     "nursery-form",
     "nursery-form-2",
@@ -196,7 +200,14 @@ const TOPIC_REPO_NAMES: Record<TopicId, readonly string[]> = {
   farmer: ["krishak-card", "krishak-card-v2", "producer-register", "gap-brinjal", "bnp_policy"],
   green: ["cirdap-greenloop3.0", "solar-rooftop"],
   publications: ["rashtra_teen_chokhe", "rastro-tin-ayna", "bangladesh-zindabad", "self-learning"],
-  systems: ["daily-report-pipeline", "e-bill-system", "knowledge-hub", "portfolio"],
+  systems: [
+    "training-hub",
+    "training-hub-v1",
+    "daily-report-pipeline",
+    "e-bill-system",
+    "knowledge-hub",
+    "portfolio",
+  ],
 };
 
 /** Where unassigned-but-synced repos land. Rendered only when non-empty. */

@@ -12,7 +12,13 @@
         var BASE = "/portfolio/";
         var p = window.location.pathname;
         if (p.indexOf(BASE) === 0 && p !== BASE) {
-          try { sessionStorage.setItem("ph:redirect", p + window.location.search + window.location.hash); } catch (e) {}
+          // Every real page is a file, so what lands here is a mistyped or old
+          // address. Someone who chose Bangla should read that in Bangla.
+          var rest = p.slice(BASE.length);
+          try {
+            if (localStorage.getItem("ph:lang") === "bn" && !/^bn(\/|$)/.test(rest)) p = BASE + "bn/" + rest;
+            sessionStorage.setItem("ph:redirect", p + window.location.search + window.location.hash);
+          } catch (e) {}
           window.location.replace(BASE + "index.html");
         }
       })();

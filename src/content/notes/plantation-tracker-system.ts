@@ -6,6 +6,8 @@ export const plantation: Omit<Note, "readingTime"> = {
   titleBn: "প্ল্যান্টেশন ট্র্যাকার: অফলাইন মাঠ ব্যবস্থা",
   summary:
     "The design decisions behind a mobile-first plantation and nursery record system — why offline capture comes before validation, and why the record is editable.",
+  summaryBn:
+    "মোবাইল-প্রথম বৃক্ষরোপণ ও নার্সারি রেকর্ড ব্যবস্থার নকশার সিদ্ধান্তগুলো — যাচাইয়ের আগে কেন অফলাইনে তথ্য নেওয়া, আর রেকর্ড কেন সংশোধনযোগ্য।",
   type: "field-guide",
   year: 2025,
   org: "DAE Bangladesh",

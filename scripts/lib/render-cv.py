@@ -4,6 +4,7 @@
 # body 10pt (floor 9pt), HRFlowable separators, no photos/graphics.
 # Palette values came from `pdf.py palette.cascade` (no manual hex picking).
 import json
+from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
@@ -68,7 +69,7 @@ story.append(
 )
 story.append(
     Paragraph(
-        f"{c['email']}  |  {c['location']}  |  {c['github']}  |  {c['linkedin']}",
+        f"{c['phone']}  |  {c['email']}  |  {c['location']}  |  {c['github']}  |  {c['linkedin']}",
         contact_style,
     )
 )
@@ -79,8 +80,8 @@ story.append(
     Paragraph(
         f"Civil servant in Bangladesh's {a['cadre']} with {fig['yearsField']} years of field extension "
         f"across {fig['postings']} postings — haor wetlands, hill tracts and today's district leadership in Kurigram. "
-        f"{a['vision']} Alongside the day job I build and ship public digital tools: {stats['publishedTools']} works "
-        f"published to date, serving farmers and field officers without login, API key or cost.",
+        f"{a['vision']} Alongside the day job I build and ship public digital tools: {stats['tools']} apps "
+        f"and {stats['documents']} reports and e-books to date, serving farmers and field officers without login, API key or cost.",
         body_style,
     )
 )
@@ -98,7 +99,7 @@ for job in a["career"]:
 story.extend(section_header("EDUCATION"))
 for e in a["education"]:
     story.append(Paragraph(f"<b>{e['degree']}, {e['field']}</b>", job_title_style))
-    story.append(Paragraph(f"{e['org']}  |  {e['year']}  |  {e['detail']}", job_meta_style))
+    story.append(Paragraph(f"{escape(e['org'])}  |  {e['year']}  |  {e['detail']}", job_meta_style))
     story.append(Spacer(1, 2))
 
 # ── skills ──

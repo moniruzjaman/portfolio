@@ -176,7 +176,8 @@ export const snapshotAt = Date.parse(meta.generatedAt);
 /** Year of the snapshot — "now" for anything counted in years, for the same reason. */
 export const snapshotYear = new Date(snapshotAt).getUTCFullYear();
 
-export const relativeDate = (iso: string): string => relativeAge(iso, snapshotAt);
+export const relativeDate = (iso: string, lang: "en" | "bn"): string =>
+  relativeAge(iso, snapshotAt, lang);
 
 /** Was this work started inside the new window, relative to the snapshot? */
 export const isNew = (r: Repo): boolean => isNewSince(r, snapshotAt);

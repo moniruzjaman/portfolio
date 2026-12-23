@@ -1,6 +1,7 @@
 import raw from "../data/library.generated.json";
+import type { Kind } from "./library-kinds";
 
-export type Kind = "pdf" | "slides" | "doc" | "sheet" | "image" | "video" | "other";
+export { KIND_LABEL, type Kind } from "./library-kinds";
 
 export type LibItem = {
   id: string;
@@ -39,16 +40,6 @@ export const library = {
 export const libraryItems: LibItem[] = library.collections.flatMap((c) => c.items);
 export const hasLibrary =
   Boolean(library.root) || library.collections.some((c) => c.items.length > 0 || c.folderId);
-
-export const KIND_LABEL: Record<Kind, { en: string; bn: string }> = {
-  pdf: { en: "PDF", bn: "পিডিএফ" },
-  slides: { en: "Slides", bn: "স্লাইড" },
-  doc: { en: "Document", bn: "নথি" },
-  sheet: { en: "Sheet", bn: "স্প্রেডশিট" },
-  image: { en: "Image", bn: "ছবি" },
-  video: { en: "Video", bn: "ভিডিও" },
-  other: { en: "File", bn: "ফাইল" },
-};
 
 /* ── Drive URL builders ────────────────────────────────────────────────────
  * Only the file id (validated at sync time) is stored. URLs are built here, so a

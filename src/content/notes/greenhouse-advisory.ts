@@ -6,6 +6,8 @@ export const greenhouse: Omit<Note, "readingTime"> = {
   titleBn: "পরামর্শ সরঞ্জাম: তথ্য থাকলেও উত্তর না থাকা",
   summary:
     "Notes on the advisory surfaces in the published tools, and the discipline required to present a recommendation a farmer can act on rather than a number they cannot interpret.",
+  summaryBn:
+    "প্রকাশিত টুলগুলোর পরামর্শ অংশ নিয়ে নোট — কৃষক যে সংখ্যা বুঝতে পারেন না তার বদলে কাজে লাগানোর মতো পরামর্শ দিতে কী শৃঙ্খলা দরকার।",
   type: "note",
   year: 2025,
   org: "DAE Bangladesh",

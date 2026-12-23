@@ -9,5 +9,5 @@
 - [ ] No hand edits to `src/data/*.generated.json`
 - [ ] New user-facing strings exist in both English and Bangla
 - [ ] Numbers shown in UI are computed from generated data (design-system §7)
-- [ ] No credentials, phone number or unintended personal data in `dist/`
+- [ ] No credentials or unintended personal data in `dist/` (the phone number in `src/lib/author.ts` is published on purpose)
 - [ ] `content/design-system.md` §7/§8 still hold (claims, accessibility)

@@ -184,10 +184,10 @@ export function AppCard({
                 page — a card that carried both dates was unreadable. */}
             {repo.createdAt ? (
               <>
-                {t("Started", "শুরু")} {relativeDate(repo.createdAt)}
+                {t("Started", "শুরু")} {relativeDate(repo.createdAt, lang)}
               </>
             ) : (
-              relativeDate(repo.pushedAt)
+              relativeDate(repo.pushedAt, lang)
             )}
           </span>
         </div>

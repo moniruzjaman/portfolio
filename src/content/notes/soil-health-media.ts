@@ -3,9 +3,11 @@ import type { Note } from "../notes";
 export const soilHealth: Omit<Note, "readingTime"> = {
   slug: "soil-health-media-hub",
   title: "Building a Media Hub That Needs No API Key",
-  titleBn: "কী ছাড়াই মিডিয়া হাব তৈরি",
+  titleBn: "এপিআই কী ছাড়াই মিডিয়া হাব তৈরি",
   summary:
     "How the soil media portal delivers video, slides, PDFs and infographics to DAE extension workers with no login, no API key, and no server — and the one hard constraint that shapes it.",
+  summaryBn:
+    "লগইন, এপিআই কী ও সার্ভার ছাড়াই মাটি বিষয়ক পোর্টাল কীভাবে ডিএই সম্প্রসারণ কর্মীদের কাছে ভিডিও, স্লাইড, পিডিএফ ও ইনফোগ্রাফিক পৌঁছায় — এবং যে কঠিন শর্তটি এর নকশা ঠিক করেছে।",
   type: "note",
   year: 2026,
   org: "DAE Bangladesh",

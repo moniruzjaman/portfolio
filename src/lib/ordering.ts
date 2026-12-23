@@ -71,8 +71,14 @@ export function byActivity(a: Sortable, b: Sortable): number {
 }
 
 /** "3d ago" style age, measured from the snapshot for the same reason as `isNew`. */
-export function relativeAge(iso: string, snapshotAt: number): string {
+export function relativeAge(iso: string, snapshotAt: number, lang: "en" | "bn" = "en"): string {
   const days = Math.floor((snapshotAt - Date.parse(iso)) / DAY_MS);
+  if (lang === "bn") {
+    if (days < 1) return "আজ";
+    if (days < 30) return `${days} দিন আগে`;
+    if (days < 365) return `${Math.floor(days / 30)} মাস আগে`;
+    return `${Math.floor(days / 365)} বছর আগে`;
+  }
   if (days < 1) return "today";
   if (days < 30) return `${days}d ago`;
   if (days < 365) return `${Math.floor(days / 30)}mo ago`;

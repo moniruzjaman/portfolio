@@ -69,3 +69,12 @@ export function byCreation(a: Sortable, b: Sortable): number {
 export function byActivity(a: Sortable, b: Sortable): number {
   return b.pushedAt.localeCompare(a.pushedAt) || a.name.localeCompare(b.name);
 }
+
+/** "3d ago" style age, measured from the snapshot for the same reason as `isNew`. */
+export function relativeAge(iso: string, snapshotAt: number): string {
+  const days = Math.floor((snapshotAt - Date.parse(iso)) / DAY_MS);
+  if (days < 1) return "today";
+  if (days < 30) return `${days}d ago`;
+  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
+  return `${Math.floor(days / 365)}y ago`;
+}

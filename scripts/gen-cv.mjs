@@ -25,8 +25,8 @@ try {
       publishedTools: repos.length,
       metaGeneratedAt: meta.generatedAt ?? null,
     },
-    // Publication discipline mirrors the site: phone stays private
-    // (author.showPhone), everything below is already public on About.
+    // Publication discipline mirrors the site: no phone number, and
+    // everything below is already public on About.
     contact: {
       email: author.email,
       location: author.location,

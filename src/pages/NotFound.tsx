@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link } from "@/components/LocalLink";
 import { ArrowLeft } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 

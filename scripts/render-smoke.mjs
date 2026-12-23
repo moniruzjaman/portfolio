@@ -41,6 +41,36 @@ const CASES = [
   ["/", "blog", "Ideas from the field.", "This page does not exist"],
 ];
 
+// Bangla pages whose in-site links must all stay in Bangla.
+const BN_LINK_ROUTES = [
+  "",
+  "works",
+  "works/web-krishiai-live",
+  "topics",
+  "library",
+  "blog",
+  "expertise",
+  "notes",
+  "notes/plantation-tracker-field-system",
+  "about",
+  "definitely-not-a-page",
+];
+
+/** In-site page links of a render, split into the language switcher and the rest. */
+const linksOf = (html, base) => {
+  const anchors = [...html.matchAll(/<a\s[^>]*>/g)].map((m) => ({
+    href: m[0].match(/\shref="([^"]*)"/)?.[1] ?? "",
+    isSwitch: /\shreflang="/i.test(m[0]),
+  }));
+  return {
+    switchHref: anchors.find((a) => a.isSwitch)?.href,
+    // Files such as cv.pdf and feed.xml have no language variant.
+    pages: anchors
+      .filter((a) => !a.isSwitch && a.href.startsWith(base) && !/\.(pdf|xml)$/.test(a.href))
+      .map((a) => a.href),
+  };
+};
+
 let failed = 0;
 for (const base of [...new Set(CASES.map((c) => c[0]))]) {
   process.env.BASE_PATH = base;
@@ -75,6 +105,20 @@ for (const base of [...new Set(CASES.map((c) => c[0]))]) {
     if (!ok) failed++;
     console.log(
       `${ok ? "✔" : "✖"} base ${b.padEnd(11)} /${route.padEnd(26)} ${ok ? "" : `expected "${want}"`}`,
+    );
+  }
+  // Bangla readers once fell out of Bangla on the first click, and the "EN"
+  // switcher linked back to the page it was on. Every page still rendered, so
+  // only the links themselves can show it.
+  for (const route of BN_LINK_ROUTES) {
+    const { switchHref, pages } = linksOf(renderAt(`${base}bn/${route}`), base);
+    const english = [...new Set(pages.filter((h) => !h.startsWith(`${base}bn/`)))];
+    const ok = pages.length > 0 && english.length === 0 && switchHref === base + route;
+    if (!ok) failed++;
+    console.log(
+      `${ok ? "✔" : "✖"} bn links ${base.padEnd(11)} /bn/${route.padEnd(38)} ${
+        ok ? "" : `switcher → ${switchHref}; links leaving Bangla: ${english.join(", ") || "none"}`
+      }`,
     );
   }
   await vite.close();

@@ -7,6 +7,9 @@
  * and axe-core WCAG 2.x A/AA violations of serious/critical impact. Moderate/minor
  * axe findings are listed as warnings.
  *
+ * Then walks the bilingual journey by clicking, and reloads pages with the clock
+ * moved past the build: neither fault is visible on a freshly loaded page.
+ *
  * Needs a browser, so it is NOT part of `npm test` or the deploy path (keeping those
  * fast). The ui-audit workflow installs the extras with `npm i --no-save`:
  *   puppeteer-core @sparticuz/chromium axe-core
@@ -28,6 +31,10 @@ const ROUTES = [
   "/expertise",
   "/notes",
   "/about",
+  "/bn",
+  "/bn/works",
+  "/bn/works/web-krishiai-live",
+  "/bn/about",
 ];
 const VIEWPORTS = [
   { name: "phone", width: 390, height: 844, tap: true },
@@ -121,6 +128,101 @@ for (const vp of VIEWPORTS) {
     }
     console.log(`${(vp.name + " " + route).padEnd(34)} ok`);
   }
+  await page.close();
+}
+
+// ── Bilingual journey ────────────────────────────────────────────────────────
+const basePath = new URL(base).pathname.replace(/\/$/, "");
+{
+  const context = await browser.createBrowserContext();
+  const page = await context.newPage();
+  await page.setViewport({ width: 1280, height: 800 });
+  const settle = () => wait(1000);
+  const open = async (path, referer) => {
+    await page.goto(base + path, { waitUntil: "load", timeout: 60_000, referer });
+    await settle();
+  };
+  const click = async (selector) => {
+    await page.$eval(selector, (el) => el.click());
+    await settle();
+  };
+  // The switcher loads a new document, and how long that takes varies: wait for
+  // it, not for a fixed delay. A switcher that goes nowhere still "navigates".
+  const switchLang = async () => {
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: "load", timeout: 60_000 }),
+      page.$eval("header a[hreflang]", (el) => el.click()),
+    ]);
+    await settle();
+  };
+  const expectAt = async (step, path, lang) => {
+    // A redirect may still be landing; give it time before judging.
+    await page
+      .waitForFunction((p) => window.location.pathname === p, { timeout: 10_000 }, basePath + path)
+      .catch(() => {});
+    const got = await page.evaluate(() => ({
+      path: window.location.pathname,
+      lang: document.documentElement.lang,
+    }));
+    const ok = got.path === basePath + path && got.lang === lang;
+    if (!ok)
+      failures.push(
+        `language: ${step} — at ${got.path} [${got.lang}], expected ${basePath + path} [${lang}]`,
+      );
+    console.log(`language ${step.padEnd(42)} ${ok ? "ok" : "FAILED"}`);
+  };
+
+  await open("/bn/");
+  await click('header nav a[href$="/works"]');
+  await expectAt("menu link stays in Bangla", "/bn/works", "bn");
+  if (!(await page.$('header nav a[aria-current="page"]')))
+    failures.push("language: the current page is not marked in the Bangla menu");
+  await click('main a[href*="/works/"]');
+  const detail = await page.evaluate(() => window.location.pathname);
+  if (!detail.startsWith(`${basePath}/bn/works/`))
+    failures.push(`language: a project card on the Bangla page opened ${detail}`);
+
+  await open("/bn/");
+  await switchLang();
+  await expectAt("EN switcher opens English", "/", "en");
+  await switchLang();
+  await expectAt("বাংলা switcher opens Bangla", "/bn/", "bn");
+  await open("/about/");
+  await expectAt("choice is remembered on a new visit", "/bn/about/", "bn");
+  await open("/about/", `${base}/bn/`);
+  await expectAt("links inside the site are not redirected", "/about/", "en");
+  await open("/bn/");
+  await switchLang();
+  await open("/about/");
+  await expectAt("choosing English is remembered too", "/about/", "en");
+  await context.close();
+}
+
+// ── Pages viewed long after the build ────────────────────────────────────────
+// Anything measured from the visitor's clock disagrees with the prerendered
+// HTML, and React throws a hydration error (#418).
+for (const days of [1, 400]) {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.evaluateOnNewDocument((ahead) => {
+    const RealDate = Date;
+    window.Date = class extends RealDate {
+      constructor(...args) {
+        super(...(args.length ? args : [RealDate.now() + ahead]));
+      }
+      static now() {
+        return RealDate.now() + ahead;
+      }
+    };
+  }, days * 86_400_000);
+  for (const route of ["/", "/works/", "/works/web-krishiai-live/", "/about/", "/bn/works/"]) {
+    errors.length = 0;
+    await page.goto(base + route, { waitUntil: "load", timeout: 60_000 });
+    await wait(1000);
+    for (const e of errors) failures.push(`${route} viewed ${days}d after the build: ${e}`);
+  }
+  console.log(`checked pages viewed ${days}d after the build`);
   await page.close();
 }
 await browser.close();

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "wouter";
+import { Link } from "@/components/LocalLink";
 import { ArrowUpRight } from "lucide-react";
 import { notes, NOTE_TYPE_LABEL, type NoteType } from "@/content/notes";
 import { PageHeader, Chip } from "@/components/Section";

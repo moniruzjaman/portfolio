@@ -124,6 +124,9 @@ Bangla is a **first-class** language here, not a translation afterthought.
   no Bangla coverage and the browser will silently fall back mid-word.
 - Every component that carries a string carries both languages. A missing Bangla
   string is a build-time review item, not a runtime blank.
+- The URL decides the language (`/bn/…` is Bangla). In-site links use `Link` from
+  `src/components/LocalLink.tsx`, never wouter's own, so a reader stays in the
+  language they are reading.
 
 ---
 

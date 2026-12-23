@@ -1,4 +1,5 @@
-import { Link, useRoute } from "wouter";
+import { useRoute } from "wouter";
+import { Link } from "@/components/LocalLink";
 import { ArrowLeft } from "lucide-react";
 import { noteBySlug, notes, NOTE_TYPE_LABEL } from "@/content/notes";
 import { graphById } from "@/components/KnowledgeGraph";

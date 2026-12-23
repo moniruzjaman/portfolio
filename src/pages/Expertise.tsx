@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link } from "@/components/LocalLink";
 import { expertiseGraphs, KnowledgeGraph } from "@/components/KnowledgeGraph";
 import { notes, NOTE_TYPE_LABEL } from "@/content/notes";
 import { repos } from "@/lib/data";

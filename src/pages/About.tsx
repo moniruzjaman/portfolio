@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, GraduationCap, FileDown } from "lucide-react";
+import { Mail, MapPin, GraduationCap, FileDown } from "lucide-react";
 import { socials } from "@/components/Socials";
 import { author, figures } from "@/lib/author";
 import { asset } from "@/lib/site";
@@ -111,17 +111,6 @@ export default function About() {
                     <span className="break-all">{author.email}</span>
                   </a>
                 </li>
-                {author.showPhone && (
-                  <li>
-                    <a
-                      href={`tel:+${author.phone.replace(/^\+/, "")}`}
-                      className="flex min-h-11 items-center gap-2.5 text-moss-600 transition-colors hover:text-forest-900"
-                    >
-                      <Phone size={15} className="shrink-0 text-forest-500" />
-                      {author.phoneDisplay}
-                    </a>
-                  </li>
-                )}
                 <li>
                   <a
                     href={asset("cv.pdf")}

@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
-import { Link } from "wouter";
+import { Link } from "@/components/LocalLink";
 
 type Props = { children: ReactNode };
 type State = { error: Error | null };

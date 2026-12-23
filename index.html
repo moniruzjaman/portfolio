@@ -27,6 +27,27 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#f7f3ec" />
     <script>
+      // Language boot — a visitor who chose Bangla with the nav switcher and
+      // arrives from outside the site gets the /bn/ page. Links inside the site
+      // already carry the language, so those are left alone; so is a deep link
+      // being replayed by the 404 shim (src/main.tsx).
+      (function () {
+        var base = "%BASE_URL%";
+        var path = location.pathname;
+        try {
+          if (localStorage.getItem("ph:lang") !== "bn") return;
+          if (sessionStorage.getItem("ph:redirect")) return;
+        } catch (e) {
+          return;
+        }
+        if (path.indexOf(base) !== 0) return;
+        var page = path.slice(base.length).replace(/(^|\/)index\.html$/, "$1");
+        if (/^bn(\/|$)/.test(page)) return;
+        if (document.referrer.indexOf(location.origin + base) === 0) return;
+        location.replace(base + "bn/" + page + location.search + location.hash);
+      })();
+    </script>
+    <script>
       // Theme boot — runs before first paint so a dark-preference visitor
       // never sees a white flash. System preference by default; a manual
       // choice (ThemeToggle) persists in localStorage and wins.

@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { useLocation } from "wouter";
 import { Search, Menu, X } from "lucide-react";
-import { useI18n } from "@/lib/i18n";
+import { Link } from "@/components/LocalLink";
+import { rememberLang, useI18n } from "@/lib/i18n";
+import { splitLangPath } from "@/lib/lang-url";
+import { snapshotYear } from "@/lib/data";
 import { asset } from "@/lib/site";
 import { socials } from "@/components/Socials";
 import { GithubMark, LinkedinMark, FacebookMark, YoutubeMark } from "@/components/icons";
@@ -33,6 +36,8 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
   const [open, setOpen] = useState(false);
   const { t, lang, langSwitchHref } = useI18n();
   const [location] = useLocation();
+  // Compare without the /bn prefix, or no Bangla page would ever be "current".
+  const { clean } = splitLangPath(location);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -70,9 +75,9 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
             <Link
               key={l.href}
               href={l.href}
-              aria-current={location.startsWith(l.href) ? "page" : undefined}
+              aria-current={clean.startsWith(l.href) ? "page" : undefined}
               className={`u-eyebrow transition-colors hover:text-forest-900 ${
-                location.startsWith(l.href)
+                clean.startsWith(l.href)
                   ? "text-forest-900 after:ml-2 after:inline-block after:h-1 after:w-1 after:rounded-full after:bg-gold-400 after:align-middle after:content-['']"
                   : "text-moss-500"
               }`}
@@ -98,6 +103,7 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
               crawlable with its hreflang relationship declared. */}
           <a
             href={langSwitchHref}
+            onClick={() => rememberLang(lang === "en" ? "bn" : "en")}
             hrefLang={lang === "en" ? "bn" : "en"}
             aria-label={`${lang === "en" ? "বাংলা" : "EN"} — ${t("Switch language", "ভাষা পরিবর্তন")}`}
             className="flex min-h-11 items-center rounded-full bg-forest-900 px-5 font-mono text-[11px] font-bold text-cream-100 transition-transform hover:-translate-y-0.5 active:scale-95"
@@ -124,7 +130,7 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                aria-current={location.startsWith(l.href) ? "page" : undefined}
+                aria-current={clean.startsWith(l.href) ? "page" : undefined}
                 className="u-eyebrow flex min-h-11 items-center text-moss-500 transition-colors hover:text-forest-900"
               >
                 {t(l.en, l.bn)}
@@ -209,8 +215,7 @@ export function Footer() {
             })}
           </div>
           <p className="text-xs text-moss-400">
-            © {new Date().getFullYear()} {author.name} ·{" "}
-            {t("Personal portfolio", "ব্যক্তিগত পোর্টফোলিও")}
+            © {snapshotYear} {author.name} · {t("Personal portfolio", "ব্যক্তিগত পোর্টফোলিও")}
           </p>
         </div>
       </div>

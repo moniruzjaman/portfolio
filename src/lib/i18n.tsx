@@ -1,11 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useSyncExternalStore,
-} from "react";
+import { createContext, useContext, useEffect, useMemo } from "react";
 import type { ReactNode } from "react";
 import { useLocation } from "wouter";
 import { hrefFor, splitLangPath } from "@/lib/lang-url";
@@ -13,75 +6,51 @@ import type { Lang } from "@/lib/lang-url";
 
 export type { Lang };
 
+/** Also read by the language boot script in index.html — keep the two in step. */
 const STORAGE_KEY = "ph:lang";
-const LANG_EVENT = "ph:lang";
-let memoryLang: Lang | null = null; // fallback when localStorage is blocked
 
-const readStored = (): Lang | null => {
-  if (memoryLang) return memoryLang;
+/**
+ * Remember an explicit choice made with the nav switcher. Merely opening a page
+ * is not a choice, so nothing else writes this.
+ */
+export function rememberLang(lang: Lang): void {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "bn" ? "bn" : "en";
+    window.localStorage.setItem(STORAGE_KEY, lang);
   } catch {
-    return "en"; // storage blocked — default language, do not crash
+    /* storage blocked — the URL still carries the language */
   }
-};
-
-const subscribeStored = (onChange: () => void) => {
-  window.addEventListener(LANG_EVENT, onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener(LANG_EVENT, onChange);
-    window.removeEventListener("storage", onChange);
-  };
-};
+}
 
 /**
  * Language is a first-class audience concern, not a decoration — Bangla-speaking
  * extension officers are the primary readers. The switcher sets <html lang> so
  * screen readers switch voice.
  *
- * The URL is authoritative: /bn/… pages are Bangla (and are prerendered as
- * Bangla), unprefixed pages are English. The stored preference still applies on
- * unprefixed URLs — through useSyncExternalStore, whose server snapshot is
- * null (the prerendered HTML is English and the first client render matches
- * it, so hydration never warns) while the client snapshot applies the stored
- * choice right after — React's supported path for external state. A /bn/ visit
- * persists "bn" so unprefixed in-site links keep Bangla; a visit to an
- * unprefixed URL never rewrites an existing preference. The nav switcher is a
- * real link to the mirrored URL (crawlable, carries hreflang), so switching
- * loads the other language's prerendered page directly.
+ * The URL alone decides the language: /bn/… pages are Bangla (and prerendered
+ * as Bangla), unprefixed pages are English. In-site links keep the prefix (see
+ * components/LocalLink), so readers stay in their language while browsing. The
+ * remembered choice is applied before the app boots: index.html sends a visitor
+ * who chose Bangla and arrives from outside the site to the /bn/ page. The
+ * switcher is a real link to the mirrored URL (crawlable, carries hreflang).
  */
 function useLang() {
   const [location] = useLocation();
-  const urlLang = splitLangPath(location).lang;
-  const stored = useSyncExternalStore<Lang | null>(
-    subscribeStored,
-    readStored,
-    () => null,
-  );
+  const value = useMemo(() => {
+    const { lang, clean } = splitLangPath(location);
+    return {
+      lang,
+      t: (en: string, bn: string) => (lang === "bn" ? bn : en),
+      /** href of the same page in the other language (real link, hreflang-carrying). */
+      langSwitchHref: hrefFor(lang === "bn" ? "en" : "bn", clean),
+    };
+  }, [location]);
 
-  const lang = urlLang ?? stored ?? "en";
-
-  // External-system writes only: persist a Bangla visit and keep <html lang>
-  // truthful. No setState here — `lang` is derived, never mirrored into state.
+  const { lang } = value;
   useEffect(() => {
-    if (urlLang === "bn") {
-      memoryLang = "bn";
-      try {
-        window.localStorage.setItem(STORAGE_KEY, "bn");
-      } catch {
-        /* private mode */
-      }
-    }
     document.documentElement.lang = lang;
-  }, [urlLang, lang]);
+  }, [lang]);
 
-  const t = useCallback((en: string, bn: string) => (lang === "bn" ? bn : en), [lang]);
-
-  /** href of the same page in the other language (real link, hreflang-carrying). */
-  const langSwitchHref = hrefFor(lang === "bn" ? "en" : "bn", location);
-
-  return useMemo(() => ({ lang, t, langSwitchHref }), [lang, t, langSwitchHref]);
+  return value;
 }
 
 type LangValue = ReturnType<typeof useLang>;

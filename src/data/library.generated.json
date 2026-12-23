@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T07:29:13.083Z",
+  "generatedAt": "2026-12-23T09:57:26.416Z",
   "mode": "api-key",
   "root": {
     "folderId": "1ScEDrF86Oedhh37jyXEu_Hzje_fiFW9t"
@@ -3459,6 +3459,18 @@
       "descriptionBn": "প্রশিক্ষণ, ব্রিফিং ও আলোচনার স্লাইড।",
       "folderId": null,
       "items": [
+        {
+          "id": "1_XsJShiulHZtR_mECTXsJZwJw6qpvJ83",
+          "ext": "pptx",
+          "title": "আধুনিক ফল বাগান স্থাপন, পুষ্টি ও আন্তঃপরিচর্যা",
+          "kind": "slides",
+          "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "modified": "2026-12-23T09:21:42.560Z",
+          "size": 27484330,
+          "path": [
+            "Horticulture Technology"
+          ]
+        },
         {
           "id": "1dBaLHEnV6LDqQX8LeG7QQzcdSgSiANwz",
           "ext": "pptx",

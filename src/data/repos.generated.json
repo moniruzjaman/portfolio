@@ -1,15 +1,50 @@
 {
-  "generatedAt": "2026-12-23T07:28:35.383Z",
+  "generatedAt": "2026-12-23T09:57:03.676Z",
   "source": "moniruzjaman",
   "total": 58,
   "scanned": 87,
   "channels": {
-    "github-pages": 41,
     "custom-domain": 5,
+    "github-pages": 41,
     "vercel": 24,
     "cloudflare": 5
   },
   "repos": [
+    {
+      "name": "AgriChem-Guide-Pest-Control-Database",
+      "slug": "agrichem-guide-pest-control-database",
+      "title": "পেস্টিসাইডনেক্সট — PesticideNext",
+      "description": "পেস্টিসাইডনেক্সট — পরের স্প্রে, আর ভুল হবে না। | Bangladesh field-crop reference: 9,642 DAE-registered pesticides across 47 enriched fields (MoA, toxicity, PHI/REI, HHP, EU status) — MoA rotation planner, knapsack tank-mix calculator, PPE checklists, offline pocket-book.",
+      "language": "TypeScript",
+      "topics": [
+        "agriculture",
+        "bangladesh",
+        "bilingual",
+        "dae",
+        "frac",
+        "hrac",
+        "irac",
+        "moa",
+        "pesticide",
+        "progressive-web-app",
+        "pwa",
+        "react",
+        "typescript",
+        "vite-react"
+      ],
+      "pushedAt": "2026-12-23T07:49:06Z",
+      "createdAt": "2026-09-09T15:45:20Z",
+      "url": "https://github.com/moniruzjaman/AgriChem-Guide-Pest-Control-Database",
+      "live": "https://pest-next.krishiai.live",
+      "customDomain": "https://pest-next.krishiai.live",
+      "pages": null,
+      "channels": [
+        "custom-domain",
+        "github-pages"
+      ],
+      "brand": null,
+      "featured": false
+    },
     {
       "name": "portfolio",
       "slug": "portfolio",
@@ -17,7 +52,7 @@
       "description": "Built for the field, documented for the future.",
       "language": "TypeScript",
       "topics": [],
-      "pushedAt": "2026-12-23T07:27:19Z",
+      "pushedAt": "2026-12-23T07:29:14Z",
       "createdAt": "2026-10-15T15:11:20Z",
       "url": "https://github.com/moniruzjaman/portfolio",
       "live": "https://moniruzjaman.github.io/portfolio/",
@@ -27,11 +62,11 @@
         "github-pages"
       ],
       "brand": {
-        "name": "Abu Md. Moniruzjaman",
-        "themeColor": "#f7f3ec",
-        "icon": "https://moniruzjaman.github.io/portfolio/apple-touch-icon.png",
+        "name": "Moniruzjaman",
+        "themeColor": "#ffffff",
+        "icon": "https://moniruzjaman.github.io/portfolio/android-chrome-192x192.png",
         "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
-        "source": "html"
+        "source": "manifest"
       },
       "featured": false
     },
@@ -62,41 +97,6 @@
       "pages": null,
       "channels": [
         "custom-domain"
-      ],
-      "brand": null,
-      "featured": false
-    },
-    {
-      "name": "AgriChem-Guide-Pest-Control-Database",
-      "slug": "agrichem-guide-pest-control-database",
-      "title": "পেস্টিসাইডনেক্সট — PesticideNext",
-      "description": "পেস্টিসাইডনেক্সট — পরের স্প্রে, আর ভুল হবে না। | Bangladesh field-crop reference: 9,642 DAE-registered pesticides across 47 enriched fields (MoA, toxicity, PHI/REI, HHP, EU status) — MoA rotation planner, knapsack tank-mix calculator, PPE checklists, offline pocket-book.",
-      "language": "TypeScript",
-      "topics": [
-        "agriculture",
-        "bangladesh",
-        "bilingual",
-        "dae",
-        "frac",
-        "hrac",
-        "irac",
-        "moa",
-        "pesticide",
-        "progressive-web-app",
-        "pwa",
-        "react",
-        "typescript",
-        "vite-react"
-      ],
-      "pushedAt": "2026-12-23T06:18:53Z",
-      "createdAt": "2026-09-09T15:45:20Z",
-      "url": "https://github.com/moniruzjaman/AgriChem-Guide-Pest-Control-Database",
-      "live": "https://pest-next.krishiai.live",
-      "customDomain": "https://pest-next.krishiai.live",
-      "pages": null,
-      "channels": [
-        "custom-domain",
-        "github-pages"
       ],
       "brand": null,
       "featured": false

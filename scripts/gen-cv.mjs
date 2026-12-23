@@ -16,19 +16,22 @@ const vite = await createServer({
 });
 try {
   const { author, figures } = await vite.ssrLoadModule("/src/lib/author.ts");
-  const { repos, meta } = await vite.ssrLoadModule("/src/lib/data.ts");
+  const { meta } = await vite.ssrLoadModule("/src/lib/data.ts");
+  const { countInGroup } = await vite.ssrLoadModule("/src/lib/curation.ts");
   const payload = {
     generatedAt: new Date().toISOString().slice(0, 10),
     author,
     figures,
     stats: {
-      publishedTools: repos.length,
+      tools: countInGroup("apps"),
+      documents: countInGroup("documents"),
       metaGeneratedAt: meta.generatedAt ?? null,
     },
-    // Publication discipline mirrors the site: no phone number, and
-    // everything below is already public on About.
+    // Publication discipline mirrors the site: everything below is already
+    // public on About.
     contact: {
       email: author.email,
+      phone: author.phoneDisplay,
       location: author.location,
       github: `github.com/${author.githubHandle}`,
       linkedin: "linkedin.com/in/abu-md-moniruzjaman",
@@ -37,7 +40,7 @@ try {
   };
   writeFileSync("/tmp/cv-data.json", JSON.stringify(payload, null, 2));
   console.log(
-    `cv data: ${payload.stats.publishedTools} tools · ${figures.postings} postings · ${figures.yearsField} years`,
+    `cv data: ${payload.stats.tools} tools · ${figures.postings} postings · ${figures.yearsField} years`,
   );
 } finally {
   await vite.close();

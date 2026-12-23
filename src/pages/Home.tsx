@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { Link } from "@/components/LocalLink";
-import { ArrowDown, ArrowUpRight, Mail, Sparkles, Radio, FileText } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail, Phone, Sparkles, Radio, FileText } from "lucide-react";
 import { socials } from "@/components/Socials";
 import { expertiseGraphs, KnowledgeGraph } from "@/components/KnowledgeGraph";
-import { repos, stats, byCreation } from "@/lib/data";
-import { flagshipRepos } from "@/lib/curation";
+import { repos, stats, byCreation, snapshotYear } from "@/lib/data";
+import { countInGroup, flagshipRepos } from "@/lib/curation";
 import { AppCard } from "@/components/AppCard";
 import { PlatformTiles } from "@/components/PlatformTiles";
-import { libraryItems, KIND_LABEL } from "@/lib/library";
+import { KIND_LABEL } from "@/lib/library-kinds";
+import { libraryCount, latestDocuments } from "virtual:library-summary";
 import { asset } from "@/lib/site";
-import { notes } from "@/content/notes";
+import { notes, noteText, NOTE_TYPE_LABEL } from "@/content/notes";
 import { author, figures } from "@/lib/author";
 import { useI18n } from "@/lib/i18n";
 import { SectionHeading } from "@/components/Section";
@@ -24,8 +25,14 @@ import { ConnectSection } from "@/components/ConnectSection";
 const LATEST = [...repos].sort(byCreation)[0];
 const FEATURED = flagshipRepos().filter((r) => r.name !== LATEST?.name);
 
+// Computed, so a new repository moves the right number on its own.
+const TOOLS = countInGroup("apps");
+const DOCUMENTS = countInGroup("documents");
+
 export default function Home() {
   const { t, lang } = useI18n();
+  const name = t(author.name, author.nameBn);
+  const role = t(author.role, author.roleBn);
   const [selected, setSelected] = useState(0);
   const graph = expertiseGraphs[selected];
   const featuredNotes = notes.filter((n) => n.featured).slice(0, 3);
@@ -65,25 +72,25 @@ export default function Home() {
               />
               <div>
                 <p className="font-serif text-lg font-black leading-tight text-forest-900">
-                  {author.name}
+                  {name}
                 </p>
-                <p className="text-xs text-moss-500">{author.role}</p>
+                <p className="text-xs text-moss-500">{role}</p>
               </div>
             </div>
 
             <div className="mb-8 inline-flex max-w-full items-center gap-2 rounded-full border border-forest-200 bg-white/70 px-4 py-2 shadow-sm shadow-forest-900/5">
               <span className="h-2 w-2 animate-pulse rounded-full bg-forest-400" />
               <span className="u-eyebrow text-forest-500">
-                {t("Portfolio", "পোর্টফোলিও")} · DAE Bangladesh
+                {t("Portfolio", "পোর্টফোলিও")} · {t("DAE Bangladesh", "ডিএই বাংলাদেশ")}
               </span>
             </div>
 
             <p className="mb-4 hidden font-mono text-xs font-bold uppercase tracking-[0.25em] text-gold-500 lg:block">
-              {author.name}
+              {name}
             </p>
 
             <p className="u-rule-label u-eyebrow mb-4 text-gold-600 lg:hidden">
-              FIELD NOTES · 2026
+              {t("Field notes", "মাঠের নোট")} · {snapshotYear}
             </p>
             <h1
               tabIndex={-1}
@@ -97,8 +104,8 @@ export default function Home() {
 
             <p className="mt-8 max-w-xl border-l-2 border-gold-400 pl-5 text-lg leading-relaxed text-moss-500 sm:text-xl">
               {t(
-                `${author.role} at the Department of Agricultural Extension, ${author.location.split(",")[0]} — and the developer behind ${stats.repos} public tools for smallholder farmers and field officers.`,
-                `কৃষি সম্প্রসারণ অধিদপ্তরের অতিরিক্ত উপপরিচালক (উদ্যান), কুড়িগ্রাম — এবং ক্ষুদ্র কৃষক ও মাঠ কর্মকর্তাদের জন্য ${stats.repos}টি উন্মুক্ত টুলের নির্মাতা।`,
+                `${author.role} at the Department of Agricultural Extension, ${author.location.split(",")[0]} — and the developer behind ${TOOLS} digital tools and ${DOCUMENTS} reports and e-books for smallholder farmers and field officers.`,
+                `কৃষি সম্প্রসারণ অধিদপ্তরের ${author.roleBn}, কুড়িগ্রাম — এবং ক্ষুদ্র কৃষক ও মাঠ কর্মকর্তাদের জন্য ${TOOLS}টি ডিজিটাল টুল এবং ${DOCUMENTS}টি প্রতিবেদন ও ই-বুকের নির্মাতা।`,
               )}
             </p>
 
@@ -156,7 +163,7 @@ export default function Home() {
                 src={asset("portrait.jpg")}
                 srcSet={`${asset("portrait-480.webp")} 480w, ${asset("portrait-720.webp")} 720w`}
                 sizes="(min-width: 1024px) 460px, 100vw"
-                alt={author.name}
+                alt={name}
                 width={720}
                 height={693}
                 fetchPriority="high"
@@ -165,16 +172,19 @@ export default function Home() {
                 className="-mx-8 -mt-8 mb-6 h-80 w-[calc(100%+4rem)] max-w-none bg-white object-cover object-top"
               />
               <div>
-                <p className="font-serif text-2xl font-black leading-tight">{author.name}</p>
-                <p className="mt-1 text-sm text-forest-200">{author.role}</p>
+                <p className="font-serif text-2xl font-black leading-tight">{name}</p>
+                <p className="mt-1 text-sm text-forest-200">{role}</p>
               </div>
 
               <dl className="mt-8 space-y-4 border-t border-white/10 pt-6 text-sm">
                 {[
-                  [t("Organisation", "প্রতিষ্ঠান"), lang === "bn" ? author.orgBn : author.org],
-                  [t("Based in", "কর্মস্থল"), author.location],
-                  [t("Service", "ক্যাডার"), author.cadre],
-                  [t("Education", "শিক্ষা"), "MBA · B.Sc. Ag. (Hons.)"],
+                  [t("Organisation", "প্রতিষ্ঠান"), t(author.org, author.orgBn)],
+                  [t("Based in", "কর্মস্থল"), t(author.location, author.locationBn)],
+                  [t("Service", "ক্যাডার"), t(author.cadre, author.cadreBn)],
+                  [
+                    t("Education", "শিক্ষা"),
+                    t("MBA · B.Sc. Ag. (Hons.)", "এমবিএ · বিএসসি এজি (অনার্স)"),
+                  ],
                 ].map(([k, v]) => (
                   <div key={k} className="flex gap-4">
                     <dt className="w-24 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-gold-400">
@@ -258,24 +268,20 @@ export default function Home() {
               className="text-gold-500"
             />
             <h2 className="max-w-md font-serif text-4xl font-black leading-tight text-forest-900 sm:text-5xl">
-              {t(
-                "Knowledge should travel as far as the farmer.",
-                "জ্ঞান কৃষক পর্যন্ত পৌঁছে যেতে হবে।",
-              )}
+              {t("Knowledge should travel as far as the farmer.", "জ্ঞান কৃষক পর্যন্ত পৌঁছে যেতে হবে।")}
             </h2>
           </div>
           <div className="grid gap-8 sm:grid-cols-2">
-            <p className="text-lg leading-relaxed text-moss-500">{author.vision}</p>
+            <p className="text-lg leading-relaxed text-moss-500">
+              {t(author.vision, author.visionBn)}
+            </p>
             <div className="rounded-2xl bg-cream-100 p-6">
               <div className="mb-5 flex items-center gap-3 text-forest-500">
                 <Sparkles size={18} />
                 <span className="u-eyebrow">{t("The working principle", "কর্মপন্থা")}</span>
               </div>
               <p className="font-serif text-2xl font-bold leading-snug text-forest-900">
-                {t(
-                  "Make the invisible relationships visible.",
-                  "অদৃশ্য সম্পর্কগুলোকে দৃশ্যমান করুন।",
-                )}
+                {t("Make the invisible relationships visible.", "অদৃশ্য সম্পর্কগুলোকে দৃশ্যমান করুন।")}
               </p>
               <p className="mt-4 text-sm leading-relaxed text-moss-400">
                 {t(
@@ -315,13 +321,13 @@ export default function Home() {
                   className="u-card-lift rounded-[1.5rem] border border-forest-300 bg-cream-50 p-6"
                 >
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-500">
-                    {c.from} — {c.to}
+                    {c.from} — {c.to === "Present" ? t("Present", "বর্তমান") : c.to}
                   </p>
                   <h3 className="mt-3 font-serif text-lg font-black leading-snug text-forest-900">
-                    {c.role}
+                    {t(c.role, c.roleBn)}
                   </h3>
                   <p className="mt-1 text-sm font-medium text-forest-500">
-                    {lang === "bn" ? c.placeBn : c.place}
+                    {t(c.place, c.placeBn)}
                   </p>
                 </li>
               ))}
@@ -377,14 +383,14 @@ export default function Home() {
                   }`}
                 >
                   <span className="font-mono text-xs text-gold-400">
-                    {item.eyebrow.split(" /")[0]}
+                    {t(item.eyebrow, item.eyebrowBn).split(" /")[0]}
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-bold text-white">
-                      {item.title}
+                      {t(item.title, item.bangla)}
                     </span>
                     <span className="mt-1 block truncate text-[10px] text-forest-200">
-                      {item.bangla}
+                      {t(item.bangla, item.title)}
                     </span>
                   </span>
                   <span
@@ -401,12 +407,16 @@ export default function Home() {
               <KnowledgeGraph graph={graph} />
               <div className="flex flex-col justify-between rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-6">
                 <div>
-                  <p className="u-eyebrow text-gold-400">{graph.eyebrow}</p>
+                  <p className="u-eyebrow text-gold-400">{t(graph.eyebrow, graph.eyebrowBn)}</p>
                   <h3 className="mt-4 font-serif text-3xl font-black leading-tight text-white">
-                    {graph.title}
+                    {t(graph.title, graph.bangla)}
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-forest-200">{graph.bangla}</p>
-                  <p className="mt-6 text-sm leading-relaxed text-forest-200">{graph.summary}</p>
+                  {lang === "en" && (
+                    <p className="mt-2 text-sm font-medium text-forest-200">{graph.bangla}</p>
+                  )}
+                  <p className="mt-6 text-sm leading-relaxed text-forest-200">
+                    {t(graph.summary, graph.summaryBn)}
+                  </p>
                 </div>
                 <Link
                   href="/expertise"
@@ -421,7 +431,7 @@ export default function Home() {
       </section>
 
       {/* ── library teaser: only when there is something real to show ── */}
-      {libraryItems.length > 0 && (
+      {libraryCount > 0 && (
         <section className="bg-cream-100 px-5 py-24 sm:px-8 lg:px-12">
           <div className="u-container">
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -435,36 +445,33 @@ export default function Home() {
                 href="/library"
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-forest-500 transition-colors hover:text-forest-900"
               >
-                {t(`All ${libraryItems.length} documents`, `সব ${libraryItems.length}টি নথি`)}{" "}
+                {t(`All ${libraryCount} documents`, `সব ${libraryCount}টি নথি`)}{" "}
                 <ArrowUpRight size={16} />
               </Link>
             </div>
             <ul className="grid gap-4 md:grid-cols-3">
-              {[...libraryItems]
-                .sort((a, b) => (b.modified ?? "").localeCompare(a.modified ?? ""))
-                .slice(0, 3)
-                .map((i) => (
-                  <li key={i.id}>
-                    <Link
-                      href="/library"
-                      className="u-card-lift flex h-full gap-4 rounded-2xl border border-forest-400 bg-white p-5"
-                    >
-                      <FileText
-                        size={22}
-                        className="mt-1 shrink-0 text-forest-500"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        <span className="u-eyebrow block text-moss-500">
-                          {KIND_LABEL[i.kind][lang]} · {i.modified?.slice(0, 4)}
-                        </span>
-                        <span className="mt-1 block font-serif text-lg font-black leading-snug text-forest-900">
-                          {i.title}
-                        </span>
+              {latestDocuments.map((i) => (
+                <li key={i.id}>
+                  <Link
+                    href="/library"
+                    className="u-card-lift flex h-full gap-4 rounded-2xl border border-forest-400 bg-white p-5"
+                  >
+                    <FileText
+                      size={22}
+                      className="mt-1 shrink-0 text-forest-500"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <span className="u-eyebrow block text-moss-500">
+                        {KIND_LABEL[i.kind][lang]} · {i.modified?.slice(0, 4)}
                       </span>
-                    </Link>
-                  </li>
-                ))}
+                      <span className="mt-1 block font-serif text-lg font-black leading-snug text-forest-900">
+                        {i.title}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -500,18 +507,18 @@ export default function Home() {
               >
                 <div className="mb-4 flex items-center gap-2">
                   <span className="u-eyebrow rounded-full bg-forest-200/60 px-2.5 py-1 text-forest-600">
-                    {n.type}
+                    {NOTE_TYPE_LABEL[n.type][lang]}
                   </span>
                   <span className="font-mono text-[10px] text-moss-400">{n.year}</span>
                 </div>
                 <h3 className="font-serif text-xl font-black leading-snug text-forest-900 group-hover:text-forest-600">
-                  {lang === "bn" && n.titleBn ? n.titleBn : n.title}
+                  {noteText(n, lang).title}
                 </h3>
                 <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-moss-600">
-                  {n.summary}
+                  {noteText(n, lang).summary}
                 </p>
                 <span className="mt-5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-moss-400">
-                  {n.readingTime} min {t("read", "পড়ুন")}
+                  {n.readingTime} {t("min read", "মিনিটের লেখা")}
                 </span>
               </Link>
             ))}
@@ -542,6 +549,14 @@ export default function Home() {
               className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-bold text-forest-900 transition-transform hover:-translate-y-1"
             >
               <Mail size={16} /> {author.email}
+            </a>
+            <a
+              href={`tel:${author.phone}`}
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3 text-sm font-bold text-forest-900 transition-transform hover:-translate-y-1"
+            >
+              <Phone size={16} aria-hidden="true" />
+              <span className="sr-only">{t("Phone", "ফোন")}: </span>
+              {t(author.phoneDisplay, author.phoneDisplayBn)}
             </a>
             {socials.map(({ key, label, href, Icon }) => (
               <a

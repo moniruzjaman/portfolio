@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { repos } from "@/lib/data";
 import { summaryFor, titleFor } from "@/lib/curation";
-import { notes } from "@/content/notes";
+import { notes, noteText } from "@/content/notes";
+import { author } from "@/lib/author";
 import { BASE_URL } from "@/lib/site";
 import { splitLangPath } from "@/lib/lang-url";
 import { LANGS } from "@/lib/lang-url";
@@ -49,7 +50,8 @@ const personJsonLd = {
     name: "Department of Agricultural Extension (DAE), Government of Bangladesh",
   },
   url: SITE,
-  email: "mailto:mithun.hstu@gmail.com",
+  email: `mailto:${author.email}`,
+  telephone: author.phone,
   alumniOf: [
     {
       "@type": "CollegeOrUniversity",
@@ -110,15 +112,15 @@ const STATIC_META: Record<string, StaticMeta> = {
     title: "Abu Md. Moniruzjaman — Portfolio · Agricultural Extension & Digital Tools",
     description:
       "Portfolio of Abu Md. Moniruzjaman — Additional Deputy Director (Horticulture), DAE Bangladesh, and builder of digital tools for smallholder farmers. Selected work, career, and field writing.",
-    titleBn: "আবু এম ডি মনিরুজ্জামান — পোর্টফোলিও · কৃষি সম্প্রসারণ ও ডিজিটাল টুলস",
+    titleBn: "আবু মো. মনিরুজ্জামান — পোর্টফোলিও · কৃষি সম্প্রসারণ ও ডিজিটাল টুলস",
     descriptionBn:
-      "আবু এম ডি মনিরুজ্জামান — কৃষি সম্প্রসারণ অধিদপ্তর (ডিএই), বাংলাদেশ; ক্ষুদ্র কৃষকদের জন্য ডিজিটাল টুল নির্মাতা। নির্বাচিত কাজ, কর্মজীবন ও মাঠপর্যায়ের লেখা।",
+      "আবু মো. মনিরুজ্জামান — কৃষি সম্প্রসারণ অধিদপ্তর (ডিএই), বাংলাদেশ; ক্ষুদ্র কৃষকদের জন্য ডিজিটাল টুল নির্মাতা। নির্বাচিত কাজ, কর্মজীবন ও মাঠপর্যায়ের লেখা।",
   },
   "/works": {
     title: "Work — Abu Md. Moniruzjaman",
     description:
       "The live ecosystem of digital tools for agricultural extension — every published repository with a real deployment channel, generated daily, never hand-maintained.",
-    titleBn: "কাজ — আবু এম ডি মনিরুজ্জামান",
+    titleBn: "কাজ — আবু মো. মনিরুজ্জামান",
     descriptionBn:
       "কৃষি সম্প্রসারণের জন্য ডিজিটাল টুলসের জীবন্ত বাস্তুতন্ত্র — প্রতিটি প্রকাশিত রিপোজিটরির সত্যিকারের ডিপ্লয়মেন্ট চ্যানেল, প্রতিদিন স্বয়ংক্রিয়ভাবে তৈরি, কখনো হাতে রক্ষণাবেক্ষণ করা হয় না।",
   },
@@ -126,7 +128,7 @@ const STATIC_META: Record<string, StaticMeta> = {
     title: "Research topics — Abu Md. Moniruzjaman",
     description:
       "The catalogue grouped into research themes — crop diagnosis, soil health, pesticide regulation and the Bengali-first Krishi AI platform, each linked to the notes that document its method.",
-    titleBn: "গবেষণা বিষয় — আবু এম ডি মনিরুজ্জামান",
+    titleBn: "গবেষণা বিষয় — আবু মো. মনিরুজ্জামান",
     descriptionBn:
       "গবেষণা থিম অনুযায়ী সাজানো ক্যাটালগ — ফসল রোগ নির্ণয়, মাটির স্বাস্থ্য, কীটনাশক ব্যবস্থাপনা ও বাংলা-প্রথম কৃষি এআই প্ল্যাটফর্ম, প্রতিটি পদ্ধতি নথিভুক্তকারী নোটের সাথে সংযুক্ত।",
   },
@@ -134,27 +136,27 @@ const STATIC_META: Record<string, StaticMeta> = {
     title: "Library — Abu Md. Moniruzjaman",
     description:
       "Research, documents, presentations and videos from the author's Google Drive — indexed at sync time, previewable in place.",
-    titleBn: "লাইব্রেরি — আবু এম ডি মনিরুজ্জামান",
+    titleBn: "লাইব্রেরি — আবু মো. মনিরুজ্জামান",
     descriptionBn: "গুগল ড্রাইভে থাকা গবেষণা, নথি, উপস্থাপনা ও ভিডিও — সিঙ্কের সময় সূচিকৃত, সরাসরি প্রিভিউযোগ্য।",
   },
   "/blog": {
     title: "Blog — Abu Md. Moniruzjaman",
     description: "Articles and reflections on agriculture, technology, public policy and practical innovation, published on TechCorrior.",
-    titleBn: "ব্লগ — আবু এম ডি মনিরুজ্জামান",
+    titleBn: "ব্লগ — আবু মো. মনিরুজ্জামান",
     descriptionBn: "কৃষি, প্রযুক্তি, জননীতি ও বাস্তব উদ্ভাবন নিয়ে TechCorrior-এ প্রকাশিত নিবন্ধ ও অভিজ্ঞতা।",
   },
   "/expertise": {
     title: "Expertise — Abu Md. Moniruzjaman",
     description:
       "An expertise map built from real field systems — the published repositories translated into working agricultural workflows.",
-    titleBn: "দক্ষতা — আবু এম ডি মনিরুজ্জামান",
+    titleBn: "দক্ষতা — আবু মো. মনিরুজ্জামান",
     descriptionBn: "প্রকৃত মাঠপর্যায়ের সিস্টেম থেকে গড়া দক্ষতা ম্যাপ — প্রকাশিত রিপোজিটরিগুলো কৃষি কর্মপ্রবাহে রূপান্তরিত।",
   },
   "/notes": {
     title: "Writing — Abu Md. Moniruzjaman",
     description:
       "Field guides, policy briefs and method notes on agricultural extension, soil health and digital tools for Bangladesh.",
-    titleBn: "লেখা — আবু এম ডি মনিরুজ্জামান",
+    titleBn: "লেখা — আবু মো. মনিরুজ্জামান",
     descriptionBn:
       "কৃষি সম্প্রসারণ, মাটির স্বাস্থ্য ও বাংলাদেশের ডিজিটাল টুলস নিয়ে মাঠ গাইড, নীতি সংক্ষেপ ও পদ্ধতি নোট।",
   },
@@ -162,9 +164,9 @@ const STATIC_META: Record<string, StaticMeta> = {
     title: "About — Abu Md. Moniruzjaman",
     description:
       "Abu Md. Moniruzjaman — Additional Deputy Director (Horticulture), DAE Kurigram. Career, education and the thinking behind the tools.",
-    titleBn: "পরিচিতি — আবু এম ডি মনিরুজ্জামান",
+    titleBn: "পরিচিতি — আবু মো. মনিরুজ্জামান",
     descriptionBn:
-      "আবু এম ডি মনিরুজ্জামান — অতিরিক্ত উপ-পরিচালক (উদ্যান), ডিএই কুড়িগ্রাম। কর্মজীবন, শিক্ষা এবং টুলসের পেছনের ভাবনা।",
+      "আবু মো. মনিরুজ্জামান — অতিরিক্ত উপপরিচালক (উদ্যান), ডিএই কুড়িগ্রাম। কর্মজীবন, শিক্ষা এবং টুলসের পেছনের ভাবনা।",
   },
 };
 
@@ -188,8 +190,8 @@ export function routeMeta(path: string, lang: Lang = "en"): RouteMeta {
     const ogTitle =
       l === "bn"
         ? p === "/"
-          ? "আবু এম ডি মনিরুজ্জামান — পোর্টফোলিও"
-          : title.split(" — আবু এম ডি মনিরুজ্জামান")[0]
+          ? "আবু মো. মনিরুজ্জামান — পোর্টফোলিও"
+          : title.split(" — আবু মো. মনিরুজ্জামান")[0]
         : p === "/"
           ? "Abu Md. Moniruzjaman — Portfolio"
           : staticMeta.title.split(" — Abu Md. Moniruzjaman")[0];
@@ -238,7 +240,7 @@ export function routeMeta(path: string, lang: Lang = "en"): RouteMeta {
       const url = canonicalForLang(l, p);
       return {
         title,
-        description: n.summary,
+        description: noteText(n, l).summary,
         ogType: "article",
         ogTitle: l === "bn" ? n.titleBn || n.title : n.title,
         bnTitle: n.titleBn || undefined,
@@ -248,7 +250,7 @@ export function routeMeta(path: string, lang: Lang = "en"): RouteMeta {
             "@type": "Article",
             headline: n.title,
             alternateHeadline: n.titleBn || undefined,
-            description: n.summary,
+            description: noteText(n, l).summary,
             // Year-precision (registry derives YYYY-01-01); real dates pending.
             datePublished: n.datePublished || `${n.year}-01-01`,
             author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
@@ -266,8 +268,11 @@ export function routeMeta(path: string, lang: Lang = "en"): RouteMeta {
 
   // Unknown paths render Not Found; noindex comes from 404.html + robots.
   return {
-    title: "Page not found — Abu Md. Moniruzjaman",
-    description: "This page does not exist.",
+    title:
+      l === "bn"
+        ? "পাতাটি পাওয়া যায়নি — আবু মো. মনিরুজ্জামান"
+        : "Page not found — Abu Md. Moniruzjaman",
+    description: l === "bn" ? "এই পাতাটি নেই।" : "This page does not exist.",
     ogType: "website",
     jsonLd: [],
   };

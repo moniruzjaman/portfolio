@@ -3,7 +3,7 @@ import { Link } from "@/components/LocalLink";
 import { stats, meta, type Repo } from "@/lib/data";
 import { TOPICS, metaOf, reposOf, groupStats, ACTIVE_GROUPS, type GroupId } from "@/lib/topics";
 import { titleFor, summaryFor } from "@/lib/curation";
-import { noteBySlug, NOTE_TYPE_LABEL } from "@/content/notes";
+import { noteBySlug, noteText, NOTE_TYPE_LABEL } from "@/content/notes";
 import { PageHeader, Chip } from "@/components/Section";
 import { AppCard } from "@/components/AppCard";
 import { useI18n } from "@/lib/i18n";
@@ -202,8 +202,7 @@ export default function Topics() {
                           href={`/notes/${n.slug}`}
                           className="inline-flex min-h-11 items-center rounded-full border border-forest-300 bg-white px-4 text-sm font-bold text-forest-600 transition-colors hover:border-forest-500 hover:text-forest-900"
                         >
-                          {NOTE_TYPE_LABEL[n.type][lang]} ·{" "}
-                          {lang === "bn" && n.titleBn ? n.titleBn : n.title}
+                          {NOTE_TYPE_LABEL[n.type][lang]} · {noteText(n, lang).title}
                         </Link>
                       ))}
                     </div>

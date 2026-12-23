@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@/components/LocalLink";
 import { ArrowUpRight } from "lucide-react";
-import { notes, NOTE_TYPE_LABEL, type NoteType } from "@/content/notes";
+import { notes, NOTE_TYPE_LABEL, noteText, type NoteType } from "@/content/notes";
 import { PageHeader, Chip } from "@/components/Section";
 import { useI18n } from "@/lib/i18n";
 
@@ -19,7 +19,7 @@ export default function Notes() {
       .filter(
         (note) =>
           !n ||
-          [note.title, note.titleBn, note.summary, ...note.tags]
+          [note.title, note.titleBn, note.summary, note.summaryBn, ...note.tags]
             .join(" ")
             .toLowerCase()
             .includes(n),
@@ -85,9 +85,11 @@ export default function Notes() {
                   </div>
                   <div>
                     <h2 className="font-serif text-xl font-black leading-snug text-forest-900">
-                      {lang === "bn" && n.titleBn ? n.titleBn : n.title}
+                      {noteText(n, lang).title}
                     </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-moss-600">{n.summary}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-moss-600">
+                      {noteText(n, lang).summary}
+                    </p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {n.tags.slice(0, 5).map((tg) => (
                         <span
@@ -105,7 +107,7 @@ export default function Notes() {
                       className="text-moss-400 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
                     />
                     <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-moss-400">
-                      {n.readingTime} min
+                      {n.readingTime} {t("min", "মিনিট")}
                     </span>
                   </div>
                 </Link>

@@ -10,7 +10,7 @@
  * Runs after `vite build` (see the build script); hydrates via src/main.tsx.
  * The 404.html shim stays as the fallback for unknown paths.
  */
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { createServer } from "vite";
 
@@ -38,6 +38,43 @@ const { routePaths, routeMeta, canonicalFor, canonicalForLang, ogImageFor } =
 const { renderOgCard } = await import("./lib/og-card.mjs");
 
 const template = readFileSync("dist/index.html", "utf8");
+
+// Each page is its own chunk (src/routes.tsx). Name it in the HTML so the browser
+// fetches it together with the entry script, not after the entry has run.
+const manifest = JSON.parse(readFileSync("dist/.vite/manifest.json", "utf8"));
+rmSync("dist/.vite", { recursive: true });
+const PAGE_FILE = {
+  "": "Home",
+  "/works": "Works",
+  "/topics": "Topics",
+  "/library": "Library",
+  "/blog": "Blog",
+  "/expertise": "Expertise",
+  "/notes": "Notes",
+  "/about": "About",
+};
+const chunksOf = (key, seen = new Set()) => {
+  if (seen.has(key)) return seen;
+  seen.add(key);
+  for (const k of manifest[key].imports ?? []) chunksOf(k, seen);
+  return seen;
+};
+const entryChunks = chunksOf("index.html");
+const pagePreloads = (path) => {
+  const file = path.startsWith("/works/")
+    ? "WorkDetail"
+    : path.startsWith("/notes/")
+      ? "NoteDetail"
+      : PAGE_FILE[path];
+  const key = `src/pages/${file}.tsx`;
+  if (!manifest[key]) {
+    console.error(`prerender: no built chunk for ${path || "/"} (${key})`);
+    process.exit(1);
+  }
+  return [...chunksOf(key)]
+    .filter((k) => !entryChunks.has(k))
+    .map((k) => `    <link rel="modulepreload" crossorigin href="${BASE}${manifest[k].file}" />`);
+};
 
 // The shell's own title/description/canonical/og values are home-page defaults
 // and the Person JSON-LD lived in index.html — all of that is replaced by the
@@ -99,7 +136,7 @@ for (const path of routePaths) {
   // A routable path that resolves to the 404 fallback meta is exactly the bug
   // this script once shipped live: the page body rendered Home while every
   // crawler got "Page not found" for the site's root URL.
-  if (m.title === "Page not found — Abu Md. Moniruzjaman") {
+  if (m.title === routeMeta("/no-such-page", pass.lang).title) {
     console.error(`✖ ${pass.lang} ${path || "/"} — routable path resolved to the 404 meta`);
     failed++;
   }
@@ -191,6 +228,7 @@ for (const path of routePaths) {
         `    <meta name="twitter:description" content="${esc(m.description)}" />`,
         `    <meta name="twitter:image" content="${esc(ogAbs)}" />`,
         `    <meta name="twitter:image:alt" content="${esc(ogAlt)}" />`,
+        ...pagePreloads(path),
         ...hoisted,
         ...m.jsonLd.map(jsonld),
         "  </head>",

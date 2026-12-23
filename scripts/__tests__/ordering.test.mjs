@@ -142,4 +142,9 @@ test("relativeAge: counts from the snapshot, in days, months, then years", () =>
   assert.equal(ago(365), "1y ago");
   // Pushed between the sync and the build: still "today", never a negative age.
   assert.equal(ago(-0.1), "today");
+  const agoBn = (days) => relativeAge(new Date(at - days * 86_400_000).toISOString(), at, "bn");
+  assert.equal(agoBn(0.5), "আজ");
+  assert.equal(agoBn(3), "3 দিন আগে");
+  assert.equal(agoBn(60), "2 মাস আগে");
+  assert.equal(agoBn(800), "2 বছর আগে");
 });

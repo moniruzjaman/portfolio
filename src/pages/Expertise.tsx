@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "@/components/LocalLink";
 import { expertiseGraphs, KnowledgeGraph } from "@/components/KnowledgeGraph";
-import { notes, NOTE_TYPE_LABEL } from "@/content/notes";
+import { notes, noteText, NOTE_TYPE_LABEL } from "@/content/notes";
 import { repos } from "@/lib/data";
+import { titleFor } from "@/lib/curation";
 import { PageHeader } from "@/components/Section";
 import { useI18n } from "@/lib/i18n";
 
@@ -36,7 +37,7 @@ export default function Expertise() {
                     : "border-forest-300 text-moss-500 hover:border-forest-500"
                 }`}
               >
-                {g.title}
+                {t(g.title, g.bangla)}
               </button>
             ))}
           </div>
@@ -45,12 +46,16 @@ export default function Expertise() {
             <KnowledgeGraph graph={active} />
 
             <div className="rounded-[1.5rem] border border-forest-300 bg-white p-7">
-              <p className="u-eyebrow text-gold-500">{active.eyebrow}</p>
+              <p className="u-eyebrow text-gold-500">{t(active.eyebrow, active.eyebrowBn)}</p>
               <h2 className="mt-3 font-serif text-3xl font-black text-forest-900">
-                {active.title}
+                {t(active.title, active.bangla)}
               </h2>
-              <p className="mt-1 text-sm font-medium text-moss-400">{active.bangla}</p>
-              <p className="mt-5 text-sm leading-relaxed text-moss-600">{active.summary}</p>
+              {lang === "en" && (
+                <p className="mt-1 text-sm font-medium text-moss-400">{active.bangla}</p>
+              )}
+              <p className="mt-5 text-sm leading-relaxed text-moss-600">
+                {t(active.summary, active.summaryBn)}
+              </p>
 
               <div className="mt-7 border-t border-forest-300 pt-5">
                 <p className="u-eyebrow mb-3 text-moss-400">
@@ -70,7 +75,7 @@ export default function Expertise() {
                           href={`/works/${r.slug}`}
                           className="inline-flex min-h-11 items-center text-sm font-medium text-forest-600 transition-colors hover:text-forest-900"
                         >
-                          {r.title}
+                          {titleFor(r, lang)}
                         </Link>
                       </li>
                     ))}
@@ -88,7 +93,7 @@ export default function Expertise() {
                           href={`/notes/${n.slug}`}
                           className="inline-flex min-h-11 items-center text-sm font-medium text-forest-600 transition-colors hover:text-forest-900"
                         >
-                          {lang === "bn" && n.titleBn ? n.titleBn : n.title}
+                          {noteText(n, lang).title}
                         </Link>
                         <span className="ml-2 font-mono text-[10px] text-moss-400">
                           {NOTE_TYPE_LABEL[n.type][lang]} · {n.year}

@@ -26,15 +26,16 @@
       "titleBn": "পোর্টফোলিও ও ক্যাটালগ সাইট",
       "summaryEn": "This site: every tool, note and document in one bilingual catalogue, built with zero API keys.",
       "summaryBn": "এই সাইট: প্রতিটি টুল, নোট ও নথির দ্বিভাষিক ক্যাটালগ — কোনো এপিআই কী ছাড়াই তৈরি।",
-      "notesEn": "A static GitHub Pages site. Repository listings are generated from the GitHub dashboard by a scheduled workflow, so the catalogue cannot drift from what is actually published."
+      "notesEn": "A static GitHub Pages site. Repository listings are generated from the GitHub dashboard by a scheduled workflow, so the catalogue cannot drift from what is actually published.",
+      "notesBn": "একটি স্থির গিটহাব পেজেস সাইট। নির্ধারিত ওয়ার্কফ্লো গিটহাব ড্যাশবোর্ড থেকে তালিকা তৈরি করে, তাই ক্যাটালগ প্রকাশিত কাজ থেকে বিচ্যুত হয় না।"
     },
     "cabi-diagnosis": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": ["farmer", "officer", "learning"],
       "titleEn": "CABI Plant Diagnosis",
       "titleBn": "সিএবিআই উদ্ভিদ রোগ নির্ণয়",
-      "summaryEn": "Identify crop pests, diseases and deficiencies from photos, with CABI guidance.",
-      "summaryBn": "ছবি থেকে ফসলের পোকা, রোগ ও পুষ্টিঘাট শনাক্ত করুন — সিএবিআই নির্দেশনাসহ।"
+      "summaryEn": "Learn CABI's five-step way to identify crop problems, then diagnose from photos.",
+      "summaryBn": "ফসলের সমস্যা চেনার সিএবিআই পাঁচ-ধাপ পদ্ধতি শিখুন, তারপর ছবি থেকে নির্ণয় করুন।"
     },
     "kaggle-dataset": {
       "type": "dataset",
@@ -51,7 +52,8 @@
       "titleBn": "পেস্টিসাইডনেক্সট — কীটনাশক রেজিস্ট্রি মাঠ নির্দেশিকা",
       "summaryEn": "Check IRAC/FRAC/MOA groups, rotation and mixing before the next spray.",
       "summaryBn": "পরের স্প্রে আগে আইর‍্যাক/এফর‍্যাক/এমওএ গ্রুপ, রোটেশন ও মিশ্রণ যাচাই করুন।",
-      "notesEn": "Registered under the brand PesticideNext at pesticide.krishiai.live. Bilingual, offline-capable PWA."
+      "notesEn": "Registered under the brand PesticideNext at pesticide.krishiai.live. Bilingual, offline-capable PWA.",
+      "notesBn": "pesticide.krishiai.live ঠিকানায় PesticideNext নামে প্রকাশিত। দ্বিভাষিক এবং অফলাইনেও চলে।"
     },
     "rashtra_teen_chokhe": {
       "type": "report",
@@ -107,15 +109,15 @@
       "titleEn": "Pesticide Field Guide",
       "titleBn": "কীটনাশক মাঠ নির্দেশিকা",
       "summaryEn": "Searchable, resistance-aware pesticide guide with MoA rotation advice.",
-      "summaryBn": "অনুসন্ধানযোগ্য, প্রতিরোধ-সচেতন কীটনাশক নির্দেশিকা — মোআ রোটেশন পরামর্শসহ।"
+      "summaryBn": "অনুসন্ধানযোগ্য কীটনাশক নির্দেশিকা — প্রতিরোধ ঠেকাতে মোড অব অ্যাকশন পালাবদলের পরামর্শসহ।"
     },
     "web.krishiai.live": {
       "type": "app",
       "audiences": ["farmer", "officer"],
       "titleEn": "KrishiAI Web Portal",
       "titleBn": "কৃষিএআই ওয়েব পোর্টাল",
-      "summaryEn": "The front door of the KrishiAI ecosystem on its own domain.",
-      "summaryBn": "নিজস্ব ডোমেইনে কৃষিএআই ইকোসিস্টেমের প্রধান দরজা।"
+      "summaryEn": "Free Bangla platform for farmers: crop diagnosis, weather advice, market prices and chat.",
+      "summaryBn": "কৃষকের জন্য বিনামূল্যের বাংলা প্ল্যাটফর্ম: রোগ নির্ণয়, আবহাওয়া পরামর্শ, বাজারদর ও চ্যাট।"
     },
     "knowledge-hub": {
       "type": "app",
@@ -131,8 +133,7 @@
       "titleEn": "Plantation Tracker",
       "titleBn": "বৃক্ষরোপণ ট্র্যাকার",
       "summaryEn": "Field reporting for the national 25-crore plantation programme.",
-      "summaryBn": "জাতীয় ২৫ কোটি বৃক্ষরোপণ কর্মসূচির মাঠ প্রতিবেদন ব্যবস্থা।",
-      "notesEn": "Collects, stores and transmits plantation data under the government's five-year programme."
+      "summaryBn": "জাতীয় ২৫ কোটি বৃক্ষরোপণ কর্মসূচির মাঠ প্রতিবেদন ব্যবস্থা।"
     },
     "pesticide-reform": {
       "type": "report",
@@ -245,7 +246,8 @@
       "titleBn": "কৃষিএআই — স্মার্ট কৃষি সহায়ক",
       "summaryEn": "Bangla-first AI assistant for crop, pest and advisory questions.",
       "summaryBn": "ফসল, পোকা ও পরামর্শের প্রশ্নে বাংলাপ্রধান এআই সহায়ক।",
-      "notesEn": "Installable PWA. Bengali-first interface with crop-disease identification support."
+      "notesEn": "Installable PWA. Bengali-first interface with crop-disease identification support.",
+      "notesBn": "ফোনে ইনস্টলযোগ্য ওয়েব অ্যাপ। বাংলা-প্রথম ইন্টারফেস, ফসলের রোগ শনাক্তে সহায়তাসহ।"
     },
     "bnp_policy": {
       "type": "report",
@@ -254,7 +256,8 @@
       "titleBn": "বিএনপি নীতি — কৃষি ও সুশাসন পোর্টাল",
       "summaryEn": "Multimedia portal supporting agriculture and governance reform actions.",
       "summaryBn": "কৃষি ও সুশাসন সংস্কারকে সমর্থনকারী মাল্টিমিডিয়া পোর্টাল।",
-      "notesEn": "A policy-communication piece: a presentation portal, not an operational tool. It is listed with the reports so it is not mistaken for a working app."
+      "notesEn": "A policy-communication piece: a presentation portal, not an operational tool. It is listed with the reports so it is not mistaken for a working app.",
+      "notesBn": "নীতি উপস্থাপনার একটি পোর্টাল, ব্যবহারিক টুল নয়। কার্যকর অ্যাপ মনে করে ভুল না হয়, তাই প্রতিবেদনের তালিকায় রাখা।"
     },
     "plantation-submission-system": {
       "type": "app",
@@ -293,8 +296,8 @@
       "audiences": ["farmer", "officer"],
       "titleEn": "Krishak Card",
       "titleBn": "কৃষক কার্ড",
-      "summaryEn": "The farmer-facing dashboard for benefits, entitlements and records.",
-      "summaryBn": "ভাতা, প্রাপ্যতা ও তথ্যের কৃষকমুখী ড্যাশবোর্ড।"
+      "summaryEn": "Prototype of a farmer dashboard for benefits, entitlements and records.",
+      "summaryBn": "ভাতা, প্রাপ্যতা ও তথ্যের জন্য কৃষক ড্যাশবোর্ডের প্রোটোটাইপ।"
     },
     "kurigram-nursery-2026": {
       "type": "report",
@@ -367,7 +370,8 @@
       "titleBn": "গ্যাপ বেগুন পরামর্শ",
       "summaryEn": "Good Agricultural Practice guidance for brinjal growers.",
       "summaryBn": "বেগুন চাষিদের জন্য উত্তম কৃষি চর্চার পরামর্শ।",
-      "notesEn": "Built as a competition submission. Useful as a worked example of a GAP advisory, but not in day-to-day departmental use."
+      "notesEn": "Built as a competition submission. Useful as a worked example of a GAP advisory, but not in day-to-day departmental use.",
+      "notesBn": "একটি প্রতিযোগিতার জন্য তৈরি। গ্যাপ পরামর্শের উদাহরণ হিসেবে কাজে লাগে, তবে দাপ্তরিক দৈনন্দিন ব্যবহারে নেই।"
     },
     "cabi-diagnosis-builder": {
       "type": "source",
@@ -400,6 +404,114 @@
       "titleBn": "গ্রিনলুপ ৩.০",
       "summaryEn": "Circular nutrient-loop concept entered in the CIRDAP-REEDS challenge.",
       "summaryBn": "সিআরডিএপি-রீডস চ্যালেঞ্জে উপস্থাপিত পুষ্টি-চক্র ধারণা।"
+    },
+    "training-hub": {
+      "type": "app",
+      "audiences": ["officer", "learning"],
+      "titleEn": "Training Hub",
+      "titleBn": "ট্রেনিং হাব",
+      "summaryEn": "Trainers build sessions on any subject and learners browse them, in Bangla first.",
+      "summaryBn": "যেকোনো বিষয়ে প্রশিক্ষক সেশন তৈরি করেন, শিক্ষার্থী নিজে দেখে শেখেন — বাংলা-প্রথম।",
+      "notesEn": "A session can include uploaded PDF or PowerPoint files. There is no account to create: material stays in the browser it was made in.",
+      "notesBn": "সেশনে পিডিএফ বা পাওয়ারপয়েন্ট ফাইল যোগ করা যায়। কোনো অ্যাকাউন্ট লাগে না: উপকরণ যে ব্রাউজারে তৈরি, সেখানেই থাকে।"
+    },
+    "training-hub-v1": {
+      "type": "app",
+      "audiences": ["officer", "learning"],
+      "titleEn": "SAAO Training Hub",
+      "titleBn": "এসএএও ট্রেনিং হাব",
+      "summaryEn": "Training portal for Sub-Assistant Agriculture Officers, linking existing learning modules.",
+      "summaryBn": "উপসহকারী কৃষি কর্মকর্তাদের প্রশিক্ষণ পোর্টাল — বিদ্যমান শেখার মডিউলগুলো এক জায়গায়।",
+      "notesEn": "One Bangla start page that leads to six modules already published elsewhere. It needs no API key and has no dependencies.",
+      "notesBn": "একটি বাংলা সূচনা পাতা থেকে আগে প্রকাশিত ছয়টি মডিউলে যাওয়া যায়। কোনো এপিআই কী বা বাড়তি নির্ভরতা নেই।"
+    },
+    "fertilizer-handbook-2024": {
+      "type": "app",
+      "audiences": ["farmer", "officer"],
+      "titleEn": "Fertilizer Guide (FRG 2024)",
+      "titleBn": "সার নির্দেশিকা (এফআরজি ২০২৪)",
+      "summaryEn": "Find fertilizer doses from BARC's 2024 guide by AEZ and cropping pattern, offline.",
+      "summaryBn": "বিএআরসির ২০২৪ নির্দেশিকা থেকে কৃষি পরিবেশ অঞ্চল ও ফসলধারা অনুযায়ী সারের মাত্রা — অফলাইনেও।",
+      "notesEn": "A companion to BARC's Fertilizer Recommendation Guide 2024. It finds the agro-ecological zone for a district and calculates the dose. The printed guide remains the authority.",
+      "notesBn": "বিএআরসির সার সুপারিশমালা ২০২৪-এর সহায়ক অ্যাপ। জেলা থেকে কৃষি পরিবেশ অঞ্চল বের করে এবং সারের মাত্রা হিসাব করে। মূল মুদ্রিত নির্দেশিকাই চূড়ান্ত।"
+    },
+    "frg-2024-ebook": {
+      "type": "ebook",
+      "audiences": ["officer", "learning"],
+      "titleEn": "Fertilizer Recommendation Guide 2024 (E-book)",
+      "titleBn": "সার সুপারিশমালা হ্যান্ডবুক ২০২৪ (ই-বুক)",
+      "summaryEn": "BARC's 2024 fertilizer guide as a searchable Bangla e-book with audio.",
+      "summaryBn": "বিএআরসির ২০২৪ সালের সার সুপারিশমালা — অডিওসহ অনুসন্ধানযোগ্য বাংলা ই-বুক।",
+      "notesEn": "Covers all 23 chapters, 6 appendices and 153 tables of the handbook, with the full PDF alongside.",
+      "notesBn": "হ্যান্ডবুকের ২৩টি অধ্যায়, ৬টি পরিশিষ্ট ও ১৫৩টি সারণি রয়েছে; সঙ্গে সম্পূর্ণ পিডিএফ।"
+    },
+    "diagnostic-field-guide": {
+      "type": "ebook",
+      "audiences": ["officer", "learning"],
+      "titleEn": "Plant Diagnostic Field Guide (E-book)",
+      "titleBn": "উদ্ভিদ রোগনির্ণয় ফিল্ড গাইড (ই-বুক)",
+      "summaryEn": "The CABI Plantwise Diagnostic Field Guide as a full Bangla e-book that installs like an app.",
+      "summaryBn": "সিএবিআই প্ল্যান্টওয়াইজ ডায়াগনস্টিক ফিল্ড গাইডের পূর্ণ বাংলা ই-বুক — অ্যাপের মতো ইনস্টল করা যায়।",
+      "notesEn": "Search, bookmarks, read-aloud audio, a field dashboard and exam preparation. The original guide is by CABI, shared under a non-commercial Creative Commons licence.",
+      "notesBn": "অনুসন্ধান, বুকমার্ক, পড়ে শোনানো, ফিল্ড ড্যাশবোর্ড ও পরীক্ষা-প্রস্তুতি রয়েছে। মূল গাইডটি সিএবিআই-এর, অবাণিজ্যিক ক্রিয়েটিভ কমন্স লাইসেন্সে প্রকাশিত।"
+    },
+    "nursery-guidelines-2008": {
+      "type": "ebook",
+      "audiences": ["officer", "policy"],
+      "titleEn": "Nursery Guidelines 2008 (E-book)",
+      "titleBn": "নার্সারি নির্দেশিকা ২০০৮ (ই-বুক)",
+      "summaryEn": "The gazetted 2008 nursery guidelines as an easy-to-navigate reader for daily use.",
+      "summaryBn": "গেজেটভুক্ত ২০০৮ সালের নার্সারি নির্দেশিকা — দৈনন্দিন ব্যবহারের জন্য সহজ পাঠযোগ্য সংস্করণ।",
+      "notesEn": "Sections 1 to 11 with the registration form, the DAE inspection checklist, a 12-slide deck and audio.",
+      "notesBn": "১ থেকে ১১ ধারা, নিবন্ধন ফরম, ডিএই পরিদর্শন তালিকা, ১২ স্লাইডের উপস্থাপনা ও অডিওসহ।"
+    },
+    "bangladesh-zindabad": {
+      "type": "ebook",
+      "audiences": ["learning"],
+      "titleEn": "Bangladesh Zindabad (Courtesy E-book)",
+      "titleBn": "বাংলাদেশ জিন্দাবাদ (সৌজন্য ই-বুক)",
+      "summaryEn": "Courtesy e-book edition of an existing printed booklet on Bangladeshi nationalism.",
+      "summaryBn": "বাংলাদেশি জাতীয়তাবাদ বিষয়ক একটি মুদ্রিত পুস্তিকার সৌজন্য ই-বুক সংস্করণ।",
+      "notesEn": "Based on the third printed edition. All rights belong to the original author and publisher; only the web edition was made here.",
+      "notesBn": "তৃতীয় মুদ্রিত সংস্করণ থেকে তৈরি। সব স্বত্ব মূল লেখক ও প্রকাশকের; এখানে শুধু ওয়েব সংস্করণটি তৈরি করা হয়েছে।"
+    },
+    "crop-diagnosis": {
+      "type": "app",
+      "audiences": ["farmer", "officer", "learning"],
+      "titleEn": "Plant Detective (earlier version)",
+      "titleBn": "উদ্ভিদ গোয়েন্দা (আগের সংস্করণ)",
+      "summaryEn": "Version 4 of Plant Detective, kept public as a record. The current version is CABI Plant Diagnosis.",
+      "summaryBn": "উদ্ভিদ গোয়েন্দার ৪র্থ সংস্করণ, নথি হিসেবে উন্মুক্ত রাখা। বর্তমান সংস্করণ: সিএবিআই উদ্ভিদ রোগ নির্ণয়।"
+    },
+    "cabinet-division-bangladesh-before-all": {
+      "type": "report",
+      "audiences": ["policy"],
+      "titleEn": "Fertilizer Governance Pilot — Proposal",
+      "titleBn": "সার ব্যবস্থাপনা পাইলট — প্রস্তাবনা",
+      "summaryEn": "A proposed fertilizer governance and farmer card pilot for Kurigram, set out as a web portal.",
+      "summaryBn": "কুড়িগ্রামের জন্য প্রস্তাবিত সার ব্যবস্থাপনা ও কৃষক কার্ড পাইলট — ওয়েব পোর্টাল আকারে।",
+      "notesEn": "The proposal describes a 36-month pilot from July 2026 with an estimated cost of Tk 3,949.6 lakh. It is a proposal, not an approved government project.",
+      "notesBn": "প্রস্তাবে জুলাই ২০২৬ থেকে ৩৬ মাসের একটি পাইলট বর্ণিত, প্রাক্কলিত ব্যয় ৩,৯৪৯.৬ লাখ টাকা। এটি একটি প্রস্তাব, অনুমোদিত সরকারি প্রকল্প নয়।"
+    },
+    "solar-rooftop": {
+      "type": "report",
+      "audiences": ["policy"],
+      "titleEn": "Rooftop Solar — Office Proposal",
+      "titleBn": "ছাদে সৌরবিদ্যুৎ — কার্যালয়ের প্রস্তাবনা",
+      "summaryEn": "Executive proposal for a 25.3 kWp solar system on an office roof.",
+      "summaryBn": "কার্যালয়ের ছাদে ২৫.৩ কিলোওয়াট-পিক সৌরবিদ্যুৎ ব্যবস্থার নির্বাহী প্রস্তাবনা।",
+      "notesEn": "The proposal estimates a cost of Tk 16.48 lakh, recovered in about four and a half years.",
+      "notesBn": "প্রস্তাব অনুযায়ী প্রাক্কলিত ব্যয় ১৬.৪৮ লাখ টাকা, যা প্রায় সাড়ে চার বছরে উঠে আসবে।"
+    },
+    "daily-report-pipeline": {
+      "type": "app",
+      "audiences": ["officer"],
+      "titleEn": "Daily Report Checker",
+      "titleBn": "দৈনিক প্রতিবেদন যাচাই",
+      "summaryEn": "Reads DAE daily returns, recalculates the totals and flags figures that do not match.",
+      "summaryBn": "ডিএই-র দৈনিক প্রতিবেদন পড়ে, যোগফল আবার হিসাব করে এবং অমিল চিহ্নিত করে।",
+      "notesEn": "Accepts PDF, Word or pasted text, in Unicode or older Bijoy typing. Everything is processed in the browser, so no report leaves the officer's device.",
+      "notesBn": "পিডিএফ, ওয়ার্ড বা পেস্ট করা লেখা গ্রহণ করে — ইউনিকোড বা পুরোনো বিজয়, দুটিই। সব কাজ ব্রাউজারেই হয়, তাই প্রতিবেদন কর্মকর্তার ডিভাইসের বাইরে যায় না।"
     }
   }
 }

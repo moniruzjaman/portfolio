@@ -10,6 +10,7 @@ export const nurseryRegistryOutcomes: Omit<Note, "readingTime"> = {
   titleBn: "কুড়িগ্রাম নার্সারি রেজিস্ট্রি: ১৩৮টি নার্সারি, একটি তালিকা",
   summary:
     "Case study template — how the district nursery registry changed licensing and supply monitoring across Kurigram's 138 registered nurseries; outcome metrics pending owner verification.",
+  summaryBn: "TODO(owner)",
   type: "case-study",
   year: 2026,
   org: "DAE Kurigram",

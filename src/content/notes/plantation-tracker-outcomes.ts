@@ -11,6 +11,7 @@ export const plantationOutcomes: Omit<Note, "readingTime"> = {
   titleBn: "প্লান্টেশন ট্র্যাকার: ২৫ কোটি গাছ রোপণ কর্মসূচির ফসল হিসাব",
   summary:
     "Case study template — what the plantation tracking system changed for the Kurigram plantation campaign, with outcome metrics pending owner verification.",
+  summaryBn: "TODO(owner)",
   type: "case-study",
   year: 2026,
   org: "DAE Kurigram",

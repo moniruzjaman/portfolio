@@ -6,6 +6,8 @@ export const ipmGame: Omit<Note, "readingTime"> = {
   titleBn: "খেলা দিয়ে সমন্বিত বালাই ব্যবস্থাপনা শেখানো",
   summary:
     "How a single-file HTML5 game in Bangla taught the five-step IPM methodology across three rice scenarios — and why games outperform lectures in farmer field schools.",
+  summaryBn:
+    "একটিমাত্র ফাইলের বাংলা এইচটিএমএল৫ খেলা কীভাবে ধানের তিনটি পরিস্থিতিতে পাঁচ ধাপের আইপিএম পদ্ধতি শেখায় — এবং কৃষক মাঠ স্কুলে খেলা কেন বক্তৃতার চেয়ে ভালো কাজ করে।",
   type: "field-guide",
   year: 2024,
   org: "DAE Bangladesh",

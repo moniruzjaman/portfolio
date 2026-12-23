@@ -298,11 +298,15 @@ an explicit scoped rescue rule (unlayered CSS beats `@layer utilities`).
 | forest-950/900/800/700/600/400, gold-400, gold-300 | unchanged (inverse sections, brand buttons, accent) |
 
 Rescues that keep the two-role tokens honest: `.bg-forest-900` stays
-`#061a10`; `.text-cream-100` stays `#f7f3ec`; gold CTAs keep dark ink; solid
-`bg-white` / `bg-white/70` surfaces (photo backings, filter inputs, stat
+`#061a10`, and so do its `/90` and `/70` variants (graph node cards);
+`.bg-forest-700` stays `#164a2d` (graph hub); `.text-cream-100` stays `#f7f3ec`; gold CTAs keep dark ink; solid
+`bg-white` surfaces (photo backings, filter inputs, stat
 cards, the repository panel) restore the full light palette on their subtree
-so their ink stays dark. Translucent whites (`bg-white/10`, `/40`) are glass
-on dark and stay on the dark palette.
+so their ink stays dark, including the `cream-100`, `forest-200/60` and
+`forest-600` rescues nested inside them. Translucent whites (`bg-white/10`,
+`/40`, `/70`) are glass on dark and stay on the dark palette. The UI audit runs
+every route in both themes, but axe cannot judge overlapping layers such as the
+graph: look at those by eye after changing a token.
 
 Mechanics: system preference by default, manual choice persisted in
 localStorage (`theme`), applied by an inline boot script in `index.html`
@@ -494,3 +498,17 @@ The audit found failures no screenshot showed. Cause was the palette, not scatte
   point itself is exercised against a mock service by
   `scripts/action-smoke.mjs` on every `npm test` — so a broken probe fails the
   test run rather than a deploy.
+- 2026-12-22: Pages load on demand. `src/routes.tsx` is the route table: every page is
+  its own chunk, fetched before hydration on a cold load (the prerenderer names it in a
+  `modulepreload`) and on hover, touch or focus for in-site links. The home page takes
+  its document count from `virtual:library-summary` (vite.config.ts), so the 445-file
+  index loads only with the Library page or the search dialog. Do not import
+  `@/lib/library` from a shared component; use `@/lib/library-kinds` for labels.
+- 2026-12-22: Bangla text for identity, career, expertise graphs, note summaries and note
+  bodies (`src/content/notes-bn.ts`). Fields ending in `Bn` sit beside the English ones.
+- 2026-12-22: Flagship pages carry a problem, the users, what the app does and a local
+  screenshot (`src/content/flagships.ts`, `public/shots/`). `results` stays empty, and the
+  section hidden, until the owner supplies a measured figure (§7).
+- 2026-12-22: "58 public tools" became separate computed counts of tools and documents
+  (`countInGroup`): reports, e-books and source repositories are not tools.
+- 2026-12-22: A contact number is published at the owner's request (`src/lib/author.ts`).

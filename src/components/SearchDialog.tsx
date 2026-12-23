@@ -4,7 +4,7 @@ import { Search, CornerDownLeft } from "lucide-react";
 import { repos, meta } from "@/lib/data";
 import { summaryFor, titleFor } from "@/lib/curation";
 import { libraryItems, KIND_LABEL } from "@/lib/library";
-import { notes } from "@/content/notes";
+import { notes, noteText, NOTE_TYPE_LABEL } from "@/content/notes";
 import { useI18n } from "@/lib/i18n";
 import { joinLang } from "@/lib/lang-url";
 
@@ -90,10 +90,10 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
     const noteHits: Hit[] = notes
       .map((n) => ({
         kind: "note" as const,
-        title: lang === "bn" && n.titleBn ? n.titleBn : n.title,
-        subtitle: `${n.type} · ${n.year ?? ""}`.trim(),
+        title: noteText(n, lang).title,
+        subtitle: `${NOTE_TYPE_LABEL[n.type][lang]} · ${n.year}`,
         href: `/notes/${n.slug}`,
-        score: score(q, n.title, n.titleBn ?? "", n.summary ?? "", ...(n.tags ?? [])),
+        score: score(q, n.title, n.titleBn, n.summary, n.summaryBn, ...n.tags),
       }))
       .filter((h) => h.score > 0);
 
@@ -101,7 +101,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       .map((d) => ({
         kind: "doc" as const,
         title: d.title,
-        subtitle: `${KIND_LABEL[d.kind].en} · ${d.modified?.slice(0, 4) ?? ""}`.trim(),
+        subtitle: `${KIND_LABEL[d.kind][lang]} · ${d.modified?.slice(0, 4) ?? ""}`.trim(),
         href: "/library",
         score: score(q, d.title, d.path.join(" ")),
       }))
@@ -204,7 +204,10 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 
         <div className="flex items-center justify-between border-t border-forest-200 px-4 py-2">
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-moss-400">
-            {repos.length} works · {notes.length} notes · {libraryItems.length} docs
+            {t(
+              `${repos.length} works · ${notes.length} notes · ${libraryItems.length} docs`,
+              `${repos.length}টি কাজ · ${notes.length}টি নোট · ${libraryItems.length}টি নথি`,
+            )}
           </span>
           <span className="font-mono text-[10px] text-moss-400">↑↓ ↵</span>
         </div>

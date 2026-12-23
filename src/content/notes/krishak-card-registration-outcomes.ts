@@ -10,6 +10,7 @@ export const krishakCardOutcomes: Omit<Note, "readingTime"> = {
   titleBn: "কৃষক কার্ড: টাইপিংয়ের লাইন ছাড়া এনআইডি-ওসিআর নিবন্ধন",
   summary:
     "Case study template — what changed when farmer registration moved from retyping NID forms to OCR-assisted capture; outcome metrics pending owner verification.",
+  summaryBn: "TODO(owner)",
   type: "case-study",
   year: 2026,
   org: "DAE Kurigram",

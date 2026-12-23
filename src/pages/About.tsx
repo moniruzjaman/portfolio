@@ -1,4 +1,4 @@
-import { Mail, MapPin, GraduationCap, FileDown } from "lucide-react";
+import { Mail, MapPin, Phone, GraduationCap, FileDown } from "lucide-react";
 import { socials } from "@/components/Socials";
 import { author, figures } from "@/lib/author";
 import { asset } from "@/lib/site";
@@ -15,11 +15,11 @@ export default function About() {
       <PageHeader
         lang={lang}
         eyebrowEn={author.cadre}
-        eyebrowBn={author.cadre}
+        eyebrowBn={author.cadreBn}
         titleEn={author.name}
-        titleBn={author.name}
+        titleBn={author.nameBn}
         ledeEn={author.vision}
-        ledeBn={author.vision}
+        ledeBn={author.visionBn}
       />
 
       <section className="px-5 py-14 sm:px-8 lg:px-12">
@@ -34,13 +34,17 @@ export default function About() {
                 <li key={i} className="relative">
                   <span className="absolute -left-[41px] top-1.5 h-3 w-3 rounded-full border-2 border-cream-100 bg-forest-500" />
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-500">
-                    {c.from} — {c.to}
+                    {c.from} — {c.to === "Present" ? t("Present", "বর্তমান") : c.to}
                   </p>
-                  <h3 className="mt-1 font-serif text-lg font-black text-forest-900">{c.role}</h3>
+                  <h3 className="mt-1 font-serif text-lg font-black text-forest-900">
+                    {t(c.role, c.roleBn)}
+                  </h3>
                   <p className="mt-0.5 text-sm font-medium text-forest-500">
-                    {lang === "bn" ? c.placeBn : c.place}
+                    {t(c.place, c.placeBn)}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-moss-500">{c.note}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-moss-500">
+                    {t(c.note, c.noteBn)}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -53,10 +57,12 @@ export default function About() {
               {author.education.map((e) => (
                 <div key={e.degree} className="rounded-2xl border border-forest-300 bg-white p-6">
                   <GraduationCap size={20} className="mb-3 text-forest-500" />
-                  <p className="font-serif text-lg font-black text-forest-900">{e.degree}</p>
+                  <p className="font-serif text-lg font-black text-forest-900">
+                    {t(e.degree, e.degreeBn)}
+                  </p>
                   <p className="mt-0.5 text-sm text-moss-500">{lang === "bn" ? e.orgBn : e.org}</p>
                   <p className="mt-3 font-mono text-xs text-moss-400">
-                    {e.year} · {e.detail}
+                    {e.year} · {t(e.detail, e.detailBn)}
                   </p>
                 </div>
               ))}
@@ -76,7 +82,7 @@ export default function About() {
                     {lang === "bn" ? c.groupBn : c.group}
                   </h3>
                   <ul className="mt-3 space-y-1.5">
-                    {c.items.map((it) => (
+                    {(lang === "bn" && c.itemsBn ? c.itemsBn : c.items).map((it) => (
                       <li key={it} className="text-sm text-moss-600">
                         {it}
                       </li>
@@ -93,7 +99,7 @@ export default function About() {
               src={`${import.meta.env.BASE_URL}portrait.jpg`}
               srcSet={`${import.meta.env.BASE_URL}portrait-480.webp 480w, ${import.meta.env.BASE_URL}portrait-720.webp 720w`}
               sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-              alt={author.name}
+              alt={t(author.name, author.nameBn)}
               width={720}
               height={693}
               loading="lazy"
@@ -109,6 +115,18 @@ export default function About() {
                   >
                     <Mail size={15} className="mt-0.5 shrink-0 text-forest-500" />
                     <span className="break-all">{author.email}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`tel:${author.phone}`}
+                    className="flex min-h-11 items-center gap-2.5 text-moss-600 transition-colors hover:text-forest-900"
+                  >
+                    <Phone size={15} className="shrink-0 text-forest-500" aria-hidden="true" />
+                    <span className="sr-only">{t("Phone", "ফোন")}: </span>
+                    <span className="whitespace-nowrap">
+                      {t(author.phoneDisplay, author.phoneDisplayBn)}
+                    </span>
                   </a>
                 </li>
                 <li>
@@ -136,7 +154,7 @@ export default function About() {
                 <li className="flex min-h-11 items-center gap-2.5 text-moss-600">
                   <MapPin size={15} className="mt-0.5 shrink-0 text-forest-500" />
                   <span>
-                    {author.org}, {author.location}
+                    {t(author.org, author.orgBn)}, {t(author.location, author.locationBn)}
                   </span>
                 </li>
               </ul>
@@ -152,7 +170,7 @@ export default function About() {
                   },
                   {
                     n: figures.postings,
-                    l: t("postings across Bangladesh", "টি পদায় বাংলাদেশ জুড়ে"),
+                    l: t("postings across Bangladesh", "টি পদায়ন, বাংলাদেশ জুড়ে"),
                   },
                   { n: stats.repos, l: t("public repositories", "উন্মুক্ত রিপোজিটরি") },
                   { n: notes.length, l: t("published field notes", "প্রকাশিত মাঠ নোট") },

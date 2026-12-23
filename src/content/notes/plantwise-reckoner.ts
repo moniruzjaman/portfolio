@@ -3,9 +3,11 @@ import type { Note } from "../notes";
 export const plantwise: Omit<Note, "readingTime"> = {
   slug: "cabi-plantwise-ready-reckoner",
   title: "CABI Plantwise Ready Reckoner: A 5-Step Field Protocol",
-  titleBn: "কেবি প্ল্যান্টওয়াইজ রেডি রেকনার: ৫ ধাপের মাঠ পদ্ধতি",
+  titleBn: "সিএবিআই প্ল্যান্টওয়াইজ রেডি রেকনার: ৫ ধাপের মাঠ পদ্ধতি",
   summary:
     "The diagnostic protocol used across the published diagnosis tools — observe, understand, measure, think, act — and where the abiotic/biotic gate sits.",
+  summaryBn:
+    "প্রকাশিত রোগ নির্ণয় টুলগুলোতে ব্যবহৃত পদ্ধতি — দেখি, বুঝি, মাপি, ভাবি, ঠিক করি — এবং অজৈব না জৈব কারণ, তা যাচাইয়ের ধাপটি কোথায়।",
   type: "field-guide",
   year: 2024,
   org: "CABI Plantwise",

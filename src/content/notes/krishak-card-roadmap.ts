@@ -6,6 +6,8 @@ export const krishakCard: Omit<Note, "readingTime"> = {
   titleBn: "ডিজিটাল কৃষি রূপান্তর ও কৃষক কার্ড রোডম্যাপ",
   summary:
     "A policy brief on moving DAE extension services from paper registers to a verified digital layer, and what the Krishak Card has to get right for it to work at field level.",
+  summaryBn:
+    "ডিএই-র সম্প্রসারণ সেবাকে কাগজের রেজিস্টার থেকে যাচাইকৃত ডিজিটাল স্তরে নেওয়া এবং মাঠে কাজ করতে হলে কৃষক কার্ডের কী কী ঠিক হতে হবে — এ নিয়ে একটি নীতিপত্র।",
   type: "policy-brief",
   year: 2025,
   org: "DAE Planning, Project Implementation & ICT Wing",

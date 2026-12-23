@@ -6,6 +6,7 @@ export type Note = {
   title: string;
   titleBn: string;
   summary: string;
+  summaryBn: string;
   type: NoteType;
   year: number;
   /** ISO date. Year-precision fallback ("YYYY-01-01"): real publication dates
@@ -53,6 +54,12 @@ export const notes: Note[] = RAW.map((n) => ({
 }));
 
 export const noteBySlug = (slug: string) => notes.find((n) => n.slug === slug);
+
+/** Title and summary in the reader's language. */
+export const noteText = (n: Note, lang: "en" | "bn") =>
+  lang === "bn"
+    ? { title: n.titleBn, summary: n.summaryBn }
+    : { title: n.title, summary: n.summary };
 
 export const NOTE_TYPE_LABEL: Record<NoteType, { en: string; bn: string }> = {
   "policy-brief": { en: "Policy brief", bn: "নীতিপত্র" },

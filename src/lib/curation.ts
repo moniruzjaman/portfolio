@@ -127,6 +127,20 @@ export const notesFor = (r: Repo, lang: Lang): string | undefined => {
 export const audiencesOf = (r: Repo): Audience[] => itemOf(r).audiences;
 export const typeOf = (r: Repo): AppType => itemOf(r).type;
 
+/** Visitors think in "tools / documents / code", not in five internal types. */
+export type WorkGroup = "apps" | "documents" | "code";
+export const GROUP_OF: Record<AppType, WorkGroup> = {
+  app: "apps",
+  report: "documents",
+  ebook: "documents",
+  dataset: "code",
+  source: "code",
+};
+
+/** How many published works fall in a group — "58 works" are not 58 tools. */
+export const countInGroup = (g: WorkGroup): number =>
+  repos.filter((r) => GROUP_OF[typeOf(r)] === g).length;
+
 /** An app can be opened and used; a report/ebook/source cannot. */
 export const isLaunchable = (r: Repo): boolean => typeOf(r) === "app" || typeOf(r) === "dataset";
 
@@ -152,9 +166,7 @@ export const flagshipRank = (r: Repo): number => {
 
 /** The flagship apps that actually exist in the generated catalogue, in order. */
 export const flagshipRepos = (): Repo[] =>
-  FLAGSHIP_NAMES.map((n) => repos.find((r) => r.name === n)).filter(
-    (r): r is Repo => Boolean(r),
-  );
+  FLAGSHIP_NAMES.map((n) => repos.find((r) => r.name === n)).filter((r): r is Repo => Boolean(r));
 
 /* ── library shelves ─────────────────────────────────────────────────────── */
 

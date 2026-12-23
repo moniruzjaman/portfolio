@@ -54,9 +54,7 @@ export function QrCode({ url, name }: { url: string; name: string }) {
             dangerouslySetInnerHTML={{ __html: svg }}
           />
         ) : (
-          <p className="py-6 text-center text-xs text-moss-500">
-            {t("Generating…", "তৈরি হচ্ছে…")}
-          </p>
+          <p className="py-6 text-center text-xs text-moss-500">{t("Generating…", "তৈরি হচ্ছে…")}</p>
         )}
         <p className="mt-2 text-center text-[11px] text-moss-500">
           {t("Point a phone camera at this.", "ফোনের ক্যামেরা এদিকে ধরুন।")}

@@ -309,8 +309,7 @@
    inputs, stat cards, the repository panel) — restore the light palette on
    their subtree so their ink stays dark. Translucent whites (bg-white/10,
    /40) are glass overlays on dark and stay on the dark palette. */
-.dark .bg-white,
-.dark .bg-white\/70 {
+.dark .bg-white {
   --color-cream-50: #fdfbf7;
   --color-cream-100: #f7f3ec;
   --color-cream-200: #efe8dc;
@@ -327,12 +326,23 @@
   --color-gold-600: #6a530f;
 }
 
+/* …and so must everything inside them that the rescues below pin to a dark value. */
+.dark .bg-white .bg-cream-100 { background-color: #f7f3ec; }
+.dark .bg-white .bg-forest-200\/60 { background-color: color-mix(in oklab, #a8d8b0 60%, transparent); }
+.dark .bg-white .text-forest-600,
+.dark .bg-white.text-forest-600 { color: #1a5c32; }
+
 /* Rescues: tokens above whose minority role must not flip, plus tokens
    below kept at their light value because their dark role is already
    correct (text on inverse sections, brand buttons, accent borders). */
 
 .dark .bg-cream-100 { background-color: #061a10; }
 .dark .bg-forest-900 { background-color: #061a10; }       /* inverse sections stay dark */
+.dark .bg-forest-900\/90 { background-color: rgba(6, 26, 16, 0.9); }   /* graph node cards */
+.dark .bg-forest-900\/70 { background-color: rgba(6, 26, 16, 0.7); }   /* graph footer bar */
+.dark .bg-white\/70,
+.dark .bg-white\/40 { background-color: rgba(255, 255, 255, 0.08); }  /* hero pills: glass, not grey */
+.dark .bg-forest-700 { background-color: #164a2d; }       /* graph hub: forest-700 is ink elsewhere */
 .dark .bg-forest-200 { background-color: #16402a; }
 .dark .bg-forest-200\/60 { background-color: color-mix(in oklab, #16402a 60%, transparent); }
 

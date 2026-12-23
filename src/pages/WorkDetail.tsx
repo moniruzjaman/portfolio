@@ -24,7 +24,9 @@ import {
   typeOf,
   TYPE_LABEL,
 } from "@/lib/curation";
-import { notes } from "@/content/notes";
+import { notes, noteText } from "@/content/notes";
+import { FLAGSHIPS } from "@/content/flagships";
+import { FlagshipStory, Screenshot } from "@/components/FlagshipStory";
 import { PageHeader, Chip } from "@/components/Section";
 import { useI18n } from "@/lib/i18n";
 import { NotFound } from "./NotFound";
@@ -44,6 +46,7 @@ export default function WorkDetail() {
   const summary = summaryFor(repo, lang);
   const notesText = notesFor(repo, lang);
   const audiences = audiencesOf(repo);
+  const flagship = FLAGSHIPS[repo.name];
   const launchable = isLaunchable(repo);
 
   const related = notes
@@ -100,23 +103,27 @@ export default function WorkDetail() {
               </div>
             </div>
 
-            {brand.image && (
-              <figure className="mb-8">
-                <img
-                  src={brand.image}
-                  alt={t(
-                    `${title} — preview as the app presents itself`,
-                    `${title} — অ্যাপটির নিজস্ব প্রিভিউ`,
-                  )}
-                  width={1200}
-                  height={628}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="aspect-[1.91/1] w-full rounded-2xl border border-forest-300 bg-cream-200 object-cover"
-                  onError={(e) => (e.currentTarget.closest("figure")!.style.display = "none")}
-                />
-              </figure>
+            {flagship ? (
+              <Screenshot shot={flagship.shot} />
+            ) : (
+              brand.image && (
+                <figure className="mb-8">
+                  <img
+                    src={brand.image}
+                    alt={t(
+                      `${title} — preview as the app presents itself`,
+                      `${title} — অ্যাপটির নিজস্ব প্রিভিউ`,
+                    )}
+                    width={1200}
+                    height={628}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[1.91/1] w-full rounded-2xl border border-forest-300 bg-cream-200 object-cover"
+                    onError={(e) => (e.currentTarget.closest("figure")!.style.display = "none")}
+                  />
+                </figure>
+              )
             )}
 
             <div className="mb-6 flex flex-wrap items-center gap-2">
@@ -133,6 +140,8 @@ export default function WorkDetail() {
                 {notesText}
               </p>
             )}
+
+            {flagship && <FlagshipStory story={flagship} />}
 
             <div className="mt-10 flex flex-wrap gap-3">
               {(repo.live ?? repo.customDomain) && (
@@ -180,9 +189,9 @@ export default function WorkDetail() {
                       className="block rounded-2xl border border-forest-400 bg-white p-5 transition-colors hover:border-forest-300"
                     >
                       <h3 className="font-serif text-lg font-black text-forest-900">
-                        {lang === "bn" && n.titleBn ? n.titleBn : n.title}
+                        {noteText(n, lang).title}
                       </h3>
-                      <p className="mt-1 text-sm text-moss-500">{n.summary}</p>
+                      <p className="mt-1 text-sm text-moss-500">{noteText(n, lang).summary}</p>
                     </Link>
                   ))}
                 </div>
@@ -222,7 +231,7 @@ export default function WorkDetail() {
                       {t("Started", "শুরু")}
                     </dt>
                     <dd className="mt-1 font-bold text-forest-900">
-                      {relativeDate(repo.createdAt)}
+                      {relativeDate(repo.createdAt, lang)}
                     </dd>
                   </div>
                 )}
@@ -230,7 +239,9 @@ export default function WorkDetail() {
                   <dt className="text-xs uppercase tracking-[0.12em] text-moss-400">
                     {t("Last push", "সর্বশেষ আপডেট")}
                   </dt>
-                  <dd className="mt-1 font-bold text-forest-900">{relativeDate(repo.pushedAt)}</dd>
+                  <dd className="mt-1 font-bold text-forest-900">
+                    {relativeDate(repo.pushedAt, lang)}
+                  </dd>
                 </div>
                 {repo.topics.length > 0 && (
                   <div>
@@ -283,8 +294,8 @@ export default function WorkDetail() {
 
             <p className="mt-6 text-xs leading-relaxed text-moss-400">
               {t(
-                "This entry is generated from the GitHub API by a scheduled workflow — it is never hand-maintained, so it cannot drift from the repository.",
-                "এই তথ্য একটি নির্ধারিত ওয়ার্কফ্লো দিয়ে গিটহাব API থেকে তৈরি — হাতে লেখা হয় না, তাই রিপোজিটরি থেকে বিচ্যুত হতে পারে না।",
+                "Dates, addresses and languages come from the GitHub API through a scheduled workflow. The descriptions are written by hand.",
+                "তারিখ, ঠিকানা ও ভাষার তথ্য নির্ধারিত ওয়ার্কফ্লোতে গিটহাব এপিআই থেকে আসে। বর্ণনাগুলো হাতে লেখা।",
               )}
             </p>
           </aside>

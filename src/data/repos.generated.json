@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-23T05:51:06.385Z",
+  "generatedAt": "2026-12-23T07:28:35.383Z",
   "source": "moniruzjaman",
   "total": 58,
   "scanned": 87,
   "channels": {
     "github-pages": 41,
-    "vercel": 24,
     "custom-domain": 5,
+    "vercel": 24,
     "cloudflare": 5
   },
   "repos": [
@@ -17,7 +17,7 @@
       "description": "Built for the field, documented for the future.",
       "language": "TypeScript",
       "topics": [],
-      "pushedAt": "2026-12-23T05:49:58Z",
+      "pushedAt": "2026-12-23T07:27:19Z",
       "createdAt": "2026-10-15T15:11:20Z",
       "url": "https://github.com/moniruzjaman/portfolio",
       "live": "https://moniruzjaman.github.io/portfolio/",
@@ -36,13 +36,105 @@
       "featured": false
     },
     {
+      "name": "cabi-diagnosis",
+      "slug": "cabi-diagnosis",
+      "title": "উদ্ভিদ গোয়েন্দা (Plant Detective)",
+      "description": "A mobile-first educational app designed to teach Bangladesh farmers and extension workers the CABI Plantwise 5-step diagnostic process. Rather than just giving answers, it trains users to systematically identify crop problems from symptom observation to IPM decision-making.",
+      "language": "TypeScript",
+      "topics": [
+        "bangladesh",
+        "bnp-media-cell",
+        "cabi",
+        "diagnosis",
+        "evaluate",
+        "learn",
+        "monitor",
+        "prevent",
+        "self-learning",
+        "self-reliance",
+        "treatment"
+      ],
+      "pushedAt": "2026-12-23T06:19:45Z",
+      "createdAt": "2026-02-02T15:29:12Z",
+      "url": "https://github.com/moniruzjaman/cabi-diagnosis",
+      "live": "https://cabi.krishiai.live",
+      "customDomain": "https://cabi.krishiai.live",
+      "pages": null,
+      "channels": [
+        "custom-domain"
+      ],
+      "brand": null,
+      "featured": false
+    },
+    {
+      "name": "AgriChem-Guide-Pest-Control-Database",
+      "slug": "agrichem-guide-pest-control-database",
+      "title": "পেস্টিসাইডনেক্সট — PesticideNext",
+      "description": "পেস্টিসাইডনেক্সট — পরের স্প্রে, আর ভুল হবে না। | Bangladesh field-crop reference: 9,642 DAE-registered pesticides across 47 enriched fields (MoA, toxicity, PHI/REI, HHP, EU status) — MoA rotation planner, knapsack tank-mix calculator, PPE checklists, offline pocket-book.",
+      "language": "TypeScript",
+      "topics": [
+        "agriculture",
+        "bangladesh",
+        "bilingual",
+        "dae",
+        "frac",
+        "hrac",
+        "irac",
+        "moa",
+        "pesticide",
+        "progressive-web-app",
+        "pwa",
+        "react",
+        "typescript",
+        "vite-react"
+      ],
+      "pushedAt": "2026-12-23T06:18:53Z",
+      "createdAt": "2026-09-09T15:45:20Z",
+      "url": "https://github.com/moniruzjaman/AgriChem-Guide-Pest-Control-Database",
+      "live": "https://pest-next.krishiai.live",
+      "customDomain": "https://pest-next.krishiai.live",
+      "pages": null,
+      "channels": [
+        "custom-domain",
+        "github-pages"
+      ],
+      "brand": null,
+      "featured": false
+    },
+    {
+      "name": "web.krishiai.live",
+      "slug": "web-krishiai-live",
+      "title": "KrishiAI — বাংলাদেশ কৃষি AI প্ল্যাটফর্ম",
+      "description": "চাষাবাদের জন্য স্মার্ট ও নির্ভরযোগ্য। বাংলাদেশের কৃষকদের জন্য AI-চালিত স্মার্ট কৃষি প্ল্যাটফর্ম — ফসলের রোগ নির্ণয়, আবহাওয়া পরামর্শ, বাজার মূল্য, মাটি বিশ্…",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-23T06:17:55Z",
+      "createdAt": "2026-03-16T10:00:51Z",
+      "url": "https://github.com/moniruzjaman/web.krishiai.live",
+      "live": null,
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/web.krishiai.live/",
+      "channels": [
+        "vercel",
+        "cloudflare",
+        "github-pages"
+      ],
+      "brand": {
+        "name": "কৃষি AI | Krishi AI Bangladesh",
+        "themeColor": "#064e3b",
+        "icon": "https://moniruzjaman.github.io/apple-touch-icon.png",
+        "source": "html"
+      },
+      "featured": false
+    },
+    {
       "name": "diagnosis_game",
       "slug": "diagnosis-game",
       "title": "KrishiAI Game Hub — ধানের ডাক্তার যাত্রা",
       "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
       "language": "TypeScript",
       "topics": [],
-      "pushedAt": "2026-12-22T13:58:12Z",
+      "pushedAt": "2026-12-23T06:15:17Z",
       "createdAt": "2026-03-06T19:21:29Z",
       "url": "https://github.com/moniruzjaman/diagnosis_game",
       "live": null,
@@ -56,9 +148,48 @@
         "name": "KrishiAI Games",
         "themeColor": "#063b2c",
         "icon": "https://moniruzjaman.github.io/diagnosis_game/icons/app-192.png",
-        "image": "https://moniruzjaman.github.io/diagnosis_game/og/og-hub-v6.jpg",
+        "image": "https://diagnosis-game-krishi-ai-team.vercel.app/og/og-hub-v6.jpg",
         "source": "manifest"
       },
+      "featured": false
+    },
+    {
+      "name": "diagnosis-assistant",
+      "slug": "diagnosis-assistant",
+      "title": "CABI Plant Diagnosis Assistant",
+      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-23T06:14:46Z",
+      "createdAt": "2026-09-17T02:17:43Z",
+      "url": "https://github.com/moniruzjaman/diagnosis-assistant",
+      "live": "https://diagnosis-assistant-eosin.vercel.app",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/diagnosis-assistant/",
+      "channels": [
+        "vercel",
+        "github-pages"
+      ],
+      "brand": null,
+      "featured": false
+    },
+    {
+      "name": "plantation-tracker",
+      "slug": "plantation-tracker",
+      "title": "🌴 বৃক্ষরোপণ ট্র্যাকার (Plantation Tracker PWA)",
+      "description": "০৫ বছরে ২৫ কোটি বৃক্ষরোপণ” কর্মসূচির আওতাভুক্ত হওয়ার লক্ষ্যে বৃক্ষরোপণের তথ্য",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-23T06:14:18Z",
+      "createdAt": "2026-06-13T17:36:46Z",
+      "url": "https://github.com/moniruzjaman/plantation-tracker",
+      "live": "https://plantation.krishiai.live",
+      "customDomain": "https://plantation.krishiai.live",
+      "pages": null,
+      "channels": [
+        "custom-domain"
+      ],
+      "brand": null,
       "featured": false
     },
     {
@@ -83,37 +214,6 @@
         "image": "https://moniruzjaman.github.io/rashtra_teen_chokhe/og-image.jpg",
         "source": "html"
       },
-      "featured": false
-    },
-    {
-      "name": "cabi-diagnosis",
-      "slug": "cabi-diagnosis",
-      "title": "উদ্ভিদ গোয়েন্দা (Plant Detective)",
-      "description": "A mobile-first educational app designed to teach Bangladesh farmers and extension workers the CABI Plantwise 5-step diagnostic process. Rather than just giving answers, it trains users to systematically identify crop problems from symptom observation to IPM decision-making.",
-      "language": "TypeScript",
-      "topics": [
-        "bangladesh",
-        "bnp-media-cell",
-        "cabi",
-        "diagnosis",
-        "evaluate",
-        "learn",
-        "monitor",
-        "prevent",
-        "self-learning",
-        "self-reliance",
-        "treatment"
-      ],
-      "pushedAt": "2026-12-21T10:13:50Z",
-      "createdAt": "2026-02-02T15:29:12Z",
-      "url": "https://github.com/moniruzjaman/cabi-diagnosis",
-      "live": "https://cabi.krishiai.live",
-      "customDomain": "https://cabi.krishiai.live",
-      "pages": null,
-      "channels": [
-        "custom-domain"
-      ],
-      "brand": null,
       "featured": false
     },
     {
@@ -206,32 +306,6 @@
       "featured": false
     },
     {
-      "name": "web.krishiai.live",
-      "slug": "web-krishiai-live",
-      "title": "KrishiAI — বাংলাদেশ কৃষি AI প্ল্যাটফর্ম",
-      "description": "চাষাবাদের জন্য স্মার্ট ও নির্ভরযোগ্য। বাংলাদেশের কৃষকদের জন্য AI-চালিত স্মার্ট কৃষি প্ল্যাটফর্ম — ফসলের রোগ নির্ণয়, আবহাওয়া পরামর্শ, বাজার মূল্য, মাটি বিশ্…",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-12-12T11:02:20Z",
-      "createdAt": "2026-03-16T10:00:51Z",
-      "url": "https://github.com/moniruzjaman/web.krishiai.live",
-      "live": null,
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/web.krishiai.live/",
-      "channels": [
-        "vercel",
-        "cloudflare",
-        "github-pages"
-      ],
-      "brand": {
-        "name": "কৃষি AI | Krishi AI Bangladesh",
-        "themeColor": "#064e3b",
-        "icon": "https://moniruzjaman.github.io/apple-touch-icon.png",
-        "source": "html"
-      },
-      "featured": false
-    },
-    {
       "name": "diagnostic-field-guide",
       "slug": "diagnostic-field-guide",
       "title": "উদ্ভিদ রোগনির্ণয় ফিল্ড গাইড — বাংলা PWA ই-বুক",
@@ -294,41 +368,6 @@
         "image": "https://moniruzjaman.github.io/nursery-guidelines-2008/og-image.jpg",
         "source": "manifest"
       },
-      "featured": false
-    },
-    {
-      "name": "AgriChem-Guide-Pest-Control-Database",
-      "slug": "agrichem-guide-pest-control-database",
-      "title": "পেস্টিসাইডনেক্সট — PesticideNext",
-      "description": "পেস্টিসাইডনেক্সট — পরের স্প্রে, আর ভুল হবে না। | Bangladesh field-crop reference: 9,642 DAE-registered pesticides across 47 enriched fields (MoA, toxicity, PHI/REI, HHP, EU status) — MoA rotation planner, knapsack tank-mix calculator, PPE checklists, offline pocket-book.",
-      "language": "TypeScript",
-      "topics": [
-        "agriculture",
-        "bangladesh",
-        "bilingual",
-        "dae",
-        "frac",
-        "hrac",
-        "irac",
-        "moa",
-        "pesticide",
-        "progressive-web-app",
-        "pwa",
-        "react",
-        "typescript",
-        "vite-react"
-      ],
-      "pushedAt": "2026-11-25T20:50:31Z",
-      "createdAt": "2026-09-09T15:45:20Z",
-      "url": "https://github.com/moniruzjaman/AgriChem-Guide-Pest-Control-Database",
-      "live": "https://pest-next.krishiai.live",
-      "customDomain": "https://pest-next.krishiai.live",
-      "pages": null,
-      "channels": [
-        "custom-domain",
-        "github-pages"
-      ],
-      "brand": null,
       "featured": false
     },
     {
@@ -402,26 +441,6 @@
       "channels": [
         "custom-domain",
         "cloudflare"
-      ],
-      "brand": null,
-      "featured": false
-    },
-    {
-      "name": "diagnosis-assistant",
-      "slug": "diagnosis-assistant",
-      "title": "CABI Plant Diagnosis Assistant",
-      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-11-21T19:00:12Z",
-      "createdAt": "2026-09-17T02:17:43Z",
-      "url": "https://github.com/moniruzjaman/diagnosis-assistant",
-      "live": "https://diagnosis-assistant-eosin.vercel.app",
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/diagnosis-assistant/",
-      "channels": [
-        "vercel",
-        "github-pages"
       ],
       "brand": null,
       "featured": false
@@ -728,25 +747,6 @@
         "icon": "https://knowledge-hub-alpha-khaki.vercel.app/favicon.svg",
         "source": "html"
       },
-      "featured": false
-    },
-    {
-      "name": "plantation-tracker",
-      "slug": "plantation-tracker",
-      "title": "🌴 বৃক্ষরোপণ ট্র্যাকার (Plantation Tracker PWA)",
-      "description": "০৫ বছরে ২৫ কোটি বৃক্ষরোপণ” কর্মসূচির আওতাভুক্ত হওয়ার লক্ষ্যে বৃক্ষরোপণের তথ্য",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-10-13T09:15:36Z",
-      "createdAt": "2026-06-13T17:36:46Z",
-      "url": "https://github.com/moniruzjaman/plantation-tracker",
-      "live": "https://plantation.krishiai.live",
-      "customDomain": "https://plantation.krishiai.live",
-      "pages": null,
-      "channels": [
-        "custom-domain"
-      ],
-      "brand": null,
       "featured": false
     },
     {

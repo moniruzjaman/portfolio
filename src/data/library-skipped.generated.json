@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T10:29:14.455Z",
+  "generatedAt": "2026-12-26T09:56:23.987Z",
   "note": "Audit trail — what was seen in the configured folder but NOT published, and why. 'counts' are bulk reasons; 'skipped' lists individual files.",
   "counts": {
     "file type not published: sheet": 31,

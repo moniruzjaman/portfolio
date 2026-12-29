@@ -1,36 +1,114 @@
 {
-  "generatedAt": "2026-12-29T10:56:55.611Z",
+  "generatedAt": "2026-12-29T12:32:44.905Z",
   "source": "moniruzjaman",
   "total": 58,
   "scanned": 87,
   "channels": {
     "github-pages": 41,
-    "custom-domain": 5,
-    "vercel": 23,
-    "cloudflare": 5
+    "vercel": 24,
+    "cloudflare": 5,
+    "custom-domain": 4
   },
   "repos": [
     {
-      "name": "diagnosis_game",
-      "slug": "diagnosis-game",
-      "title": "diagnosis_game",
-      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
+      "name": "portfolio",
+      "slug": "portfolio",
+      "title": "portfolio",
+      "description": "Built for the field, documented for the future.",
       "language": "TypeScript",
       "topics": [],
-      "pushedAt": "2026-12-29T09:14:19Z",
-      "createdAt": "2026-03-06T19:21:29Z",
-      "url": "https://github.com/moniruzjaman/diagnosis_game",
-      "live": "https://moniruzjaman.github.io/diagnosis_game/",
+      "pushedAt": "2026-12-29T12:31:30Z",
+      "createdAt": "2026-10-15T15:11:20Z",
+      "url": "https://github.com/moniruzjaman/portfolio",
+      "live": "https://moniruzjaman.github.io/portfolio/",
       "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/diagnosis_game/",
+      "pages": "https://moniruzjaman.github.io/portfolio/",
       "channels": [
         "github-pages"
       ],
       "brand": {
-        "name": "Agri Wisdom",
-        "themeColor": "#063b2c",
-        "icon": "https://moniruzjaman.github.io/diagnosis_game/icons/app-192.png",
-        "image": "https://moniruzjaman.github.io/diagnosis_game/og/og-hub-v9.jpg",
+        "name": "Moniruzjaman",
+        "themeColor": "#ffffff",
+        "icon": "https://moniruzjaman.github.io/portfolio/android-chrome-192x192.png",
+        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
+        "source": "manifest"
+      },
+      "featured": false
+    },
+    {
+      "name": "pesticide-field-guide",
+      "slug": "pesticide-field-guide",
+      "title": "pesticide-field-guide",
+      "description": "A searchable, resistance-aware pesticide field guide and database connection companion for agricultural extension officers.",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-29T12:31:10Z",
+      "createdAt": "2026-09-14T23:07:38Z",
+      "url": "https://github.com/moniruzjaman/pesticide-field-guide",
+      "live": "https://pesticide-field-guide.vercel.app",
+      "customDomain": null,
+      "pages": null,
+      "channels": [
+        "vercel",
+        "github-pages"
+      ],
+      "brand": null,
+      "featured": false
+    },
+    {
+      "name": "pesticide_act_2018",
+      "slug": "pesticide-act-2018",
+      "title": "বালাইনাশক আইন, ২০১৮ — খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড",
+      "description": "Pesticide Act, 2018 (Bangladesh) — Comprehensive Retailer Field Guide A Next.js 16 web app integrating the full Pesticide Act 2018 (Bangla), a 47-slide training deck viewer, a download center, and Qwen AI smart assistant.",
+      "language": "TypeScript",
+      "topics": [
+        "bangladesh",
+        "dae",
+        "ebook",
+        "pesticides",
+        "pwa",
+        "rules"
+      ],
+      "pushedAt": "2026-12-29T12:31:07Z",
+      "createdAt": "2026-09-13T07:11:30Z",
+      "url": "https://github.com/moniruzjaman/pesticide_act_2018",
+      "live": "https://pesticideact2018.vercel.app",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/pesticide_act_2018/",
+      "channels": [
+        "vercel",
+        "github-pages"
+      ],
+      "brand": {
+        "name": "বালাইনাশক আইন",
+        "themeColor": "#006a4e",
+        "icon": "https://pesticideact2018.vercel.app/icon-192.png",
+        "image": "https://pesticideact2018.vercel.app/og-image.png",
+        "source": "manifest"
+      },
+      "featured": false
+    },
+    {
+      "name": "frg-2024-ebook",
+      "slug": "frg-2024-ebook",
+      "title": "সার সুপারিশমালা হ্যান্ডবই-২০২৪ (FRG-2024) — বাংলা ইবুক",
+      "description": "Ebook version of static pdf of Fertilizer Recommendation Handbook 2024, BARC.",
+      "language": "JavaScript",
+      "topics": [],
+      "pushedAt": "2026-12-29T12:28:46Z",
+      "createdAt": "2026-11-15T10:36:12Z",
+      "url": "https://github.com/moniruzjaman/frg-2024-ebook",
+      "live": "https://moniruzjaman.github.io/frg-2024-ebook/",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/frg-2024-ebook/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "সার হ্যান্ডবই",
+        "themeColor": "#145a32",
+        "icon": "https://moniruzjaman.github.io/frg-2024-ebook/icon-192.png",
+        "image": "https://moniruzjaman.github.io/frg-2024-ebook/og-image.jpg?v=4",
         "source": "manifest"
       },
       "featured": false
@@ -54,39 +132,45 @@
         "self-reliance",
         "treatment"
       ],
-      "pushedAt": "2026-12-29T08:07:10Z",
+      "pushedAt": "2026-12-29T12:28:37Z",
       "createdAt": "2026-02-02T15:29:12Z",
       "url": "https://github.com/moniruzjaman/cabi-diagnosis",
-      "live": "https://cabi.krishiai.live",
-      "customDomain": "https://cabi.krishiai.live",
+      "live": "https://cabi-diagnosis.vercel.app",
+      "customDomain": null,
       "pages": null,
       "channels": [
-        "custom-domain"
+        "vercel"
       ],
-      "brand": null,
+      "brand": {
+        "name": "উদ্ভিদ গোয়েন্দা",
+        "themeColor": "#046a1a",
+        "icon": "https://cabi-diagnosis.vercel.app/favicon.png",
+        "image": "https://cabi-diagnosis.vercel.app/og-share.png",
+        "source": "manifest"
+      },
       "featured": false
     },
     {
-      "name": "portfolio",
-      "slug": "portfolio",
-      "title": "portfolio",
-      "description": "Built for the field, documented for the future.",
+      "name": "diagnosis_game",
+      "slug": "diagnosis-game",
+      "title": "diagnosis_game",
+      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
       "language": "TypeScript",
       "topics": [],
-      "pushedAt": "2026-12-29T03:35:57Z",
-      "createdAt": "2026-10-15T15:11:20Z",
-      "url": "https://github.com/moniruzjaman/portfolio",
-      "live": "https://moniruzjaman.github.io/portfolio/",
+      "pushedAt": "2026-12-29T11:37:39Z",
+      "createdAt": "2026-03-06T19:21:29Z",
+      "url": "https://github.com/moniruzjaman/diagnosis_game",
+      "live": "https://moniruzjaman.github.io/diagnosis_game/",
       "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/portfolio/",
+      "pages": "https://moniruzjaman.github.io/diagnosis_game/",
       "channels": [
         "github-pages"
       ],
       "brand": {
-        "name": "Moniruzjaman",
-        "themeColor": "#ffffff",
-        "icon": "https://moniruzjaman.github.io/portfolio/android-chrome-192x192.png",
-        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
+        "name": "Agri Wisdom",
+        "themeColor": "#063b2c",
+        "icon": "https://moniruzjaman.github.io/diagnosis_game/icons/app-192.png",
+        "image": "https://moniruzjaman.github.io/diagnosis_game/og/og-hub-v9.jpg",
         "source": "manifest"
       },
       "featured": false
@@ -386,26 +470,6 @@
       "featured": false
     },
     {
-      "name": "pesticide-field-guide",
-      "slug": "pesticide-field-guide",
-      "title": "pesticide-field-guide",
-      "description": "A searchable, resistance-aware pesticide field guide and database connection companion for agricultural extension officers.",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-11-24T21:43:14Z",
-      "createdAt": "2026-09-14T23:07:38Z",
-      "url": "https://github.com/moniruzjaman/pesticide-field-guide",
-      "live": "https://pesticide-field-guide.vercel.app",
-      "customDomain": null,
-      "pages": null,
-      "channels": [
-        "vercel",
-        "github-pages"
-      ],
-      "brand": null,
-      "featured": false
-    },
-    {
       "name": "AgriChem_Registry",
       "slug": "agrichem-registry",
       "title": "AgriChem_Registry",
@@ -502,31 +566,6 @@
         "github-pages"
       ],
       "brand": null,
-      "featured": false
-    },
-    {
-      "name": "frg-2024-ebook",
-      "slug": "frg-2024-ebook",
-      "title": "সার সুপারিশমালা হ্যান্ডবই-২০২৪ (FRG-2024) — বাংলা ইবুক",
-      "description": "Ebook version of static pdf of Fertilizer Recommendation Handbook 2024, BARC.",
-      "language": "JavaScript",
-      "topics": [],
-      "pushedAt": "2026-11-16T07:59:36Z",
-      "createdAt": "2026-11-15T10:36:12Z",
-      "url": "https://github.com/moniruzjaman/frg-2024-ebook",
-      "live": "https://moniruzjaman.github.io/frg-2024-ebook/",
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/frg-2024-ebook/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "সার হ্যান্ডবই",
-        "themeColor": "#145a32",
-        "icon": "https://moniruzjaman.github.io/frg-2024-ebook/icon-192.png",
-        "image": "https://moniruzjaman.github.io/frg-2024-ebook/og-image.jpg?v=3",
-        "source": "manifest"
-      },
       "featured": false
     },
     {
@@ -940,32 +979,6 @@
         "name": "DAE Kurigram | কৃষি সম্প্রসারণ অধিদপ্তর",
         "image": "https://kurigram-nursery-2026.vercel.app/cover.png",
         "source": "html"
-      },
-      "featured": false
-    },
-    {
-      "name": "pesticide_act_2018",
-      "slug": "pesticide-act-2018",
-      "title": "বালাইনাশক আইন, ২০১৮ — খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড",
-      "description": "git clone https://github.com/moniruzjaman/pesticideact2018.git",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-09-16T21:22:38Z",
-      "createdAt": "2026-09-13T07:11:30Z",
-      "url": "https://github.com/moniruzjaman/pesticide_act_2018",
-      "live": "https://pesticideact2018.vercel.app",
-      "customDomain": null,
-      "pages": null,
-      "channels": [
-        "vercel",
-        "github-pages"
-      ],
-      "brand": {
-        "name": "বালাইনাশক আইন",
-        "themeColor": "#006a4e",
-        "icon": "https://pesticideact2018.vercel.app/icon-192.png",
-        "image": "https://raw.githubusercontent.com/moniruzjaman/pesticide_act_2018/main/public/og-image.png",
-        "source": "manifest"
       },
       "featured": false
     },

@@ -21,7 +21,11 @@
   "apps": {
     "portfolio": {
       "type": "app",
-      "audiences": ["officer", "policy", "learning"],
+      "audiences": [
+        "officer",
+        "policy",
+        "learning"
+      ],
       "titleEn": "Portfolio & catalogue site",
       "titleBn": "পোর্টফোলিও ও ক্যাটালগ সাইট",
       "summaryEn": "This site: every tool, note and document in one bilingual catalogue, built with zero API keys.",
@@ -31,15 +35,24 @@
     },
     "cabi-diagnosis": {
       "type": "app",
-      "audiences": ["farmer", "officer", "learning"],
+      "audiences": [
+        "farmer",
+        "officer",
+        "learning"
+      ],
       "titleEn": "CABI Plant Diagnosis",
       "titleBn": "সিএবিআই উদ্ভিদ রোগ নির্ণয়",
       "summaryEn": "Learn CABI's five-step way to identify crop problems, then diagnose from photos.",
-      "summaryBn": "ফসলের সমস্যা চেনার সিএবিআই পাঁচ-ধাপ পদ্ধতি শিখুন, তারপর ছবি থেকে নির্ণয় করুন।"
+      "summaryBn": "ফসলের সমস্যা চেনার সিএবিআই পাঁচ-ধাপ পদ্ধতি শিখুন, তারপর ছবি থেকে নির্ণয় করুন।",
+      "notesEn": "A mobile-first learning and crop-diagnosis app built around the CABI Plantwise diagnostic approach. Created by Abu Md. Moniruzjaman.",
+      "notesBn": "CABI Plantwise রোগ নির্ণয় পদ্ধতিভিত্তিক মোবাইল-প্রথম শিক্ষণ ও ফসল সমস্যা নির্ণয় অ্যাপ। নির্মাতা: আবু মো. মনিরুজ্জামান।"
     },
     "kaggle-dataset": {
       "type": "dataset",
-      "audiences": ["learning", "officer"],
+      "audiences": [
+        "learning",
+        "officer"
+      ],
       "titleEn": "Crop Pest & Disease Dataset",
       "titleBn": "ফসলের পোকা ও রোগ ডেটাসেট",
       "summaryEn": "The labelled image dataset behind the diagnosis tools, published for reuse.",
@@ -47,7 +60,10 @@
     },
     "AgriChem-Guide-Pest-Control-Database": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "PesticideNext — Insecticide Registry Field Guide",
       "titleBn": "পেস্টিসাইডনেক্সট — কীটনাশক রেজিস্ট্রি মাঠ নির্দেশিকা",
       "summaryEn": "Check IRAC/FRAC/MOA groups, rotation and mixing before the next spray.",
@@ -57,7 +73,10 @@
     },
     "rashtra_teen_chokhe": {
       "type": "report",
-      "audiences": ["policy", "learning"],
+      "audiences": [
+        "policy",
+        "learning"
+      ],
       "titleEn": "রাষ্ট্রকে দেখা তিন চোখে",
       "titleBn": "রাষ্ট্রকে দেখা তিন চোখে",
       "summaryEn": "Three lenses on the state — a long-form reflective essay.",
@@ -65,7 +84,10 @@
     },
     "fertilizer": {
       "type": "report",
-      "audiences": ["policy", "officer"],
+      "audiences": [
+        "policy",
+        "officer"
+      ],
       "titleEn": "Fertilizer Management — Burden to Bloom",
       "titleBn": "সার ব্যবস্থাপনা — বোঝা থেকে ফুলে",
       "summaryEn": "An argument for transparency, accountability and precision in fertilizer management.",
@@ -73,7 +95,9 @@
     },
     "fertilizer-nationalism": {
       "type": "report",
-      "audiences": ["policy"],
+      "audiences": [
+        "policy"
+      ],
       "titleEn": "Krishak Card & Land Authentication Pilot",
       "titleBn": "কৃষক কার্ড ও জমি যাচাই পাইলট",
       "summaryEn": "Bangladesh Before All — an integrated Kurigram path linking krishak card to land records.",
@@ -81,7 +105,10 @@
     },
     "rastro-tin-ayna": {
       "type": "report",
-      "audiences": ["policy", "learning"],
+      "audiences": [
+        "policy",
+        "learning"
+      ],
       "titleEn": "তিন আয়না",
       "titleBn": "তিন আয়না",
       "summaryEn": "Three mirrors held up to agricultural policy and practice.",
@@ -89,7 +116,10 @@
     },
     "AgriChem_Registry": {
       "type": "app",
-      "audiences": ["officer", "policy"],
+      "audiences": [
+        "officer",
+        "policy"
+      ],
       "titleEn": "AgriChem Registry",
       "titleBn": "অ্যাগ্রিকেম রেজিস্ট্রি",
       "summaryEn": "The registered agri-chemical list as a searchable working database.",
@@ -97,7 +127,10 @@
     },
     "self-learning": {
       "type": "app",
-      "audiences": ["farmer", "learning"],
+      "audiences": [
+        "farmer",
+        "learning"
+      ],
       "titleEn": "স্বশিক্ষা কৃষি",
       "titleBn": "স্বশিক্ষা কৃষি",
       "summaryEn": "Self-paced Bangla agriculture course for progressive, self-reliant farmers.",
@@ -105,15 +138,23 @@
     },
     "pesticide-field-guide": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "Pesticide Field Guide",
       "titleBn": "কীটনাশক মাঠ নির্দেশিকা",
       "summaryEn": "Searchable, resistance-aware pesticide guide with MoA rotation advice.",
-      "summaryBn": "অনুসন্ধানযোগ্য কীটনাশক নির্দেশিকা — প্রতিরোধ ঠেকাতে মোড অব অ্যাকশন পালাবদলের পরামর্শসহ।"
+      "summaryBn": "অনুসন্ধানযোগ্য কীটনাশক নির্দেশিকা — প্রতিরোধ ঠেকাতে মোড অব অ্যাকশন পালাবদলের পরামর্শসহ।",
+      "notesEn": "A searchable field reference for registered pesticide products, resistance groups and mode-of-action rotation. Created and maintained by Abu Md. Moniruzjaman.",
+      "notesBn": "নিবন্ধিত বালাইনাশক, প্রতিরোধ ব্যবস্থাপনা গ্রুপ ও মোড অব অ্যাকশন পালাবদলের অনুসন্ধানযোগ্য মাঠ নির্দেশিকা। নির্মাণ ও সংকলন: আবু মো. মনিরুজ্জামান।"
     },
     "web.krishiai.live": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "KrishiAI Web Portal",
       "titleBn": "কৃষিএআই ওয়েব পোর্টাল",
       "summaryEn": "Free Bangla platform for farmers: crop diagnosis, weather advice, market prices and chat.",
@@ -121,7 +162,10 @@
     },
     "knowledge-hub": {
       "type": "app",
-      "audiences": ["officer", "learning"],
+      "audiences": [
+        "officer",
+        "learning"
+      ],
       "titleEn": "Knowledge Hub",
       "titleBn": "নলেজ হাব",
       "summaryEn": "Extension knowledge gathered in one browsable, searchable hub.",
@@ -129,7 +173,10 @@
     },
     "plantation-tracker": {
       "type": "app",
-      "audiences": ["officer", "policy"],
+      "audiences": [
+        "officer",
+        "policy"
+      ],
       "titleEn": "Plantation Tracker",
       "titleBn": "বৃক্ষরোপণ ট্র্যাকার",
       "summaryEn": "Field reporting for the national 25-crore plantation programme.",
@@ -137,7 +184,9 @@
     },
     "pesticide-reform": {
       "type": "report",
-      "audiences": ["policy"],
+      "audiences": [
+        "policy"
+      ],
       "titleEn": "Pesticide Reform — DAE Kurigram",
       "titleBn": "কীটনাশক সংস্কার — ডিএই কুড়িগ্রাম",
       "summaryEn": "Proposal to add MoA number, rotation and mixing rules to pesticide labels.",
@@ -145,7 +194,10 @@
     },
     "pesticide_regulatory": {
       "type": "source",
-      "audiences": ["policy", "officer"],
+      "audiences": [
+        "policy",
+        "officer"
+      ],
       "titleEn": "Pesticide Regulatory Documents",
       "titleBn": "কীটনাশক নিয়ন্ত্রক নথি",
       "summaryEn": "Working collection of regulatory material behind the reform papers.",
@@ -153,7 +205,9 @@
     },
     "krishi-ai-gateway": {
       "type": "source",
-      "audiences": ["learning"],
+      "audiences": [
+        "learning"
+      ],
       "titleEn": "KrishiAI Gateway",
       "titleBn": "কৃষিএআই গেটওয়ে",
       "summaryEn": "Backend gateway that routes AI advisory requests for the KrishiAI apps.",
@@ -161,7 +215,10 @@
     },
     "path-to-bloom": {
       "type": "report",
-      "audiences": ["policy", "learning"],
+      "audiences": [
+        "policy",
+        "learning"
+      ],
       "titleEn": "Fertilizer Management — The Path to Bloom",
       "titleBn": "সার ব্যবস্থাপনা — ফুলে ফোটার পথ",
       "summaryEn": "Interactive report on fertilizer management for Bangladesh agriculture.",
@@ -169,7 +226,9 @@
     },
     "fertilizer-reform": {
       "type": "report",
-      "audiences": ["policy"],
+      "audiences": [
+        "policy"
+      ],
       "titleEn": "Fertilizer Distribution Reform Package",
       "titleBn": "সার বিতরণ সংস্কার প্যাকেজ",
       "summaryEn": "A phased reform package for the fertilizer distribution system.",
@@ -177,7 +236,10 @@
     },
     "biopesticide-policy": {
       "type": "report",
-      "audiences": ["policy", "officer"],
+      "audiences": [
+        "policy",
+        "officer"
+      ],
       "titleEn": "Biopesticide Transition Blueprint",
       "titleBn": "জৈব কীটনাশক সংক্রমণ নকশা",
       "summaryEn": "From dependency to resilience — a phased policy blueprint for biopesticides.",
@@ -185,7 +247,10 @@
     },
     "soil-media-portal": {
       "type": "app",
-      "audiences": ["officer", "learning"],
+      "audiences": [
+        "officer",
+        "learning"
+      ],
       "titleEn": "Soil Health Media Portal",
       "titleBn": "মাটি স্বাস্থ্য মিডিয়া পোর্টাল",
       "summaryEn": "Multimedia portal on soil health — media built for field training.",
@@ -193,7 +258,10 @@
     },
     "e-bill-system": {
       "type": "app",
-      "audiences": ["officer", "policy"],
+      "audiences": [
+        "officer",
+        "policy"
+      ],
       "titleEn": "E-Bill System Demo",
       "titleBn": "ই-বিল সিস্টেম ডেমো",
       "summaryEn": "Concept demo for e-billing in the fertilizer supply chain.",
@@ -201,7 +269,10 @@
     },
     "diagnosis-assistant": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "Diagnosis Assistant",
       "titleBn": "রোগ নির্ণয় সহকারী",
       "summaryEn": "Simulation-based pest and disease diagnosis assistant built on CABI content.",
@@ -209,7 +280,10 @@
     },
     "nursery-report": {
       "type": "report",
-      "audiences": ["officer", "policy"],
+      "audiences": [
+        "officer",
+        "policy"
+      ],
       "titleEn": "Nursery Report",
       "titleBn": "নার্সারি প্রতিবেদন",
       "summaryEn": "Report view of nursery registration and sapling supply data.",
@@ -217,15 +291,23 @@
     },
     "pesticide_act_2018": {
       "type": "app",
-      "audiences": ["officer", "policy"],
+      "audiences": [
+        "officer",
+        "policy"
+      ],
       "titleEn": "Pesticide Act 2018",
       "titleBn": "বালাইনাশক আইন ২০১৮",
       "summaryEn": "The Pesticide Act 2018 as a readable, searchable Bangla reference.",
-      "summaryBn": "পড়া ও খোঁজা যায় এমন বাংলা রেফারেন্স হিসেবে বালাইনাশক আইন ২০১৮।"
+      "summaryBn": "পড়া ও খোঁজা যায় এমন বাংলা রেফারেন্স হিসেবে বালাইনাশক আইন ২০১৮।",
+      "notesEn": "A learning-oriented Bangla reference to the Pesticide Act 2018, with training slides and retailer field guidance. Digital learning experience by Abu Md. Moniruzjaman; statutory text remains the official law.",
+      "notesBn": "বালাইনাশক আইন ২০১৮-এর বাংলা রেফারেন্স, প্রশিক্ষণ স্লাইড ও খুচরা বিক্রেতার মাঠ নির্দেশিকা। ডিজিটাল শিক্ষণ অভিজ্ঞতা: আবু মো. মনিরুজ্জামান; আইনের মূল পাঠ সরকারি আইন।"
     },
     "krishiai": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "KrishiAI Studio",
       "titleBn": "কৃষিএআই স্টুডিও",
       "summaryEn": "Digital agri-ecosystem studio — the design system for KrishiAI products.",
@@ -233,7 +315,9 @@
     },
     "plantation-tracker-app": {
       "type": "app",
-      "audiences": ["officer"],
+      "audiences": [
+        "officer"
+      ],
       "titleEn": "Plantation Tracker App",
       "titleBn": "বৃক্ষরোপণ ট্র্যাকার অ্যাপ",
       "summaryEn": "Mobile collection app for plantation programme field data.",
@@ -241,7 +325,10 @@
     },
     "krishi-ai": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "KrishiAI — Smart Agriculture Assistant",
       "titleBn": "কৃষিএআই — স্মার্ট কৃষি সহায়ক",
       "summaryEn": "Bangla-first AI assistant for crop, pest and advisory questions.",
@@ -251,7 +338,9 @@
     },
     "bnp_policy": {
       "type": "report",
-      "audiences": ["policy"],
+      "audiences": [
+        "policy"
+      ],
       "titleEn": "BNP Policy — Agriculture & Governance Portal",
       "titleBn": "বিএনপি নীতি — কৃষি ও সুশাসন পোর্টাল",
       "summaryEn": "Multimedia portal supporting agriculture and governance reform actions.",
@@ -261,7 +350,9 @@
     },
     "plantation-submission-system": {
       "type": "app",
-      "audiences": ["officer"],
+      "audiences": [
+        "officer"
+      ],
       "titleEn": "Plantation Submission System",
       "titleBn": "বৃক্ষরোপণ দাখিল ব্যবস্থা",
       "summaryEn": "Mobile-first, offline GIS submission for plantation records.",
@@ -269,7 +360,9 @@
     },
     "krishiai-antigravity": {
       "type": "source",
-      "audiences": ["learning"],
+      "audiences": [
+        "learning"
+      ],
       "titleEn": "KrishiAI Antigravity",
       "titleBn": "কৃষিএআই অ্যান্টিগ্রাভিটি",
       "summaryEn": "Experimental editor/tooling branch of the KrishiAI project.",
@@ -277,7 +370,9 @@
     },
     "plantation-tracker-v1": {
       "type": "app",
-      "audiences": ["officer"],
+      "audiences": [
+        "officer"
+      ],
       "titleEn": "Plantation Tracker v1",
       "titleBn": "বৃক্ষরোপণ ট্র্যাকার ভি১",
       "summaryEn": "First public version of the plantation tracker, kept for reference.",
@@ -285,7 +380,10 @@
     },
     "kurigram_nursery_registry": {
       "type": "app",
-      "audiences": ["officer", "farmer"],
+      "audiences": [
+        "officer",
+        "farmer"
+      ],
       "titleEn": "Kurigram Nursery Registry",
       "titleBn": "কুড়িগ্রাম নার্সারি রেজিস্ট্রি",
       "summaryEn": "Fully offline, zero-API-key mobile GIS for nursery data collection.",
@@ -293,7 +391,10 @@
     },
     "krishak-card": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "Krishak Card",
       "titleBn": "কৃষক কার্ড",
       "summaryEn": "Prototype of a farmer dashboard for benefits, entitlements and records.",
@@ -301,7 +402,10 @@
     },
     "kurigram-nursery-2026": {
       "type": "report",
-      "audiences": ["officer", "policy"],
+      "audiences": [
+        "officer",
+        "policy"
+      ],
       "titleEn": "Kurigram Nursery Dashboard 2026",
       "titleBn": "কুড়িগ্রাম নার্সারি ড্যাশবোর্ড ২০২৬",
       "summaryEn": "Dashboard of nursery registration for the 2026 plantation season.",
@@ -309,7 +413,10 @@
     },
     "nursery-form-2": {
       "type": "app",
-      "audiences": ["officer", "farmer"],
+      "audiences": [
+        "officer",
+        "farmer"
+      ],
       "titleEn": "Private Nursery Proposal Form",
       "titleBn": "বেসরকারি নার্সারি প্রস্তাব ফরম",
       "summaryEn": "Online proposal form for private nurseries supplying 2026 saplings.",
@@ -317,7 +424,9 @@
     },
     "app.krishiai": {
       "type": "app",
-      "audiences": ["farmer"],
+      "audiences": [
+        "farmer"
+      ],
       "titleEn": "KrishiAI Mobile App",
       "titleBn": "কৃষিএআই মোবাইল অ্যাপ",
       "summaryEn": "Expo mobile build of KrishiAI for farmers' phones.",
@@ -325,7 +434,10 @@
     },
     "krishiai4.0": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "KrishiAI 4.0",
       "titleBn": "কৃষিএআই ৪.০",
       "summaryEn": "Current release of the KrishiAI digital agri-ecosystem.",
@@ -333,7 +445,10 @@
     },
     "KrishiAI-3.0": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "KrishiAI 3.0",
       "titleBn": "কৃষিএআই ৩.০",
       "summaryEn": "Smart Agri Ecosystem release 3 — multi-crop advisory and diagnostics.",
@@ -341,7 +456,9 @@
     },
     "krishiai-v2": {
       "type": "app",
-      "audiences": ["farmer"],
+      "audiences": [
+        "farmer"
+      ],
       "titleEn": "KrishiAI v2",
       "titleBn": "কৃষিএআই ভি২",
       "summaryEn": "Second public version of the Bangla AI farming assistant.",
@@ -349,7 +466,10 @@
     },
     "producer-register": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "Bangladesh GAP Producer Register",
       "titleBn": "বাংলাদেশ গ্যাপ প্রোডিউজার রেজিস্টার",
       "summaryEn": "Digital logbook of GAP practice data for producer groups.",
@@ -357,7 +477,9 @@
     },
     "nursery-form": {
       "type": "app",
-      "audiences": ["officer"],
+      "audiences": [
+        "officer"
+      ],
       "titleEn": "Nursery Registration Form",
       "titleBn": "নার্সারি নিবন্ধন ফরম",
       "summaryEn": "First nursery registration form for the plantation programme.",
@@ -365,7 +487,10 @@
     },
     "gap-brinjal": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "GAP Brinjal Advisory",
       "titleBn": "গ্যাপ বেগুন পরামর্শ",
       "summaryEn": "Good Agricultural Practice guidance for brinjal growers.",
@@ -375,7 +500,9 @@
     },
     "cabi-diagnosis-builder": {
       "type": "source",
-      "audiences": ["learning"],
+      "audiences": [
+        "learning"
+      ],
       "titleEn": "CABI Diagnosis Builder",
       "titleBn": "সিএবিআই ডায়াগনোসিস বিল্ডার",
       "summaryEn": "Pipeline that turns CABI diagnosis PDFs into a structured app.",
@@ -383,7 +510,10 @@
     },
     "krishak-card-v2": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "Krishak Card v2",
       "titleBn": "কৃষক কার্ড ভি২",
       "summaryEn": "Rebuilt farmer card with stronger authentication and clearer entitlements.",
@@ -391,7 +521,10 @@
     },
     "diagnosis_game": {
       "type": "app",
-      "audiences": ["learning", "officer"],
+      "audiences": [
+        "learning",
+        "officer"
+      ],
       "titleEn": "ফসল ফতোয়া (Crop Call)",
       "titleBn": "ফসল ফতোয়া (ক্রপ কল)",
       "summaryEn": "Decision simulation game for farm diagnosis — play the call, see the cost.",
@@ -399,7 +532,10 @@
     },
     "cirdap-greenloop3.0": {
       "type": "app",
-      "audiences": ["policy", "learning"],
+      "audiences": [
+        "policy",
+        "learning"
+      ],
       "titleEn": "GreenLoop 3.0",
       "titleBn": "গ্রিনলুপ ৩.০",
       "summaryEn": "Circular nutrient-loop concept entered in the CIRDAP-REEDS challenge.",
@@ -407,7 +543,10 @@
     },
     "training-hub": {
       "type": "app",
-      "audiences": ["officer", "learning"],
+      "audiences": [
+        "officer",
+        "learning"
+      ],
       "titleEn": "Training Hub",
       "titleBn": "ট্রেনিং হাব",
       "summaryEn": "Trainers build sessions on any subject and learners browse them, in Bangla first.",
@@ -417,7 +556,10 @@
     },
     "training-hub-v1": {
       "type": "app",
-      "audiences": ["officer", "learning"],
+      "audiences": [
+        "officer",
+        "learning"
+      ],
       "titleEn": "SAAO Training Hub",
       "titleBn": "এসএএও ট্রেনিং হাব",
       "summaryEn": "Training portal for Sub-Assistant Agriculture Officers, linking existing learning modules.",
@@ -427,7 +569,10 @@
     },
     "fertilizer-handbook-2024": {
       "type": "app",
-      "audiences": ["farmer", "officer"],
+      "audiences": [
+        "farmer",
+        "officer"
+      ],
       "titleEn": "Fertilizer Guide (FRG 2024)",
       "titleBn": "সার নির্দেশিকা (এফআরজি ২০২৪)",
       "summaryEn": "Find fertilizer doses from BARC's 2024 guide by AEZ and cropping pattern, offline.",
@@ -437,17 +582,23 @@
     },
     "frg-2024-ebook": {
       "type": "ebook",
-      "audiences": ["officer", "learning"],
+      "audiences": [
+        "officer",
+        "learning"
+      ],
       "titleEn": "Fertilizer Recommendation Guide 2024 (E-book)",
       "titleBn": "সার সুপারিশমালা হ্যান্ডবুক ২০২৪ (ই-বুক)",
       "summaryEn": "BARC's 2024 fertilizer guide as a searchable Bangla e-book with audio.",
       "summaryBn": "বিএআরসির ২০২৪ সালের সার সুপারিশমালা — অডিওসহ অনুসন্ধানযোগ্য বাংলা ই-বুক।",
-      "notesEn": "Covers all 23 chapters, 6 appendices and 153 tables of the handbook, with the full PDF alongside.",
-      "notesBn": "হ্যান্ডবুকের ২৩টি অধ্যায়, ৬টি পরিশিষ্ট ও ১৫৩টি সারণি রয়েছে; সঙ্গে সম্পূর্ণ পিডিএফ।"
+      "notesEn": "Covers all 23 chapters, 6 appendices and 153 tables of the handbook, with the full PDF alongside. Digital reader implementation and curation: Abu Md. Moniruzjaman. Original handbook authorship and publication remain with BARC.",
+      "notesBn": "হ্যান্ডবুকের ২৩টি অধ্যায়, ৬টি পরিশিষ্ট ও ১৫৩টি সারণি রয়েছে; সঙ্গে সম্পূর্ণ পিডিএফ। ডিজিটাল রিডার বাস্তবায়ন ও সংকলন: আবু মো. মনিরুজ্জামান। মূল হ্যান্ডবুকের প্রকাশক ও কর্তৃত্ব বিএআরসি।"
     },
     "diagnostic-field-guide": {
       "type": "ebook",
-      "audiences": ["officer", "learning"],
+      "audiences": [
+        "officer",
+        "learning"
+      ],
       "titleEn": "Plant Diagnostic Field Guide (E-book)",
       "titleBn": "উদ্ভিদ রোগনির্ণয় ফিল্ড গাইড (ই-বুক)",
       "summaryEn": "The CABI Plantwise Diagnostic Field Guide as a full Bangla e-book that installs like an app.",
@@ -457,7 +608,10 @@
     },
     "nursery-guidelines-2008": {
       "type": "ebook",
-      "audiences": ["officer", "policy"],
+      "audiences": [
+        "officer",
+        "policy"
+      ],
       "titleEn": "Nursery Guidelines 2008 (E-book)",
       "titleBn": "নার্সারি নির্দেশিকা ২০০৮ (ই-বুক)",
       "summaryEn": "The gazetted 2008 nursery guidelines as an easy-to-navigate reader for daily use.",
@@ -467,7 +621,9 @@
     },
     "bangladesh-zindabad": {
       "type": "ebook",
-      "audiences": ["learning"],
+      "audiences": [
+        "learning"
+      ],
       "titleEn": "Bangladesh Zindabad (Courtesy E-book)",
       "titleBn": "বাংলাদেশ জিন্দাবাদ (সৌজন্য ই-বুক)",
       "summaryEn": "Courtesy e-book edition of an existing printed booklet on Bangladeshi nationalism.",
@@ -477,7 +633,11 @@
     },
     "crop-diagnosis": {
       "type": "app",
-      "audiences": ["farmer", "officer", "learning"],
+      "audiences": [
+        "farmer",
+        "officer",
+        "learning"
+      ],
       "titleEn": "Plant Detective (earlier version)",
       "titleBn": "উদ্ভিদ গোয়েন্দা (আগের সংস্করণ)",
       "summaryEn": "Version 4 of Plant Detective, kept public as a record. The current version is CABI Plant Diagnosis.",
@@ -485,7 +645,9 @@
     },
     "cabinet-division-bangladesh-before-all": {
       "type": "report",
-      "audiences": ["policy"],
+      "audiences": [
+        "policy"
+      ],
       "titleEn": "Fertilizer Governance Pilot — Proposal",
       "titleBn": "সার ব্যবস্থাপনা পাইলট — প্রস্তাবনা",
       "summaryEn": "A proposed fertilizer governance and farmer card pilot for Kurigram, set out as a web portal.",
@@ -495,7 +657,9 @@
     },
     "solar-rooftop": {
       "type": "report",
-      "audiences": ["policy"],
+      "audiences": [
+        "policy"
+      ],
       "titleEn": "Rooftop Solar — Office Proposal",
       "titleBn": "ছাদে সৌরবিদ্যুৎ — কার্যালয়ের প্রস্তাবনা",
       "summaryEn": "Executive proposal for a 25.3 kWp solar system on an office roof.",
@@ -505,7 +669,9 @@
     },
     "daily-report-pipeline": {
       "type": "app",
-      "audiences": ["officer"],
+      "audiences": [
+        "officer"
+      ],
       "titleEn": "Daily Report Checker",
       "titleBn": "দৈনিক প্রতিবেদন যাচাই",
       "summaryEn": "Reads DAE daily returns, recalculates the totals and flags figures that do not match.",

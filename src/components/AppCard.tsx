@@ -131,6 +131,31 @@ export function AppCard({
         />
       </div>
 
+      {(brand.image || brand.icon) ? (
+        <div className="relative aspect-[1.91/1] w-full overflow-hidden bg-cream-200">
+          <img
+            src={brand.image || brand.icon}
+            alt={brand.image ? `${titleFor(repo, lang)} social preview` : `${titleFor(repo, lang)} app icon preview`}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover"
+            onError={(e) => {
+              e.currentTarget.closest("div")!.style.display = "none";
+            }}
+          />
+          {brand.image && (
+            <span className="absolute bottom-2 left-2 rounded-full bg-forest-950/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-white">
+              OG preview
+            </span>
+          )}
+        </div>
+      ) : (
+        <div className="flex aspect-[1.91/1] w-full items-center justify-center bg-gradient-to-br from-forest-900 via-forest-700 to-gold-500 px-6 text-center text-cream-100">
+          <span className="font-serif text-xl font-black">{titleFor(repo, lang)}</span>
+        </div>
+      )}
+
       <div className="flex flex-1 flex-col p-5">
         {tag && (
           <p className="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">

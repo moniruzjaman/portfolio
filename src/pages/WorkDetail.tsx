@@ -105,25 +105,47 @@ export default function WorkDetail() {
 
             {flagship ? (
               <Screenshot shot={flagship.shot} />
+            ) : brand.image ? (
+              <figure className="mb-8">
+                <img
+                  src={brand.image}
+                  alt={t(`${title} — preview as the app presents itself`, `${title} — অ্যাপটির নিজস্ব প্রিভিউ`)}
+                  width={1200}
+                  height={630}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="aspect-[1.91/1] w-full rounded-2xl border border-forest-300 bg-cream-200 object-cover"
+                  onError={(e) => (e.currentTarget.closest("figure")!.style.display = "none")}
+                />
+              </figure>
             ) : (
-              brand.image && (
-                <figure className="mb-8">
-                  <img
-                    src={brand.image}
-                    alt={t(
-                      `${title} — preview as the app presents itself`,
-                      `${title} — অ্যাপটির নিজস্ব প্রিভিউ`,
-                    )}
-                    width={1200}
-                    height={628}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="aspect-[1.91/1] w-full rounded-2xl border border-forest-300 bg-cream-200 object-cover"
-                    onError={(e) => (e.currentTarget.closest("figure")!.style.display = "none")}
-                  />
-                </figure>
-              )
+              <figure className="mb-8 overflow-hidden rounded-2xl border border-forest-300 bg-forest-950">
+                <svg viewBox="0 0 1200 630" role="img" aria-label={`${title} — project preview`} className="block aspect-[1.91/1] w-full">
+                  <defs>
+                    <linearGradient id="project-preview-bg" x1="0" y1="0" x2="1" y2="1">
+                      <stop stopColor="#082c21" />
+                      <stop offset="1" stopColor={brand.color} />
+                    </linearGradient>
+                    <radialGradient id="project-preview-glow">
+                      <stop stopColor="#e4c878" stopOpacity=".34" />
+                      <stop offset="1" stopColor="#e4c878" stopOpacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="1200" height="630" fill="url(#project-preview-bg)" />
+                  <circle cx="1020" cy="160" r="310" fill="url(#project-preview-glow)" />
+                  <rect x="56" y="54" width="1088" height="522" rx="30" fill="none" stroke="#fff" strokeOpacity=".24" strokeWidth="2" />
+                  <text x="94" y="126" fill="#e8d18b" fontFamily="Arial,sans-serif" fontSize="22" fontWeight="700" letterSpacing="3">PROJECT CATALOGUE · GITHUB PAGES</text>
+                  <text x="92" y="270" fill="#fff9e9" fontFamily="Arial,sans-serif" fontSize="58" fontWeight="800">{title.slice(0, 38)}</text>
+                  <foreignObject x="94" y="315" width="900" height="130">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style={{ color: "#e4efe4", fontFamily: "Arial,sans-serif", fontSize: "27px", lineHeight: 1.45 }}>
+                      {summary.slice(0, 150)}
+                    </div>
+                  </foreignObject>
+                  <text x="94" y="526" fill="#c5dec9" fontFamily="Arial,sans-serif" fontSize="20" letterSpacing="2">{repo.name.toUpperCase()}</text>
+                </svg>
+                <figcaption className="sr-only">Generated catalogue preview: this project does not currently publish its own OG image.</figcaption>
+              </figure>
             )}
 
             <div className="mb-6 flex flex-wrap items-center gap-2">

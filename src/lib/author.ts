@@ -33,9 +33,9 @@ export const author = {
   email: "mithun.hstu@gmail.com",
   // Published at the author's request (December 2026). This file ships in the
   // public bundle, so anything added here is public whether or not a page shows it.
-  phone: "+8801712663740",
-  phoneDisplay: "+880 1712-663740",
-  phoneDisplayBn: "+৮৮০ ১৭১২-৬৬৩৭৪০",
+  phone: "+8801712653740",
+  phoneDisplay: "+880 1712-653740",
+  phoneDisplayBn: "+৮৮০ ১৭১২-৬৫৩৭৪০",
   // Social profile URLs — single source of truth (see src/components/Socials.tsx).
   github: "https://github.com/moniruzjaman",
   githubHandle: "moniruzjaman",

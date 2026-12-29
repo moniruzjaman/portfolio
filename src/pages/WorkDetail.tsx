@@ -137,11 +137,7 @@ export default function WorkDetail() {
                   <rect x="56" y="54" width="1088" height="522" rx="30" fill="none" stroke="#fff" strokeOpacity=".24" strokeWidth="2" />
                   <text x="94" y="126" fill="#e8d18b" fontFamily="Arial,sans-serif" fontSize="22" fontWeight="700" letterSpacing="3">PROJECT CATALOGUE · GITHUB PAGES</text>
                   <text x="92" y="270" fill="#fff9e9" fontFamily="Arial,sans-serif" fontSize="58" fontWeight="800">{title.slice(0, 38)}</text>
-                  <foreignObject x="94" y="315" width="900" height="130">
-                    <div xmlns="http://www.w3.org/1999/xhtml" style={{ color: "#e4efe4", fontFamily: "Arial,sans-serif", fontSize: "27px", lineHeight: 1.45 }}>
-                      {summary.slice(0, 150)}
-                    </div>
-                  </foreignObject>
+                  <text x="94" y="342" fill="#e4efe4" fontFamily="Arial,sans-serif" fontSize="28">{summary.slice(0, 92)}</text>
                   <text x="94" y="526" fill="#c5dec9" fontFamily="Arial,sans-serif" fontSize="20" letterSpacing="2">{repo.name.toUpperCase()}</text>
                 </svg>
                 <figcaption className="sr-only">Generated catalogue preview: this project does not currently publish its own OG image.</figcaption>

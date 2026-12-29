@@ -163,6 +163,18 @@ export default function WorkDetail() {
               </p>
             )}
 
+            <p className="mt-5 text-sm text-moss-500">
+              {t("Author / digital creator: ", "লেখক / ডিজিটাল নির্মাতা: ")}
+              <a
+                href="https://moniruzjaman.github.io/portfolio/"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-forest-800 underline decoration-gold-400 underline-offset-4 hover:text-forest-600"
+              >
+                Abu Md. Moniruzjaman · Portfolio
+              </a>
+            </p>
+
             {flagship && <FlagshipStory story={flagship} />}
 
             <div className="mt-10 flex flex-wrap gap-3">

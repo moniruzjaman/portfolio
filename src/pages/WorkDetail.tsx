@@ -106,24 +106,39 @@ export default function WorkDetail() {
             {flagship ? (
               <Screenshot shot={flagship.shot} />
             ) : (
-              brand.image && (
-                <figure className="mb-8">
+              <figure className="mb-8 overflow-hidden rounded-2xl border border-forest-300 bg-cream-200">
+                {brand.image || brand.icon ? (
                   <img
-                    src={brand.image}
+                    src={brand.image || brand.icon}
                     alt={t(
-                      `${title} — preview as the app presents itself`,
-                      `${title} — অ্যাপটির নিজস্ব প্রিভিউ`,
+                      `${title} — ${brand.image ? "Open Graph social preview" : "app icon preview"}`,
+                      `${title} — ${brand.image ? "সামাজিক শেয়ার প্রিভিউ" : "অ্যাপ আইকন প্রিভিউ"}`,
                     )}
                     width={1200}
                     height={628}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="aspect-[1.91/1] w-full rounded-2xl border border-forest-300 bg-cream-200 object-cover"
+                    className="aspect-[1.91/1] w-full object-cover"
                     onError={(e) => (e.currentTarget.closest("figure")!.style.display = "none")}
                   />
-                </figure>
-              )
+                ) : (
+                  <div
+                    className="flex aspect-[1.91/1] items-center gap-6 px-8 py-10 text-cream-100"
+                    style={{ background: `linear-gradient(125deg, ${brand.color}, #0b2e20 72%, #b88636)` }}
+                  >
+                    <BrandMark brand={brand} size={84} radius={22} />
+                    <div className="min-w-0">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-75">PROJECT PREVIEW</p>
+                      <h2 className="mt-3 font-serif text-2xl font-black leading-tight sm:text-4xl">{title}</h2>
+                      {summary && <p className="mt-3 max-w-2xl text-sm leading-relaxed opacity-90">{summary}</p>}
+                    </div>
+                  </div>
+                )}
+                <figcaption className="px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-moss-500">
+                  {brand.image ? "Published Open Graph image" : brand.icon ? "App icon preview — add og:image to the project for a full social card" : "Portfolio-generated project preview — add og:image to the project for a full social card"}
+                </figcaption>
+              </figure>
             )}
 
             <div className="mb-6 flex flex-wrap items-center gap-2">

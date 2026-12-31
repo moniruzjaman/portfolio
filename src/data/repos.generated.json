@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T10:43:36.668Z",
+  "generatedAt": "2026-12-31T10:52:27.502Z",
   "source": "moniruzjaman",
   "total": 58,
   "scanned": 87,
@@ -10,6 +10,120 @@
     "custom-domain": 4
   },
   "repos": [
+    {
+      "name": "pesticide_act_2018",
+      "slug": "pesticide-act-2018",
+      "title": "Clone the repository",
+      "description": "খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড — বাংলাদেশের কৃষি উপকরণের খুচরা বিক্রেতাদের জন্য বালাইনাশক আইন ২০১৮ (৩৬ ধারা), ৪৭টি প্রশিক্ষণ স্লাইড, ডাউনলোড সেন্টার ও অফলাইন AI সহায়ক। Retailer field guide for Bangladesh's Pesticide Act 2018 — Next.js 16 PWA.",
+      "language": "TypeScript",
+      "topics": [
+        "agriculture",
+        "bangladesh",
+        "bengali",
+        "dae",
+        "ebook",
+        "field-guide",
+        "nextjs",
+        "pesticide-law",
+        "pesticides",
+        "pwa",
+        "retailers",
+        "rules",
+        "training"
+      ],
+      "pushedAt": "2026-12-31T09:10:28Z",
+      "createdAt": "2026-09-13T07:11:30Z",
+      "url": "https://github.com/moniruzjaman/pesticide_act_2018",
+      "live": "https://pesticideact2018.vercel.app",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/pesticide_act_2018/",
+      "channels": [
+        "vercel",
+        "github-pages"
+      ],
+      "brand": {
+        "name": "বালাইনাশক আইন",
+        "themeColor": "#006a4e",
+        "icon": "https://pesticideact2018.vercel.app/icon-192.png?v=3",
+        "image": "https://pesticideact2018.vercel.app/og-image.png?v=3",
+        "source": "manifest"
+      },
+      "featured": false
+    },
+    {
+      "name": "diagnosis_game",
+      "slug": "diagnosis-game",
+      "title": "diagnosis_game",
+      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-31T05:37:57Z",
+      "createdAt": "2026-03-06T19:21:29Z",
+      "url": "https://github.com/moniruzjaman/diagnosis_game",
+      "live": "https://moniruzjaman.github.io/diagnosis_game/",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/diagnosis_game/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "Agri Wisdom",
+        "themeColor": "#063b2c",
+        "icon": "https://moniruzjaman.github.io/diagnosis_game/icons/app-192.png",
+        "image": "https://moniruzjaman.github.io/diagnosis_game/og/og-hub-v9.jpg",
+        "source": "manifest"
+      },
+      "featured": false
+    },
+    {
+      "name": "rashtra_teen_chokhe",
+      "slug": "rashtra-teen-chokhe",
+      "title": "রাষ্ট্রকে দেখা তিন চোখে",
+      "description": "একটি সম্পূর্ণ ফিচার-সমৃদ্ধ বাংলা ই-বুক — পড়ুন, শুনুন, শেয়ার করুন। এই রিপোজিটরি GitHub Pages-এ হোস্ট করা একটি স্ট্যাটিক ওয়েব ই-বুক রিডার ধারণ করে, সাথে আছে…",
+      "language": "HTML",
+      "topics": [],
+      "pushedAt": "2026-12-30T14:10:43Z",
+      "createdAt": "2026-10-12T04:28:55Z",
+      "url": "https://github.com/moniruzjaman/rashtra_teen_chokhe",
+      "live": null,
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/rashtra_teen_chokhe/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "রাষ্ট্রকে দেখা তিন চোখে",
+        "icon": "https://moniruzjaman.github.io/rashtra_teen_chokhe/cover.jpg",
+        "image": "https://moniruzjaman.github.io/rashtra_teen_chokhe/og-image.jpg",
+        "source": "html"
+      },
+      "featured": false
+    },
+    {
+      "name": "portfolio",
+      "slug": "portfolio",
+      "title": "portfolio",
+      "description": "Built for the field, documented for the future.",
+      "language": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-30T10:44:09Z",
+      "createdAt": "2026-10-15T15:11:20Z",
+      "url": "https://github.com/moniruzjaman/portfolio",
+      "live": "https://moniruzjaman.github.io/portfolio/",
+      "customDomain": null,
+      "pages": "https://moniruzjaman.github.io/portfolio/",
+      "channels": [
+        "github-pages"
+      ],
+      "brand": {
+        "name": "Moniruzjaman",
+        "themeColor": "#ffffff",
+        "icon": "https://moniruzjaman.github.io/portfolio/android-chrome-192x192.png",
+        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
+        "source": "manifest"
+      },
+      "featured": false
+    },
     {
       "name": "cabi-diagnosis",
       "slug": "cabi-diagnosis",
@@ -43,39 +157,6 @@
         "themeColor": "#046a1a",
         "icon": "https://cabi-diagnosis.vercel.app/favicon.png",
         "image": "https://cabi-diagnosis.vercel.app/og-image.png",
-        "source": "manifest"
-      },
-      "featured": false
-    },
-    {
-      "name": "pesticide_act_2018",
-      "slug": "pesticide-act-2018",
-      "title": "বালাইনাশক আইন, ২০১৮ — খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড",
-      "description": "Pesticide Act, 2018 (Bangladesh) — Comprehensive Retailer Field Guide A Next.js 16 web app integrating the full Pesticide Act 2018 (Bangla), a 47-slide training deck viewer, a download center, and Qwen AI smart assistant.",
-      "language": "TypeScript",
-      "topics": [
-        "bangladesh",
-        "dae",
-        "ebook",
-        "pesticides",
-        "pwa",
-        "rules"
-      ],
-      "pushedAt": "2026-12-29T18:23:50Z",
-      "createdAt": "2026-09-13T07:11:30Z",
-      "url": "https://github.com/moniruzjaman/pesticide_act_2018",
-      "live": "https://pesticideact2018.vercel.app",
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/pesticide_act_2018/",
-      "channels": [
-        "vercel",
-        "github-pages"
-      ],
-      "brand": {
-        "name": "বালাইনাশক আইন",
-        "themeColor": "#006a4e",
-        "icon": "https://pesticideact2018.vercel.app/icon-192.png?v=2",
-        "image": "https://pesticideact2018.vercel.app/og-image.png?v=2",
         "source": "manifest"
       },
       "featured": false
@@ -128,55 +209,6 @@
       "featured": false
     },
     {
-      "name": "rashtra_teen_chokhe",
-      "slug": "rashtra-teen-chokhe",
-      "title": "রাষ্ট্রকে দেখা তিন চোখে",
-      "description": "একটি সম্পূর্ণ ফিচার-সমৃদ্ধ বাংলা ই-বুক — পড়ুন, শুনুন, শেয়ার করুন। এই রিপোজিটরি GitHub Pages-এ হোস্ট করা একটি স্ট্যাটিক ওয়েব ই-বুক রিডার ধারণ করে, সাথে আছে…",
-      "language": "HTML",
-      "topics": [],
-      "pushedAt": "2026-12-29T14:55:24Z",
-      "createdAt": "2026-10-12T04:28:55Z",
-      "url": "https://github.com/moniruzjaman/rashtra_teen_chokhe",
-      "live": null,
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/rashtra_teen_chokhe/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "রাষ্ট্রকে দেখা তিন চোখে",
-        "icon": "https://moniruzjaman.github.io/rashtra_teen_chokhe/cover.jpg",
-        "image": "https://moniruzjaman.github.io/rashtra_teen_chokhe/og-image.jpg",
-        "source": "html"
-      },
-      "featured": false
-    },
-    {
-      "name": "portfolio",
-      "slug": "portfolio",
-      "title": "portfolio",
-      "description": "Built for the field, documented for the future.",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-12-29T12:33:19Z",
-      "createdAt": "2026-10-15T15:11:20Z",
-      "url": "https://github.com/moniruzjaman/portfolio",
-      "live": "https://moniruzjaman.github.io/portfolio/",
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/portfolio/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "Moniruzjaman",
-        "themeColor": "#ffffff",
-        "icon": "https://moniruzjaman.github.io/portfolio/android-chrome-192x192.png",
-        "image": "https://moniruzjaman.github.io/portfolio/og/home.png",
-        "source": "manifest"
-      },
-      "featured": false
-    },
-    {
       "name": "pesticide-field-guide",
       "slug": "pesticide-field-guide",
       "title": "pesticide-field-guide",
@@ -217,31 +249,6 @@
         "themeColor": "#145a32",
         "icon": "https://moniruzjaman.github.io/frg-2024-ebook/icon-192.png",
         "image": "https://moniruzjaman.github.io/frg-2024-ebook/og-image.jpg?v=4",
-        "source": "manifest"
-      },
-      "featured": false
-    },
-    {
-      "name": "diagnosis_game",
-      "slug": "diagnosis-game",
-      "title": "diagnosis_game",
-      "description": "সিমুলেশন-ভিত্তিক এবং CABI (Centre for Agriculture and Bioscience International) এর প্রোটোকল ও পরিভাষা (Terminology) ব্যবহার করে বিষয়বস্তু আরও উন্নত করেছি। নতুন কী কী যোগ করা হয়েছে: ১. CABI প্রোটোকল (৫টি ধাপ): দেখি: মাঠ পর্যবেক্ষণ ও লক্ষণ অনুসন্ধান (Scouting & Symptom Observation) বুঝি: সমস্যা চিহ্নিতকরণ ও কারণ বিশ্লেষণ (Dia",
-      "language": "TypeScript",
-      "topics": [],
-      "pushedAt": "2026-12-29T11:37:39Z",
-      "createdAt": "2026-03-06T19:21:29Z",
-      "url": "https://github.com/moniruzjaman/diagnosis_game",
-      "live": "https://moniruzjaman.github.io/diagnosis_game/",
-      "customDomain": null,
-      "pages": "https://moniruzjaman.github.io/diagnosis_game/",
-      "channels": [
-        "github-pages"
-      ],
-      "brand": {
-        "name": "Agri Wisdom",
-        "themeColor": "#063b2c",
-        "icon": "https://moniruzjaman.github.io/diagnosis_game/icons/app-192.png",
-        "image": "https://moniruzjaman.github.io/diagnosis_game/og/og-hub-v9.jpg",
         "source": "manifest"
       },
       "featured": false
